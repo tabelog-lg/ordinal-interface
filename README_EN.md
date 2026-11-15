@@ -68,7 +68,7 @@ sub-path such as `https://xxx.github.io/<repo>/` — **renaming the repo require
 ```bash
 npm run verify   # logic self-test
 npm run bench             # benchmark: 2 built-in notations + engine combos
-npm run bench:notations   # benchmark: all 30 restored notations (isolated workers)
+npm run bench:notations   # benchmark: all 34 restored notations (isolated workers)
 ```
 
 About 200 assertions covering the five protocol commands, expression parsing/formatting, the `Limit`
@@ -110,8 +110,8 @@ src/
    └─ plugins.ts          Notation tab
 tests/
 ├─ verify.ts               logic self-test (no DOM required)
-├─ verify_notations.mjs    notation regression suite (99 assertions: fixes + PPS4 + contract locks + output snapshot)
-├─ bench_notations.mjs     benchmark for all 30 notations (npm run bench:notations)
+├─ verify_notations.mjs    notation regression suite (115 assertions: fixes + PPS4 version + precpr batch + contract locks + output snapshot)
+├─ bench_notations.mjs     benchmark for all 34 notations (npm run bench:notations)
 └─ integration.mjs / integration2.mjs / i3.mjs / check_names.mjs
 tools/
 └─ crosscheck.py           exe-to-TS cross-check (docs/crosscheck.md)
@@ -243,7 +243,7 @@ A round of targeted optimisation was done during the port. Everything was measur
 one bottleneck: the linear scan in `FirstExceeding`.
 
 > **Added 2026-11-08**: `npm run bench` only covered the 2 built-in notations. A new
-> `npm run bench:notations` covers all 30 restored notations; five internal optimisations
+> `npm run bench:notations` covered all 30 restored notations at the time (34 now); five internal optimisations
 > and an expansion-tree OOM guard landed (`fs` 1.60×, `less` 1.47×, `firstExceeding` 1.37×),
 > with the full output snapshot byte-for-byte unchanged. See [`docs/performance.md`](./docs/performance.md).
 
@@ -328,7 +328,7 @@ navigation hub, grouped by purpose:
 | Process artifacts | inventory of three temp archives, decompiler slices, files deleted and unrecoverable | [`docs/process-artifacts/README.md`](./docs/process-artifacts/README.md) |
 | Port source material | protocol text, original README, VB identifier map, compilable restorations | [`docs/restored/README.md`](./docs/restored/README.md) |
 | Cross-check tool | 26 exes vs TS notations, exe map, non-exiting process model, report reading | [`docs/crosscheck.md`](./docs/crosscheck.md) |
-| Performance | all-30 benchmark, hotspots, landed A/B optimizations, expansion-tree OOM guard, baseline | [`docs/performance.md`](./docs/performance.md) |
+| Performance | all-notations benchmark, hotspots, landed A/B optimizations, expansion-tree OOM guard, baseline | [`docs/performance.md`](./docs/performance.md) |
 | Change log | files touched per round, provenance, excluded process artifacts | [`docs/CHANGELOG.md`](./docs/CHANGELOG.md) |
 
 > **Filename convention**: every filename in this repository is ASCII (including zip entries).
@@ -354,5 +354,5 @@ with the original directory layout intact so the `.vbproj` builds unchanged.
 
 Credits: 序数界面1 v1.5.4 by the Chinese googology community; ported from
 `OrdinalInterface.vb` / `OrdinalInterface.Designer.vb`, which were restored from the decompiled
-`Form1.cs`. The 30 restored notations come from user-supplied decompiler output plus the
+`Form1.cs`. The 34 restored notations come from user-supplied decompiler output (incl. the 11/15 precpr batch) plus the
 author's `LELS.cpp` and `Parented BMS.cpp`; see [`docs/reviews/`](./docs/reviews/README.md).

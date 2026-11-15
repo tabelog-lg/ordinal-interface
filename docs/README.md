@@ -14,7 +14,7 @@
 | 想做什么 | 去哪 |
 |---|---|
 | 跑起来 / 看命令、页签、插件机制 | [`../README.md`](../README.md)、[`../README_EN.md`](../README_EN.md) |
-| 了解 30 个记号怎么接进宿主的 | [`../INTEGRATION.md`](../INTEGRATION.md) |
+| 了解记号怎么接进宿主的（当时 30 个，现 34 个） | [`../INTEGRATION.md`](../INTEGRATION.md) |
 | 搞清楚「为什么 `fs(n)` 比定义多一块」 | [`./IMPLEMENTATION-NOTES.md`](./IMPLEMENTATION-NOTES.md) §2.1 |
 | 查某记号与 Wiki 定义差在哪 | [`./reviews/README.md`](./reviews/README.md) → 对应报告 |
 | 核对审查用的定义原文 | [`./reviews/audit-reference-materials.md`](./reviews/audit-reference-materials.md) |
@@ -23,8 +23,9 @@
 | 逐行对照 ONP2 协议与混淆名还原 | [`./ONP2-protocol-and-restoration.md`](./ONP2-protocol-and-restoration.md) |
 | 编译 C++ / C# / VB 复原版做对拍 | [`./restored/README.md`](./restored/README.md) |
 | 测速、看性能热点与优化落地记录 | [`./performance.md`](./performance.md) → [`../tests/bench_notations.mjs`](../tests/bench_notations.mjs) |
+| 查第三批 precpr 的规则推导、逐份差异与落地状态 | [`./pps-precpr-batch/README.md`](./pps-precpr-batch/README.md) → [`./pps-precpr-batch/STATUS.md`](./pps-precpr-batch/STATUS.md) |
 | 用 26 个 exe 对拍 TS 记号、读报告 | [`./crosscheck.md`](./crosscheck.md) → [`../tools/crosscheck.py`](../tools/crosscheck.py) |
-| 跑回归测试 | [`../tests/verify_notations.mjs`](../tests/verify_notations.mjs)（`npm run verify:notations`，99 条） |
+| 跑回归测试 | [`../tests/verify_notations.mjs`](../tests/verify_notations.mjs)（`npm run verify:notations`，115 条） |
 | 跑全记号测速 | `npm run bench:notations` → [`../tests/bench_notations.mjs`](../tests/bench_notations.mjs) |
 | 查每轮动了哪些文件、资料从哪来 | [`./CHANGELOG.md`](./CHANGELOG.md) |
 
@@ -40,6 +41,7 @@ docs/
 ├─ original-vb-project.md           原桌面程序 README（目录结构、编译、用法、已知问题）
 ├─ IMPLEMENTATION-NOTES.md          ★ 实现基准、2026-11-07/08 修正清单、明确不改的偏移与理由
 ├─ crosscheck.md                    ★ 对拍工具：TS 记号 ⇄ 26 个 exe，用法/映射/判读口径
+├─ pps-precpr-batch/                ★ 第三批 precpr（11/15）：4 份 md + evidence/ + scripts/ + STATUS.md
 ├─ performance.md                   ★ 性能评估、A/B 优化落地、展开树 OOM 护栏
 ├─ bench-baseline.json              落地前后全 30 记号测速原始数据
 ├─ pps4-v2.md                       PPS4 当前实现基准（原 v2；旧版已删除）
@@ -67,7 +69,7 @@ docs/
 │  └─ workspace-extras.md            交付物副本 / 缓存 / 远端快照说明
 └─ restored/                        ★ 可编译的复原产物（移植依据）
    ├─ README.md                     总说明与对拍流程
-   ├─ cpp/                          30 个记号的 C++ 复原版（make 可构建）
+   ├─ cpp/                          31 个记号的 C++ 复原版（make 可构建）
    ├─ csharp/                       第二批 3 个的 C# / VB.NET 复原版
    ├─ lels-original-source/         LELS 作者原始 C++ 源码
    └─ vb/                           还原出的完整 VB.NET 工程
@@ -120,7 +122,7 @@ docs/
 
 [`restored/`](./restored/README.md) 里的 VB 源码保留原文件名与目录结构
 （`My Project\AssemblyInfo.vb` 照原样放在子目录下），这样 `.vbproj` 不用改就能直接构建。
-`cpp/` 下的 30 个可执行是 TS 插件的逐条对拍基准。
+`cpp/` 下的 31 个可执行是 TS 插件的逐条对拍基准（第三批 3 个新记号暂无 C++ 基准，见 `pps-precpr-batch/STATUS.md`）。
 
 ### F. 对拍工具（2026-11-08 入库）
 
@@ -146,11 +148,20 @@ docs/
 ### H. 性能与测速
 
 [`performance.md`](./performance.md) 记录 2026-11-08 的性能轮次：原先 `tests/bench.ts`
-只覆盖 2 个内置记号，本轮补上覆盖全部 30 个复原记号的 `tests/bench_notations.mjs`
+只覆盖 2 个内置记号，本轮补上覆盖当时全部 30 个（现 34 个）复原记号的 `tests/bench_notations.mjs`
 与 `npm run bench:notations`，落地 A/B 组内部优化（`fs` 1.60×、`less` 1.47×、
 `firstExceeding` 1.37×）并修掉 4 个 PPS4 弱化变体在连续展开时的 OOM。
 所有改动以「全量输出快照逐字一致」为硬约束，回归组 D 固化了 FNV-1a 哈希与
 40 条畸形矩阵串的期望值。原始测速数据在 [`bench-baseline.json`](./bench-baseline.json)。
+
+### I. 第三批 precpr 记号（2026-11-15）
+
+[`pps-precpr-batch/`](./pps-precpr-batch/README.md) 归档了用户 11/15 交付的
+4 份文档、4 份诊断原始输出与 4 个脚本，逐字保留；新增的
+[`STATUS.md`](./pps-precpr-batch/STATUS.md) 说明哪些文件是「真正不一样的」、
+为什么另外 13 个同名文件不能覆盖、`core/seq.ts` 的合并策略，以及
+`pps4` 归位到 11/1 原版、11/7 宽扫描版作为独立记号 `pps4_v2` 并存。
+注册表 30 → 34，内置总数 32 → 36，回归 95 → 115 条。
 
 ---
 

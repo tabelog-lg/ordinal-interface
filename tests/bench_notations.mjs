@@ -1,5 +1,5 @@
 /**
- * 全记号性能基准（覆盖 src/notations/ 下全部 30 个插件 + 引擎组合动作）。
+ * 全记号性能基准（覆盖 src/notations/ 下全部 34 个插件 + 引擎组合动作）。
  *
  * 设计为放在仓库 tests/ 下，与现有 npm run bench 同样的「esbuild 打包后 node 跑」模式：
  *   esbuild tests/bench_notations.mjs --bundle --platform=node --format=esm \

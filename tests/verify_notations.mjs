@@ -111,10 +111,15 @@ ok('pps4 fs(1,"9,1") 不再把后续元素吞掉', P.pps4.fs(1, '9,1').startsWit
 ok('mfss fs(1,"9,1,2")', P.mfss.fs(1, '9,1,2').startsWith('9'), P.mfss.fs(1, '9,1,2'));
 
 // ════════════════════════════════════════════════
-section('A7. PPS4 替换：旧版已删除，v2 提升为唯一 pps4');
-ok('注册表只剩 30 个记号', Object.keys(P).length === 30, String(Object.keys(P).length));
-ok('pps4_v2 已从注册表移除', !('pps4_v2' in P));
+section('A7. PPS4 版本归位（2026-11-15 第三批 precpr 批次）');
+// 2026-11-08 曾把 11/7 的宽扫描版扶正为 pps4，那是错的：11/15 的
+// Parented Predecessor Sequence 4.exe.c 回到了 11/1 原版（下界 a[p]-1）。
+// 宽扫描版现在作为独立记号 pps4_v2 并存，不再冒充 pps4。
+ok('注册表共 34 个记号', Object.keys(P).length === 34, String(Object.keys(P).length));
+ok('pps4_v2 作为独立记号注册', 'pps4_v2' in P);
 eq('pps4 的 name 无 (v2) 后缀', P.pps4.name, 'Parented Predecessor Sequence 4');
+eq('pps4 用原版规则（下界 a[p]-1）', P.pps4.fs(1, '0,1'), '0,1');
+eq('pps4_v2 用宽扫描规则', P.pps4_v2.fs(1, '0,1'), '0,0');
 
 // ════════════════════════════════════════════════
 section('B. 契约锁定：展开规则与 fs(n) 块数偏移保持不变');
@@ -135,19 +140,24 @@ eq('BMS       fs(1,"(0)(1)")', P.bashicu_matrix.fs(1, '(0)(1)'), '(0)(0)');
 eq('KP Hydra  fs(1,"(())")', P.kp_hydra.fs(1, '(())'), '()()');
 eq('PSS Hydra fs(1,"0(1())")', P.pss_hydra.fs(1, '0(1())'), '0(0())');
 eq('pps2      fs(1,"0,1")', P.pps2.fs(1, '0,1'), '0,0');
-// 2026-11-08：旧 pps4（扫描下界 a[p]-1）已删除，当前 pps4 = 用户提供的 exe 口径。
-// 下列期望值取自 docs/pps4-v2-changes/02-behavior-diff.txt 的「新」列。
-eq('pps4      fs(1,"0,1")  = exe 口径', P.pps4.fs(1, '0,1'), '0,0');
-eq('pps4      fs(2,"0,1")', P.pps4.fs(2, '0,1'), '0,0,0');
-eq('pps4      fs(1,"0,1,2")', P.pps4.fs(1, '0,1,2'), '0,1,1');
-eq('pps4      fs(1,"0,1,2,3,4,5")', P.pps4.fs(1, '0,1,2,3,4,5'), '0,1,2,3,4,4');
-eq('pps4      fs(1,"2,1")', P.pps4.fs(1, '2,1'), '2,2');
+// 2026-11-15：pps4 归位到 11/1 原版；宽扫描版改由独立记号 pps4_v2 承载。
+// 下列两组期望值都固化在此，防止今后又把两版弄混。
+eq('pps4      fs(1,"0,1")  = 11/1 原版', P.pps4.fs(1, '0,1'), '0,1');
+eq('pps4      fs(2,"0,1")', P.pps4.fs(2, '0,1'), '0,1,1');
+eq('pps4      fs(1,"0,1,2")', P.pps4.fs(1, '0,1,2'), '0,1,2');
+eq('pps4      fs(1,"0,1,2,3,4,5")', P.pps4.fs(1, '0,1,2,3,4,5'), '0,1,2,3,4,5');
+eq('pps4      fs(1,"2,1")', P.pps4.fs(1, '2,1'), '2,1');
+eq('pps4_v2   fs(1,"0,1")  = 11/7 宽扫描', P.pps4_v2.fs(1, '0,1'), '0,0');
+eq('pps4_v2   fs(2,"0,1")', P.pps4_v2.fs(2, '0,1'), '0,0,0');
+eq('pps4_v2   fs(1,"0,1,2")', P.pps4_v2.fs(1, '0,1,2'), '0,1,1');
+eq('pps4_v2   fs(1,"0,1,2,3,4,5")', P.pps4_v2.fs(1, '0,1,2,3,4,5'), '0,1,2,3,4,4');
+eq('pps4_v2   fs(1,"2,1")', P.pps4_v2.fs(1, '2,1'), '2,2');
 eq('coprime   fs(1,"1,3,5,7")', P.coprime.fs(1, '1,3,5,7'), '1,3,5,6');
 eq('residue_class fs(1,"1,3,5,7,9")', P.residue_class.fs(1, '1,3,5,7,9'), '1,3,5,7,8,9,11,13,15');
 eq('LELS      fs(1,"(0,0)(0,1)") 按原作者源码复原', P.lels.fs(1, '(0,0)(0,1)'), '(0)(1)');
 
 // ════════════════════════════════════════════════
-section('C. 宿主组合：序数尺 firstExceeding 在 30 个记号上不抛错');
+section('C. 宿主组合：序数尺 firstExceeding 在 34 个记号上不抛错');
 let rulerBad = [];
 for (const [id, p] of Object.entries(P)) {
   try {
@@ -156,7 +166,7 @@ for (const [id, p] of Object.entries(P)) {
     if (!fe.expr || typeof fe.expr !== 'string') rulerBad.push(id);
   } catch (e) { rulerBad.push(`${id}:${String(e.message || e).slice(0, 30)}`); }
 }
-ok('30 个记号 firstExceeding("0","Limit") 全部可用', rulerBad.length === 0, rulerBad.join(','));
+ok('34 个记号 firstExceeding("0","Limit") 全部可用', rulerBad.length === 0, rulerBad.join(','));
 
 
 // ════════════════════════════════════════════════
@@ -194,7 +204,7 @@ function snapshotHash() {
   }
   return h >>> 0;
 }
-eq('30 记号全量输出快照 FNV-1a', String(snapshotHash()), '1506148283');
+eq('34 记号全量输出快照 FNV-1a', String(snapshotHash()), '1844714721');
 
 // D2. txma 线性快路径的畸形串回退：嵌套 / 未闭合 / 非数字 / 尾部多余 / 两位数。
 //     期望值全部取自优化前远端 main 的实测输出。
@@ -242,6 +252,57 @@ for (const [id, expected] of NORMAL_ROWS) {
 }
 ok('正常记号连续展开 8 次的行数与优化前一致（护栏未误伤）',
   normalBad.length === 0, normalBad.join(','));
+
+
+// ════════════════════════════════════════════════
+section('E. 第三批 precpr 记号（2026-11-15）');
+
+// E1. 三个新记号的展开结果：期望值取自用户交付的
+//     docs/pps-precpr-batch/evidence/behavior-diff-{seq,mat}.txt，
+//     并与本仓库实际输出逐条核对过。
+const PREC = [
+  ['pps2_precpr', '0,0,2,0,2', 1, '0,0,2,0,1,5,0'],
+  ['pps2_precpr', '0,0,2,0,2', 2, '0,0,2,0,1,5,0,1,8,0'],
+  ['pps2_precpr', '0,0,2,0,2', 3, '0,0,2,0,1,5,0,1,8,0,1,11,0'],
+  ['pps2_precpr', '0,0,3,0,2', 1, '0,0,3,0,1,6,0'],
+  ['pps4_fourth', '0,0,0,1,4', 1, '0,0,0,1,1'],
+  ['pps4_fourth', '0,0,0,1,4', 2, '0,0,0,1,1,1'],
+  ['pps4_fourth', '0,0,0,1,4', 3, '0,0,0,1,1,1,1'],
+  ['pps4_fourth', '0,0,0,0,4', 2, '0,0,0,0,3,4'],
+  ['ppm2_precpr', '(0)(2)(2)(2)', 1, '(0)(2)(2)(1)(4)'],
+  ['ppm2_precpr', '(0)(2)(2)(2)', 2, '(0)(2)(2)(1)(4)(1)(6)'],
+  ['ppm2_precpr', '(0)(2)(2)(2)', 3, '(0)(2)(2)(1)(4)(1)(6)(1)(8)'],
+  ['ppm2_precpr', '(1)(1)(0)(1)', 1, '(1)(1)(0)(0)(4)(0)'],
+];
+let precBad = [];
+for (const [id, s, n, exp] of PREC) {
+  let got;
+  try { got = P[id].fs(n, s); } catch (e) { got = 'ERR:' + e.message; }
+  if (got !== exp) precBad.push(`${id} fs(${n},${s}): ${got} ≠ ${exp}`);
+}
+ok('3 个新记号 12 条展开与第三批 evidence 逐字一致',
+  precBad.length === 0, precBad.length ? precBad.slice(0, 2).join(' / ') : '12 条全一致');
+
+// E2. 新规则确实与旧版不同（防止「新记号只是旧记号的别名」）
+ok('pps2_precpr ≠ pps2（precpr 过滤生效）',
+  P.pps2_precpr.fs(1, '0,0,2,0,2') !== P.pps2.fs(1, '0,0,2,0,2'));
+ok('ppm2_precpr ≠ ppm（4 行才出现差异）',
+  P.ppm2_precpr.fs(1, '(0)(2)(2)(2)') !== P.ppm.fs(1, '(0)(2)(2)(2)'));
+ok('pps4_fourth ≠ pps4_v2（== 与首段写回 v）',
+  P.pps4_fourth.fs(2, '0,0,0,0,4') !== P.pps4_v2.fs(2, '0,0,0,0,4'));
+
+// E3. 名字与注册表（check-names 会另做全表比对）
+eq('pps2_precpr name', P.pps2_precpr.name, 'Parented Predecessor Sequence 2 (precpr)');
+eq('ppm2_precpr name', P.ppm2_precpr.name, 'Parented Predecessor Matrix 2 (precpr)');
+eq('pps4_fourth name', P.pps4_fourth.name, 'fourth weak Parented Predecessor Sequence 4');
+eq('pps4_v2 name', P.pps4_v2.name, 'Parented Predecessor Sequence 4 (v2)');
+
+// E4. 已知差异：evidence 里 pps4_fourth 对 "0,0,0,0,0" 给 "0,0,0,0"，
+//     本仓库的 SeqNotation.fs() 有 11/07 审查修正的「零/后继短路」，
+//     对后继序数直接返回原串。这是保留既有修正的结果，不是新规则实现错误。
+eq('后继短路保留：pps4_fourth fs(1,"0,0,0,0,0") 返回原串',
+  P.pps4_fourth.fs(1, '0,0,0,0,0'), '0,0,0,0,0');
+
 
 console.log(`\n${'='.repeat(72)}`);
 console.log(`通过 ${pass} / ${pass + fail}${fail ? `，失败 ${fail}` : '  ✅ 全部通过'}`);

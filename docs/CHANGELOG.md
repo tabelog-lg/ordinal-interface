@@ -5,6 +5,88 @@
 
 ---
 
+## 2026-11-15（第四轮）：第三批 precpr 记号落地、PPS4 版本归位
+
+来源：用户 11/15 交付的两个 ZIP（扩展名均为 `.txt`）：
+`docs-pps-precpr-batch.txt`（4 份 md + 4 份 evidence + 4 个脚本，逐字归档为
+[`pps-precpr-batch/`](./pps-precpr-batch/README.md)）与
+`src-notations.txt`（`src/notations/` 40 个文件）。
+用户明确三点：① 11/08 把 `pps4_v2` 扶正为 `pps4` 是**错误决定**；
+② 任何代码不再「做 v2」，按交付包来；③ **保留 11/08 的全部代码优化**。
+逐文件判定、合并策略与限制见 [`pps-precpr-batch/STATUS.md`](./pps-precpr-batch/STATUS.md)。
+
+### 1) 哪些是「真正不一样的」
+
+40 个交付文件 vs 落地前仓库：**4 个新增**、**20 个逐字相同**、**16 个同名不同**。
+16 个里只有 **3 个是本轮真改动**，其余 **13 个是用户包较旧造成的回退差异**
+（时间戳 11/07 21:14 甚至 11/01 12:13），覆盖会回退 11/07 审查修正与 11/08 性能优化，
+**一律不覆盖**。
+
+| 本轮真改动 | 处理 |
+|---|---|
+| [`../src/notations/core/seq.ts`](../src/notations/core/seq.ts)（11/15，10,950 B） | **合并**：取用户新规则（`DEC_SCAN_EQ_WIDE: 5`、`ppsPrecpr()`、`ppsEx` 的 `precprMode`/`fourthMode`、恢复 `DEC_SCAN_LE`），补回仓库较新的 4 处内容（`"0"` 零表达式特判、`fsLimit` 0-based、`seqCompare` 去 502 数组、版本注释） |
+| [`../src/notations/pps4.ts`](../src/notations/pps4.ts) | 按交付原样：回到 11/1 原版 `DEC_SCAN_LE` |
+| [`../src/notations/index.ts`](../src/notations/index.ts) | 按交付原样：注册表 30 → 34 |
+
+### 2) 新增 / 恢复的 4 个记号
+
+| id | `name` | 规则 |
+|---|---|---|
+| `pps2_precpr` | `Parented Predecessor Sequence 2 (precpr)` | 步骤 1 加 `precpr` 后缀比较过滤 |
+| `ppm2_precpr` | `Parented Predecessor Matrix 2 (precpr)` | `descendOrFall` 分 `precpr` / `precpr2` 两支 |
+| `pps4_fourth` | `fourth weak Parented Predecessor Sequence 4` | `DEC_SCAN_EQ_WIDE` + 步骤 3 首段写回 `v` |
+| `pps4_v2` | `Parented Predecessor Sequence 4 (v2)` | 11/7 宽扫描实现恢复为**独立记号**，不再冒充 `pps4` |
+
+### 3) 配套改动
+
+| 位置 | 改动 |
+|---|---|
+| [`../src/engine/plugins.ts`](../src/engine/plugins.ts) | `NOTATION_NAMES` + `BUILTINS` 各加 4 条；计数 30 → 34 / 32 → 36 |
+| [`../index.html`](../index.html) | 「其余 30 个记号」→ 34 |
+| [`../tests/verify_notations.mjs`](../tests/verify_notations.mjs) | A7 改写为版本归位；B 组把两版 PPS4 期望值分别固化；C 组 30 → 34；D1 快照哈希 `1506148283` → **`1844714721`**；新增 E 组（12 条展开 + 3 条差异断言 + 4 条名字断言 + 1 条短路说明）。**95 → 115 条** |
+| [`../docs/restored/cpp/common.h`](./restored/cpp/common.h) | 恢复 `DEC_SCAN_LE: 1` 与 default 分支判定；`LE_WIDE` 归 `pps4_v2` |
+| [`../docs/restored/cpp/notations/pps4.cpp`](./restored/cpp/notations/pps4.cpp) | 改回 `DEC_SCAN_LE` |
+| [`../docs/restored/cpp/notations/pps4_v2.cpp`](./restored/cpp/notations/pps4_v2.cpp) | 从 `pps4-v2-changes/changed-files/cpp/` 的 11/7 副本恢复 |
+| [`./pps4-v2.md`](./pps4-v2.md)、[`./pps4-v2-changes/STATUS.md`](./pps4-v2-changes/STATUS.md) | 状态改写：11/08 扶正是误判，11/15 两版并存 |
+| 各导引文档 | 计数 30 → 34 / 32 → 36（内置）/ 30 → 31（C++）；[`crosscheck.md`](./crosscheck.md) 补 PPS4 版本口径与 `--exe-map` 复验提示 |
+| [`./bench-baseline.json`](./bench-baseline.json) | 追加 `full_round3_34_notations`（34 记号全量测速原始数据） |
+| [`../tools/crosscheck.py`](../tools/crosscheck.py) | 注释：34 个记号、默认跳过 8 个、PPS4 版本口径提示 |
+
+### 4) 完整保留的 11/08 优化
+
+`core/matrix.ts`（`txmaFast` 快路径 + 回退、`matrixParse` 合并解析、`matrixCompare` 去 slice）、
+`core/notation.ts`（`usePm` / `pred` 空数组）、`core/bms.ts`（去 `fill(0)`）、
+两个 `zero_y*.ts` 的 `usePm = true`、`src/core/tree.ts` 的连续展开护栏、
+`tests/bench_notations.mjs` + `npm run bench:notations`、`docs/performance.md`
+与全部性能回归（D 组）——**一个字节都没动**。
+
+### 5) 验证
+
+| 检查 | 结果 |
+|---|---|
+| 原 30 个记号的输出快照（8 语料 × 6 次调用 + 64 组 `less`） | **29 个逐字不变，只有 `pps4` 按预期回到 11/1 原版** |
+| 4 个新增/恢复记号的展开 vs `evidence/behavior-diff-*.txt` | **12/12 一致** |
+| `pps4` / `pps4_v2` 命令 4 在 C++ 复原版 ⇄ TS | 6/6 一致 |
+| `tsc --noEmit` | 零错误 |
+| `verify` / `check-names` | 全通过 / **34 个名字 0 不一致** |
+| `verify:notations` | **115 / 115** |
+| `integration` | 34 个记号初始化 0 失败 |
+| `bench:notations` 全 34 记号 | **0 异常**（护栏继续生效） |
+| 前端打包 / 链接 / ASCII 文件名 | 通过 / 0 失效 / 0 个非 ASCII |
+
+### 6) 明确未纳入 / 限制
+
+- 第三批 3 个新记号的 **C++ 复原版不在用户交付包内**，本仓库不凭空编写；
+  `cpp/notations/` 现有 31 个（原 30 + 恢复的 `pps4_v2.cpp`）。
+- `ppm2_precpr.ts` 的 `matPrecpr2()` 是对 Ghidra 不可靠区域的按语义直译，
+  **未经源 exe 复核**（原文档已写明，本轮照录）。
+- 一处已知差异：`pps4_fourth` 对 `4 1 0,0,0,0,0` 给原串，而 evidence 给
+  `0,0,0,0`——因为本仓库保留 11/07 的「零/后继 `fs` 短路」修正（E4 已固化为断言）。
+- 细分历史归档（`pps-precpr-batch/` 的 12 份原件、`pps4-v2-changes/`、
+  `reviews/`、`process-artifacts/`）**逐字未改写**，只在导航层加状态说明。
+
+---
+
 ## 2026-11-08（第三轮）：性能优化落地、展开树 OOM 护栏、全记号测速
 
 来源：用户要求「把这些改动（包括 PPS4 那些）都落地，B 组那些也可以试一下」。

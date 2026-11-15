@@ -4,10 +4,12 @@
 > [`../README.md`](../README.md)；实现审查报告 [`../../reviews/README.md`](../../reviews/README.md)；
 > 本轮修正取舍 [`../../IMPLEMENTATION-NOTES.md`](../../IMPLEMENTATION-NOTES.md)。
 
-30 个记号程序复原成一个可以直接 `make` 的 C++ 工程（外加 3 份 C# 复原版）。
-这批程序其实是**同一份骨架 + 30 个不同的「序数记号系统」**：外壳、解析、输出、
+31 个记号程序复原成一个可以直接 `make` 的 C++ 工程（外加 3 份 C# 复原版）。
+> 2026-11-15：11/7 的 `pps4_v2.cpp` 已恢复；第三批 3 个新记号暂无 C++ 基准
+> （用户交付包只含 TS 源码），见 [`../../pps-precpr-batch/STATUS.md`](../../pps-precpr-batch/STATUS.md)。
+这批程序其实是**同一份骨架 + 31 个不同的「序数记号系统」**：外壳、解析、输出、
 CRT/MinGW 运行时完全一致，差别只在 `Ex()`（展开规则）和少数几个辅助函数。
-复原版把这个结构显式拆开：一份共通框架 + 30 个记号实现。
+复原版把这个结构显式拆开：一份共通框架 + 31 个记号实现。
 
 分两批进来：
 
@@ -18,11 +20,11 @@ CRT/MinGW 运行时完全一致，差别只在 `Ex()`（展开规则）和少数
 
 ```
 ONP2/
-├── Makefile                 # make 一次构建 30 个可执行到 bin/
-├── main.cpp                 # 30 个 exe 共用的交互外壳
+├── Makefile                 # make 一次构建 31 个可执行到 bin/
+├── main.cpp                 # 31 个 exe 共用的交互外壳
 ├── common.h                 # 共通框架：解析/输出/通用外壳/PPS 家族骨架
 ├── matrix_bms.h             # Bashicu 系矩阵记号的公共部分（父指针、差分）
-├── notations/*.cpp          # 30 个记号，一个 exe 一个文件（含第二批 3 个的 C++ 移植）
+├── notations/*.cpp          # 31 个记号，一个 exe 一个文件（含第二批 3 个的 C++ 移植）
 ├── test.py                  # 自洽性自检（5 项不变量 × 第一批 27 个）
 ├── tools/ref_vb.py          # 第二批 3 个：按 VB 1-based Mid 语义的直译（基准）
 ├── tools/check_vb.py        # 第二批 3 个：C++ 移植 vs VB 直译 的对拍
@@ -41,7 +43,7 @@ ONP2.NET/
 构建 / 使用：
 
 ```bash
-make            # 构建 30 个可执行；make bin/zero_y 只构建一个
+make            # 构建 31 个可执行；make bin/zero_y 只构建一个
 printf '4\n2\n1,2\n' | ./bin/zero_y
 ```
 

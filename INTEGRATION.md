@@ -1,4 +1,9 @@
-# 把 30 个记号加进 ordinal-interface —— 改动清单
+# 把记号加进 ordinal-interface —— 改动清单
+
+> **时效说明**：本文写于 2026-11-07，记录的是当时接入 **30 个**复原记号的改动。
+> 2026-11-08 曾把 `pps4_v2` 扶正、2026-11-15 第三批又归位并新增 4 个记号，
+> 现在注册表是 **34 个**（内置总数 36）。下文中的「30 / 32」是当时的数值，
+> 新增部分的逐文件清单见 [`docs/pps-precpr-batch/STATUS.md`](docs/pps-precpr-batch/STATUS.md)。
 
 我把 30 个记号真的接进了项目副本（`integration/`），跑通了类型检查，
 并用宿主的真实代码（EngineHost / 序数尺 / 展开树）做了实证。下面是结论。
@@ -204,7 +209,8 @@ integration/                       ← 已改好的项目副本
 | 可编译的 C++ / C# / VB 复原源码与对拍流程 | [`docs/restored/README.md`](docs/restored/README.md) |
 | 实现基准与本次修正取舍 | [`docs/IMPLEMENTATION-NOTES.md`](docs/IMPLEMENTATION-NOTES.md) |
 | 26 个 exe ⇄ TS 记号的对拍工具与报告判读 | [`docs/crosscheck.md`](docs/crosscheck.md) |
-| 全 30 记号测速、性能优化落地与展开树护栏 | [`docs/performance.md`](docs/performance.md) |
+| 全记号测速、性能优化落地与展开树护栏 | [`docs/performance.md`](docs/performance.md) |
+| 第三批 precpr 的逐份差异与落地清单 | [`docs/pps-precpr-batch/STATUS.md`](docs/pps-precpr-batch/STATUS.md) |
 | 每轮改了哪些文件、资料来源 | [`docs/CHANGELOG.md`](docs/CHANGELOG.md) |
 
 `docs/` 不参与构建（`tsconfig.json` 的 `include` 只有 `["src"]`），

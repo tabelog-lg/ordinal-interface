@@ -1,32 +1,31 @@
-# 状态提示（2026-11-08）
+# 状态提示（2026-11-15 更新）
 
 > 本文件是**后加的导航层说明**；本目录其余文件是 2026-11-07 那轮修正的
 > 历史快照，逐字保留、未改写。
 
-## 当前状态
+## 当前状态（2026-11-15 第三批之后）
 
-用户确认 11/1 那份 `pps4` 复原版有问题（与用户提供的 exe 在命令 4 上不符），
-已于 **2026-11-08 删除**；本归档所述的 11/7 实现从 `pps4_v2`
-**提升为唯一的 `pps4`**。现在：
+11/08 曾把本归档所述的 11/7 宽扫描实现「扶正为唯一 `pps4`」并删除 11/1 原版，
+**那是错误决定**。用户 11/15 提供的最新反编译产物里
+`Parented Predecessor Sequence 4.exe.c` 回到了 11/1 原版。现已归位：
 
-| 本归档（11/7 快照）的写法 | 当前状态 |
+| 本归档（11/7 快照）的写法 | 当前状态（11/15） |
 |---|---|
-| 新增记号 `pps4_v2`，注册表 30 → 31 | 只有 `pps4` 一个主记号，注册表 31 → **30** |
-| `src/notations/pps4_v2.ts` | 已删除；`src/notations/pps4.ts` 装入该实现 |
-| `docs/restored/cpp/notations/pps4_v2.cpp` | 已删除；`notations/pps4.cpp` 装入该实现 |
-| TS `name = 'Parented Predecessor Sequence 4 (v2)'` | `name = 'Parented Predecessor Sequence 4'`（无后缀） |
-| `DecMode` 加 `DEC_SCAN_LE_WIDE: 4`，与 `DEC_SCAN_LE` 并存 | `DEC_SCAN_LE` 已删（数值 1 留空号），`DEC_SCAN_LE_WIDE` 是 PPS4 唯一模式 |
-| `txar` 修正影响 10 个 bias=1 记号 | 9 个（`pps4_v2` 并入 `pps4`） |
-| 命令 5 / 注册表 / 内置总数 33 | 内置总数 **32**（2 + 30） |
-| `changed-files/repo/src/notations/pps4_v2.ts` 等副本 | 仅为当时的文件副本，不是当前路径 |
+| 新增记号 `pps4_v2`，注册表 30 → 31 | `pps4`（原版）与 `pps4_v2`（宽扫描）**并存**，注册表 **34** |
+| `src/notations/pps4_v2.ts` | 存在，作为独立记号；`src/notations/pps4.ts` 装的是 11/1 原版 |
+| `docs/restored/cpp/notations/pps4_v2.cpp` | 已从本归档的 `changed-files/` 副本恢复进 `cpp/notations/` |
+| TS `name = 'Parented Predecessor Sequence 4 (v2)'` | 仍是该独立记号的 `name`；`pps4` 的 `name` 无后缀 |
+| `DecMode` 加 `DEC_SCAN_LE_WIDE: 4`，与 `DEC_SCAN_LE` 并存 | 两者确实并存，另加 `DEC_SCAN_EQ_WIDE: 5`（`pps4_fourth`） |
+| 命令 5 / 注册表 / 内置总数 33 | 内置总数 **36**（2 + 34） |
+| `changed-files/repo/src/notations/pps4_v2.ts` 等副本 | 仅为当时的文件副本；当前 `pps4_v2.ts` 是用户 11/15 交付版 |
 
 ## 技术结论仍然成立
 
 本归档里的**两版 `Ex()` 逐函数对照、546 条命令对拍的 53 条差异、以及
-`txar()` 步进公式的推导**依然有效——它们记录的是「为什么旧版不对」，
-正是这次删除旧版的依据。当前实现说明见
-[`../pps4-v2.md`](../pps4-v2.md)，替换清单见
-[`../CHANGELOG.md`](../CHANGELOG.md) 的「2026-11-08（第一轮）」一节。
+`txar()` 步进公式的推导**依然有效——它们记录的是两版规则本身，
+与「哪一版叫 `pps4`」无关。当前版本关系见
+[`../pps4-v2.md`](../pps4-v2.md)，第三批资料见
+[`../pps-precpr-batch/`](../pps-precpr-batch/README.md)。
 
 ## 复现脚本的路径前提
 

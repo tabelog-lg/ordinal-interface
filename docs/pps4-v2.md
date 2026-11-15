@@ -1,23 +1,30 @@
-# Parented Predecessor Sequence 4 —— 当前实现基准（原「另一版本」）
+# Parented Predecessor Sequence 4 —— 两版对照与版本归位
 
-> **2026-11-08 状态更新**：仓库里原来的 `pps4`（11/1 那份 exe.c 的复原版）
-> 与用户提供的 exe 在命令 4 上不符，已**删除**；本文所述 11/7 那份实现
-> 已从 `pps4_v2` **提升为唯一的 `pps4`**。现在只有一个 PPS4 主记号，
-> id / 文件名 / `name` 都是 `pps4`，注册表 31 → 30。
-> 旧的 `pps4_v2` 条目、`src/notations/pps4_v2.ts`、
-> `docs/restored/cpp/notations/pps4_v2.cpp` 均已移除。
+> **2026-11-15 状态更新（第三批 precpr 批次）**：2026-11-08 把本文所述
+> 11/7 宽扫描版「扶正为唯一 `pps4`」是**错误决定**。用户 11/15 提供的最新
+> 反编译产物里，`Parented Predecessor Sequence 4.exe.c` 回到了 **11/1 原版**
+> （降级扫描下界 `a[p]-1`、回退写在循环体内）。现已归位：
 >
-> 本文保留两版对照的技术内容作为**判定依据**；文中「新版 / v2」指的就是当前 `pps4`。
-> 完整归档见 [`pps4-v2-changes/`](./pps4-v2-changes/README.md)，
-> 该目录是 2026-11-07 的历史快照，其中的 `pps4_v2` 路径不再代表当前状态。
+> - `src/notations/pps4.ts` / `docs/restored/cpp/notations/pps4.cpp`
+>   → `DEC_SCAN_LE`（11/1 原版），`name` 无后缀；
+> - 11/7 宽扫描实现 → **独立记号 `pps4_v2`**（`DEC_SCAN_LE_WIDE`，
+>   `name` 带 `(v2)` 后缀），TS 与 C++ 两侧都恢复为单独文件；
+> - 注册表 30 → **34**（另加第三批 3 个新记号）；两版 PPS4 并存。
+>
+> 本文保留两版逐函数对照作为**判定依据**；文中「新版 / v2」现在指的是
+> 独立记号 `pps4_v2`，**不再是当前 `pps4`**。11/7 历史快照在
+> [`pps4-v2-changes/`](./pps4-v2-changes/README.md)，第三批资料在
+> [`pps-precpr-batch/`](./pps-precpr-batch/README.md)。
 
 2026-11-07 又给了一份 `Parented Predecessor Sequence 4.exe.c`（94,425 B，
 覆盖掉 11/1 那份）。解析后确认：它是**同一个记号的另一个实现**，不是新记号，
 也不是已有的 weak / second / third / extremely weak 四个变体中的任何一个。
 
-**当前复原产物**：`src/notations/pps4.ts`、
-`docs/restored/cpp/notations/pps4.cpp`（两者的 `Ex()` 都走 `DEC_SCAN_LE_WIDE`）。
-旧的 `DEC_SCAN_LE` 模式（扫描下界 `a[p]-1`）已从共通框架删除，数值 1 留空号。
+**当前复原产物**：`src/notations/pps4.ts`（`DEC_SCAN_LE`）与
+`src/notations/pps4_v2.ts`（`DEC_SCAN_LE_WIDE`）并存；C++ 侧对应
+`docs/restored/cpp/notations/pps4.cpp` 与 `pps4_v2.cpp`。
+共通框架 `DecMode` 里 `DEC_SCAN_LE: 1` 已恢复，`DEC_SCAN_LE_WIDE: 4` 保留，
+另加第三批的 `DEC_SCAN_EQ_WIDE: 5`。
 
 ---
 
@@ -152,17 +159,21 @@ C++ `docs/restored/cpp/common.h` 与 TS `src/notations/core/seq.ts` 的 `txar()`
 
 ---
 
-## 五、2026-11-08 的替换清单
+## 五、版本沿革（2026-11-01 → 11-15）
 
-| 动作 | 文件 |
+| 日期 | 状态 |
 |---|---|
-| 删除旧记号 | `src/notations/pps4.ts`（旧内容）、`src/notations/pps4_v2.ts`、`docs/restored/cpp/notations/pps4_v2.cpp` |
-| 提升为 `pps4` | `src/notations/pps4.ts`（新内容）、`docs/restored/cpp/notations/pps4.cpp` |
-| 注册表 | `src/notations/index.ts`（31 → 30）、`src/engine/plugins.ts`（删 `pps4_v2` 名字与 BUILTINS 条目） |
-| 共通框架 | `src/notations/core/seq.ts`、`docs/restored/cpp/common.h`：删 `DEC_SCAN_LE`，`DEC_SCAN_LE_WIDE` 成为 PPS4 唯一模式 |
-| 测试 | `tests/verify_notations.mjs` 新增 A7 组并更新 B 组期望值（88 → 95 条） |
-| 名字 | `name` = `Parented Predecessor Sequence 4`（无后缀），`check_names.mjs` 30 个一致 |
+| 11/01 | 第一批 30 个记号：`pps4` = `DEC_SCAN_LE`（下界 `a[p]-1`） |
+| 11/07 | 第二份 exe.c 给出宽扫描实现，作为新记号 `pps4_v2` 加入，注册表 30 → 31 |
+| 11/08 | **误判**：把 `pps4_v2` 扶正为唯一 `pps4`，删掉原版与 `DEC_SCAN_LE`，注册表 31 → 30 |
+| **11/15** | **归位**：第三批 `pps4.exe.c` 回到 11/1 原版 → `pps4` 恢复 `DEC_SCAN_LE`；宽扫描版恢复为独立记号 `pps4_v2`；另加 `pps2_precpr` / `ppm2_precpr` / `pps4_fourth`，注册表 30 → **34** |
 
-完整逐函数 diff、546 条对拍原始输出、`txar` 推导与改动文件副本仍逐字保留在
-[`pps4-v2-changes/`](./pps4-v2-changes/README.md)；那是 11/7 的历史快照，
-不代表当前路径与计数。
+11/15 这一轮的逐份差异、三处新规则、集成注意事项与验证原始输出见
+[`pps-precpr-batch/`](./pps-precpr-batch/README.md)；落地清单见
+[`pps-precpr-batch/STATUS.md`](./pps-precpr-batch/STATUS.md) 与
+[`CHANGELOG.md`](./CHANGELOG.md)。
+
+> 本文与 `pps4-v2-changes/` 记录的**两版 `Ex()` 逐函数对照、546 条命令对拍的
+> 53 条差异、`txar()` 步进公式推导**依然有效——它们记录的是两版规则本身，
+> 与「哪一版叫 `pps4`」无关。回归用例 `tests/verify_notations.mjs` 的
+> A7 / B 组把两版期望值分别固化在 `pps4` 与 `pps4_v2` 上，防止再次弄混。

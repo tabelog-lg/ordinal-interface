@@ -1,6 +1,13 @@
 /**
  * 一维序列类记号的共通框架（对应复原版 C++ 的 common.h）。
  *
+ * 2026-11-15 第三批（pps-precpr-batch）：以用户交付的 11/15 版为基准，
+ * 加入 DEC_SCAN_EQ_WIDE、ppsPrecpr()、ppsEx 的 precprMode / fourthMode 开关，
+ * 并把 DEC_SCAN_LE 恢复为 pps4 的模式；同时**保留**了本仓库较新的三处内容：
+ *   ① 11/07 审查修正（"0" 零表达式特判、fsLimit 统一 0-based）；
+ *   ② 11/08 性能优化（seqCompare / seqCompare1 去掉多余的 502 元素数组）。
+ * 因此本文件不是用户交付版的逐字拷贝，见 docs/pps-precpr-batch/STATUS.md。
+ *
  * 内部表示：int a[500]，以 0 作结束哨兵。部分记号为把 0 让给哨兵，
  * 存储时整体 +1（BIAS=1），输出时再 -1。
  * 原程序用全局量 x / y / l / pm[] 在函数间传递尺寸，这里改成类的字段，
@@ -31,6 +38,7 @@ export function txar(s: string, bias = 0): number[] {
   const buf = new Array<number>(501).fill(0);
   // "0" 是协议约定的零表达式（arout 对空序列的输出），不是含一个元素 0 的序列。
   // bias=1 的记号若不特判，会把它读成 [1] 并把 typeOf("0") 误判为后继。
+  // 2026-11-07 审查修正，2026-11-15 合并第三批 seq.ts 时保留。
   if (s === '0') return buf;
   const len = s.length;
   let n = 0;
@@ -76,7 +84,7 @@ export function arout1(a: number[]): string {
 export function seqLimit(n: number, _bias: number): number[] {
   const a = new Array<number>(501).fill(0);
   for (let i = 0; ; i++) {
-    if (n + 1 < i) break;
+    if (n + 1 < i) break;   // 2026-11-07：统一 0-based（原版多吐一个元素）
     a[i] = i + 1;
   }
   return a;
@@ -87,7 +95,7 @@ export function seqLimitExact(n: number, _bias: number): number[] {
   const a = new Array<number>(501).fill(0);
   a[0] = 1;
   for (let i = 1; ; i++) {
-    if (n + 1 < i) break;
+    if (n + 1 < i) break;   // 同上
     a[i] = i + 1;
   }
   return a;
@@ -108,7 +116,7 @@ export function seqLimitOne(_n: number): number[] {
 export function seqLimitTwo(n: number): number[] {
   const a = new Array<number>(501).fill(0);
   a[0] = 1;
-  a[1] = n + 2;
+  a[1] = n + 2;            // 同上：第 n 项 = 1,n+2
   return a;
 }
 
@@ -124,8 +132,8 @@ export function seqType0(s: string, bias: number): string {
 
 /** compare0: 逐位比较，a<b 输出 "2"，否则输出 "1" */
 export function seqCompare(sa: string, sb: string, bias: number): string {
-  // 原实现多分配一个 502 元素数组再把 p 整段复制进去；p[i] ?? 0 直接比即可，
-  // 读越界与「补 0 缓冲」等价，输出逐字相同。
+  // 2026-11-08 性能优化：原实现多分配一个 502 元素数组再把 p 整段复制进去；
+  // p[i] ?? 0 直接比即可，读越界与「补 0 缓冲」等价，输出逐字相同。
   const p = txar(sa, bias);
   const q = txar(sb, bias);
   // 原程序靠「读到数组之外」来终止（未定义行为）；这里显式给上界，
@@ -187,52 +195,86 @@ export function max2(a: number, b: number): number {
 export const DecMode = {
   /** PPS2 / PPS3：a[x-1] -= 1 */
   DEC_MINUS1: 0,
-  // 数值 1 曾是旧版 PPS4 的 DEC_SCAN_LE（扫描下界 a[p]-1、回退写在循环体内）。
-  // 该复原版与用户提供的 exe 在命令 4 上不符，2026-11-08 随记号一起删除，
-  // 数值 1 不再使用；保留空号以便与 docs/pps4-v2-changes/ 的对照表对齐。
+  /** PPS4（2026-11-15 第三批：回到 11/1 原版）：向下扫到 a[c] <= a[p]，
+   *  下界 a[p]-1、回退写在循环体内 */
+  DEC_SCAN_LE: 1,
   /** weak / third：向下扫到 a[c] == a[p] */
   DEC_SCAN_EQ: 2,
   /** second / extremely weak：同上，且遇更小值直接跳到边界 */
   DEC_SCAN_EQ_SKIP: 3,
-  /** PPS4（当前唯一版本）：条件为 a[c] <= a[p]，降级扫描向左一直到下标 0，
-   *  且「扫完没命中就回退父值」移到循环外。见 docs/pps4-v2.md。 */
+  /** 独立记号 pps4_v2（11/7 第二份 exe.c）：条件同 DEC_SCAN_LE，
+   *  但降级扫描向左一直到下标 0、回退移到循环外 */
   DEC_SCAN_LE_WIDE: 4,
+  /** PPS4 fourth：条件 a[c]==a[p]、下界 0、回退在循环外 */
+  DEC_SCAN_EQ_WIDE: 5,
 } as const;
 export type DecMode = (typeof DecMode)[keyof typeof DecMode];
 
-export function ppsEx(a: number[], n: number, x: number, decMode: DecMode, liftMode: boolean): void {
+/**
+ * 原程序 precpr(int*, int*, int)：比较 a[A..A+m] 与 a[B..B+m] 的字典序。
+ * 返回 1 = B 侧先出现更小值；2 = A 侧先出现更小值；0 = 前 m+1 项全相等。
+ * PPS2 / PPM2 的「precpr 版」用它过滤「是否回落到父值」的判定。
+ */
+export function ppsPrecpr(a: number[], A: number, B: number, m: number): number {
+  const g = (i: number) => a[i] ?? 0;
+  for (let k = 0; ; k++) {
+    if (m < k) return 0;
+    if (g(A + k) < g(B + k)) return 2;
+    if (g(B + k) < g(A + k)) return 1;
+  }
+}
+
+/** ppsEx 的可选变体开关（不影响已有记号） */
+export interface PpsExOptions {
+  /** 步骤 1 用 precpr 过滤（PPS2 第三批） */
+  precprMode?: boolean;
+  /** 步骤 3 提升点第一段写回原末元素值 v（PPS4 fourth） */
+  fourthMode?: boolean;
+}
+
+export function ppsEx(
+  a: number[], n: number, x: number, decMode: DecMode, liftMode: boolean,
+  opts: PpsExOptions = {},
+): void {
   const g = (i: number) => a[i] ?? 0;
   const v = g(x - 1); // 末元素（存储值，真实值 = v-1）
   const p = v - 2; // 父下标
   const L = x - 1 - p; // 每一段的长度
 
   // --- 步骤 1：若末元素与其父之间存在与父同值的元素，先把末元素拉回父值 ---
-  for (let i = x - 2; i > p; i--) if (g(i) === g(p)) a[x - 1] = g(p);
+  //    precpr 版（第三批 PPS2）：同值还不够，还要求 precpr(&a[p], &a[i], L) != 1，
+  //    即「i 侧后缀不小于 p 侧后缀」才回落。原程序里对应 goto LAB 的分支。
+  for (let i = x - 2; i > p; i--) {
+    if (g(i) === g(p) && (!opts.precprMode || ppsPrecpr(a, p, i, L) !== 1))
+      a[x - 1] = g(p);
+  }
 
   // --- 步骤 2：末元素降级 ---
   if (g(x - 1) !== g(p)) {
     if (decMode === DecMode.DEC_MINUS1) {
       a[x - 1] = g(x - 1) - 1;
-    } else if (decMode === DecMode.DEC_SCAN_LE_WIDE) {
-      // ★ 当前 PPS4：下界从 g(p)-1 放宽到 0，且"扫完没命中就回退父值"
+    } else if (decMode === DecMode.DEC_SCAN_LE_WIDE || decMode === DecMode.DEC_SCAN_EQ_WIDE) {
+      // ★ pps4_v2 / pps4_fourth：下界从 g(p)-1 放宽到 0，且"扫完没命中就回退父值"
       //   移到循环外（c < 0）。反编译产物里对应
       //     for(local_c = a[x-1]-3; -1 < local_c; local_c--)
       //   与 if(local_c == -1) a[x-1] = a[iVar2];
-      //   进入本分支时 a[x-1] 仍是原值 v、p = v-2，故 a[a[x-1]-2]
+      //   进入本分支时 a[x-1] 仍是原值 v、p = v-2，故新版的 a[a[x-1]-2]
       //   与旧版的 a[iVar2] 是同一个元素。
+      // fourth 用严格相等（==），v2 用 <=；其余结构相同
+      const eq = decMode === DecMode.DEC_SCAN_EQ_WIDE;
       let c = g(x - 1) - 3;
       for (; c >= 0; c--) {
-        if (g(c) <= g(p)) {
+        if (eq ? g(c) === g(p) : g(c) <= g(p)) {
           a[x - 1] = c + 2;
           break;
         }
       }
       if (c < 0) a[x - 1] = g(p);
     } else {
-      // 余下只有 DEC_SCAN_EQ / DEC_SCAN_EQ_SKIP（四个 PPS4 弱化变体），
-      // 命中条件恒为 a[c] == a[p]。
+      // DEC_SCAN_LE（当前 pps4）/ DEC_SCAN_EQ / DEC_SCAN_EQ_SKIP（四个弱化变体）。
+      // 2026-11-15 第三批把 DEC_SCAN_LE 恢复为 pps4 的正式模式。
       for (let c = g(x - 1) - 3; g(p) - 1 <= c; c--) {
-        const hit = g(c) === g(p);
+        const hit = decMode === DecMode.DEC_SCAN_LE ? g(c) <= g(p) : g(c) === g(p);
         if (hit) {
           a[x - 1] = c + 2;
           break;
@@ -249,7 +291,13 @@ export function ppsEx(a: number[], n: number, x: number, decMode: DecMode, liftM
       const i = x - 1 + c * L + j;
       if ((i - p) % L === 0) {
         // 提升点
-        if (!liftMode) a[i + L] = g(i);
+        if (opts.fourthMode) {
+          // ★ fourth：第一段(c==0)且末元素已降级时写回原末元素值 v，
+          //   其余段写 a[i]+L；未降级（a[x-1]==a[p]）时直接复制。
+          if (g(x - 1) === g(p)) a[i + L] = g(i);
+          else if (c === 0) a[i + L] = v;
+          else a[i + L] = L + g(i);
+        } else if (!liftMode) a[i + L] = g(i);
         else if (g(x - 1) === g(p)) a[i + L] = g(i);
         else a[i + L] = g(i) + L;
       } else if (v - 1 < g(i - L)) {

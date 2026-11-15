@@ -91,8 +91,12 @@ from pathlib import Path
 
 # ---------------------------------------------------------------------------
 # 你给出的 26 个 exe 文件名 -> 仓库 src/notations/ 里的记号 id
-#   （值不含 .exe 扩展名；仓库共 30 个 TS 记号，其中 pps4_weak / pps4_second /
-#     pps4_third / pps4_extremely_weak 这 4 个 PPS4 变体你没有对应 exe，默认跳过）
+#   （值不含 .exe 扩展名；仓库共 34 个 TS 记号，默认跳过 8 个：
+#    4 个 PPS4 弱化变体 + 11/15 第三批的 pps2_precpr / ppm2_precpr /
+#    pps4_fourth / pps4_v2，都没有对应 exe）
+#   注意 2026-11-15：pps4 已归位到 11/1 原版；若你手里的
+#   "Parented Predecessor Sequence 4.exe" 是 11/7 宽扫描口径，请用
+#   --exe-map '{"pps4_v2":"Parented Predecessor Sequence 4"}' 复验那一版。
 # ---------------------------------------------------------------------------
 EXE_MAP: dict[str, str] = {
     "zero_y": "0-Y",

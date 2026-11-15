@@ -19,6 +19,12 @@
 > [`reviews/audit-crosscheck-summary.json`](./reviews/audit-crosscheck-summary.json) 与
 > [`reviews/audit-diff-details.txt`](./reviews/audit-diff-details.txt)。
 >
+> **2026-11-15 追加第三批**：`pps4` 归位到 11/1 原版、宽扫描版改为独立记号
+> `pps4_v2`，另加 3 个 precpr 新记号（注册表 30 → 34）。本文件 §1~§2 的
+> 「改了什么 / 明确不改什么」口径不变，新增的回归 E 组与重算的 D1 快照哈希
+> 锁住了这一轮没有动到既有 29 个记号的输出。详见
+> [`pps-precpr-batch/STATUS.md`](./pps-precpr-batch/STATUS.md)。
+>
 > **2026-11-08 追加一轮纯性能优化**（不改任何输出）：A/B 组内部优化 + 展开树
 > 连续展开 OOM 护栏，详见 [`performance.md`](./performance.md)。本文件 §1~§2 的
 > 「改了什么 / 明确不改什么」口径不变，新增的回归组 D 用全量输出快照哈希

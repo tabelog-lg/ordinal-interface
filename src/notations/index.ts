@@ -1,5 +1,5 @@
 /**
- * 30 个 ONP2 记号的注册表。
+ * 34 个 ONP2 记号的注册表。
  *
  * 每个记号都实现 src/types.ts 里的 ONP2Plugin 接口（五个纯函数），
  * 可以直接交给序数界面网页版的宿主（EngineHost）加载。
@@ -22,13 +22,17 @@ import { parentedBms } from './parented_bms';
 import { ppm } from './ppm';
 import { ppm00t } from './ppm00t';
 import { ppm3 } from './ppm3';
+import { ppm2Precpr } from './ppm2_precpr';
 import { pps2 } from './pps2';
+import { pps2Precpr } from './pps2_precpr';
 import { pps3 } from './pps3';
 import { pps4 } from './pps4';
 import { pps4ExtremelyWeak } from './pps4_extremely_weak';
 import { pps4Second } from './pps4_second';
 import { pps4Third } from './pps4_third';
 import { pps4Weak } from './pps4_weak';
+import { pps4Fourth } from './pps4_fourth';
+import { pps4V2 } from './pps4_v2';
 import { prssParented } from './prss_parented';
 import { pssHydra } from './pss_hydra';
 import { remainderRetention } from './remainder_retention';
@@ -55,13 +59,17 @@ export const NOTATIONS: Record<string, ONP2Plugin> = {
   ppm: ppm,
   ppm00t: ppm00t,
   ppm3: ppm3,
+  ppm2_precpr: ppm2Precpr,
   pps2: pps2,
+  pps2_precpr: pps2Precpr,
   pps3: pps3,
   pps4: pps4,
   pps4_extremely_weak: pps4ExtremelyWeak,
   pps4_second: pps4Second,
   pps4_third: pps4Third,
   pps4_weak: pps4Weak,
+  pps4_fourth: pps4Fourth,
+  pps4_v2: pps4V2,
   prss_parented: prssParented,
   pss_hydra: pssHydra,
   remainder_retention: remainderRetention,
