@@ -219,9 +219,12 @@ Linux/macOS 装了 wine 会自动启用。若 `esbuild` 不在常规位置，用
 不用你的 exe 也能验证脚本本身跑得对：
 
 ```bash
-cd docs/restored/cpp && make
+cd docs/restored/cpp && make          # 33 个可执行（含第六/七轮补齐的 3 个 precpr 基准）
 cd ../../
 python tools/crosscheck.py --exe-dir docs/restored/cpp/bin --exe-ext "" --exe-by-id
+# 只练 3 个新基准：
+python tools/crosscheck.py --exe-dir docs/restored/cpp/bin --exe-ext "" --exe-by-id \
+  --only pps2_precpr,pps4_fourth,ppm2_precpr
 ```
 
 ---
@@ -237,7 +240,11 @@ EOF 正常退出与 EOF 不退出两类进程都能正确收尾；造一个「�
 
 **注意 C++ 复原版不是你手里的原始 exe**——复原版和 TS 同源，且自身有若干
 「保留原味」的边界行为，替身跑出的差异只用来证明脚本可用，真实结论请以
-26 个 exe 跑出来的报告为准。
+26 个 exe 跑出来的报告为准。另外 C++ 侧命令 1 是 1-based、TS 是 0-based，
+零/后继表达式的 `fs` 也有短路差异，判读时按
+[`IMPLEMENTATION-NOTES.md`](./IMPLEMENTATION-NOTES.md) §1 的口径处理；
+3 个新 C++ 基准的独立对拍结论见
+[`process-artifacts/INTAKE-2026-11-15-delta.md`](./process-artifacts/INTAKE-2026-11-15-delta.md)。
 
 **测速是另一个工具**：`npm run bench:notations`（[`../tests/bench_notations.mjs`](../tests/bench_notations.mjs)）
 覆盖全部 33 个记号的五个原语与 UI 组合，报告见 [`performance.md`](./performance.md)。

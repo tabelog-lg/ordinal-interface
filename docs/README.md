@@ -65,16 +65,16 @@ docs/
 │  ├─ diagnostics-*.txt              从临时文件包补入的 2 份诊断原始输出
 │  ├─ scripts/                       3 个诊断脚本 + 用法说明
 │  └─ changed-files/                 改动文件副本（repo / onp2-ts / cpp 三套）
-├─ process-artifacts/               ★ 过程性资料总索引 + 两个临时文件集本体（441 文件）
+├─ process-artifacts/               ★ 过程性资料总索引 + 临时文件集本体（463 文件，含 07 增量）
 │  ├─ README.md / INTAKE-2026-11-15.md  总索引与本轮入库清单
-│  ├─ workspace-temp/               405 文件：反编译切片 + 05_pps4_v2 + 06_precpr
+│  ├─ workspace-temp/               417 文件：反编译切片 + 05_pps4_v2 + 06_precpr + 07_remote_audit
 │  ├─ review-temp/                  36 文件：审查验证脚本与原始输出
 │  ├─ scan-result-3.txt             版本扫描原始结果（V0~V12 的依据）
 │  ├─ temp-files.md / diagnostics-rebuilt.md / pps4-v2-temp.md / workspace-extras.md
 │  │                                原有 4 份原件（原包内视角，逐字保留）
 └─ restored/                        ★ 可编译的复原产物（移植依据）
    ├─ README.md                     总说明与对拍流程
-   ├─ cpp/                          30 个记号的 C++ 复原版（make 可构建）
+   ├─ cpp/                          33 个记号的 C++ 复原版（make 可构建）
    ├─ csharp/                       第二批 3 个的 C# / VB.NET 复原版
    ├─ lels-original-source/         LELS 作者原始 C++ 源码
    └─ vb/                           还原出的完整 VB.NET 工程
@@ -113,9 +113,10 @@ docs/
 
 ### C. 过程性资料
 
-[`process-artifacts/`](./process-artifacts/README.md) 只收**说明**，不收过程产物本体。
-三个临时包（扩展名 `.txt`、实为 ZIP）里的反编译切片、远端快照、tarball 缓存、
-编译产物不进工程仓库；清单、来源、以及「哪些已删除且无法恢复」都在那里登记。
+[`process-artifacts/`](./process-artifacts/README.md) 收**说明性文档**，并在
+2026-11-15 第五轮起**逐字收录两个临时文件集与版本扫描结果的本体**（第六/七轮又补了
+`07_cpp_basis_and_remote_audit/` 增量）。未纳入的只有下载缓存、远端内容副本、
+工程文件副本与编译产物；清单、来源、以及「哪些已删除且无法恢复」都在那里登记。
 
 ### D. 移植依据
 
@@ -128,7 +129,7 @@ docs/
 
 [`restored/`](./restored/README.md) 里的 VB 源码保留原文件名与目录结构
 （`My Project\AssemblyInfo.vb` 照原样放在子目录下），这样 `.vbproj` 不用改就能直接构建。
-`cpp/` 下的 30 个可执行是 TS 插件的逐条对拍基准（第三批 3 个新记号暂无 C++ 基准，见 `pps-precpr-batch/STATUS.md`）。
+`cpp/` 下的 **33 个**可执行是 TS 插件的逐条对拍基准；第三批 3 个 precpr 基准已于第六/七轮补齐，见 [`process-artifacts/INTAKE-2026-11-15-delta.md`](./process-artifacts/INTAKE-2026-11-15-delta.md)。
 
 ### F. 对拍工具（2026-11-08 入库）
 
@@ -171,6 +172,9 @@ docs/
 内置总数 32 → 36 → **35**，回归 95 → 115 → **109 条**。
 同轮补发 V0~V12 版本谱系（[`version-lineage.md`](./version-lineage.md)）与
 两个临时文件集本体（[`process-artifacts/INTAKE-2026-11-15.md`](./process-artifacts/INTAKE-2026-11-15.md)）。
+第六/七轮又补发 3 个 C++ 复原基准与远端快照审计增量，见
+[`process-artifacts/INTAKE-2026-11-15-delta.md`](./process-artifacts/INTAKE-2026-11-15-delta.md)；
+`cpp/notations/` 30 → **33**，`make` 产出 33 个可执行。
 
 ---
 

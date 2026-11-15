@@ -1,7 +1,8 @@
 # 过程性资料总索引
 
 > 本目录收录项目进行期间产生的**说明性文档**、工作区临时文件清单，
-> 以及 **2026-11-15 第五轮起两个临时文件集与版本扫描结果的本体**。
+> 以及 **2026-11-15 第五轮起两个临时文件集与版本扫描结果的本体**
+> （第六/七轮又补了 `07_cpp_basis_and_remote_audit/` 增量）。
 > 它们回答的是「复原时依据了哪些中间材料、哪些东西已经不在了」，
 > 与 [`../README.md`](../README.md) 里的正式文档互补。
 >
@@ -10,6 +11,25 @@
 ---
 
 ## 〇、第五轮入库（2026-11-15，先看这个）
+
+### 第六/七轮增量（同日稍后）
+
+用户又发来两个包：`cpp-basis-3.zip.txt`（4 个文件）与
+`ordinal-interface-temp-files-delta.zip.txt`（13 个文件）。前者是**代码**，
+后者是**过程材料**：
+
+| 内容 | 落地 / 归档位置 |
+|---|---|
+| 3 个 C++ 复原基准 `pps2_precpr.cpp` / `pps4_fourth.cpp` / `ppm2_precpr.cpp` | 已落地到 [`../restored/cpp/notations/`](../restored/cpp/README.md)，`cpp/notations/` **30 → 33**，`make -j4` 产出 33 个可执行 |
+| 两份原始说明（`cpp-basis-3` 的 `README.md`、delta 顶层 `README.md`） | [`cpp-basis-3-README.md`](./cpp-basis-3-README.md)、[`temp-files-delta-README.md`](./temp-files-delta-README.md)（逐字） |
+| `07_cpp_basis_and_remote_audit/`（12 文件：目录 README + 5 脚本 + 6 份原始输出） | [`workspace-temp/07_cpp_basis_and_remote_audit/`](./workspace-temp/07_cpp_basis_and_remote_audit/README.md) |
+| 本轮入库说明与独立验证结果 | [`INTAKE-2026-11-15-delta.md`](./INTAKE-2026-11-15-delta.md) |
+
+`workspace-temp/` 从 405 → **417 个文件**；本目录合计 **463 个文件**。
+第六轮的远端快照审计（commit `7d023f6`，646 文件）与第七轮的 C++⇄TS 对拍
+（34978 条 / 3920 条均 0 不一致）证据都在 `07_/evidence/`。
+
+
 
 此前本文件写着「**这里只有说明，没有过程产物本体**」——**这句话已经过时**。
 用户第五轮把两个临时文件集与一份扫描结果发过来了，本体逐字归档：
@@ -73,10 +93,11 @@ workspace-temp/06_pps_precpr_batch/exes/Parented Predecessor Sequence 4.exe.c   
 | Ghidra 反编译核心切片 | `temp/01_decompiled_slices/core/` | 27 个 `*.core.c` | [`workspace-temp/01_decompiled_slices/core/`](./workspace-temp/01_decompiled_slices/core/) |
 | 按函数切开的反编译产物 | `temp/01_decompiled_slices/fns/` | 338 个 `.c`，27 个子目录 | [`workspace-temp/01_decompiled_slices/fns/`](./workspace-temp/01_decompiled_slices/fns/) |
 | 11/7 新版 PPS4 函数区摘录 | `temp/05_pps4_v2/pps4_v2_functions_excerpt.c` | 1 | [`workspace-temp/05_pps4_v2/`](./workspace-temp/05_pps4_v2/) |
-| 诊断脚本与原始输出 | `temp/04_diagnostics_rebuilt/`、`temp/05_pps4_v2/`、`temp/06_pps_precpr_batch/` | 6 + 3 + 9 个脚本、若干 `.txt` | 同上三个子目录；3 个 PPS4 脚本另有正式副本在 [`../pps4-v2-changes/scripts/`](../pps4-v2-changes/scripts/README.md) |
+| 诊断脚本与原始输出 | `temp/04_diagnostics_rebuilt/`、`temp/05_pps4_v2/`、`temp/06_pps_precpr_batch/`、`temp/07_cpp_basis_and_remote_audit/` | 6 + 3 + 9 + 5 个脚本、若干 `.txt` | 同上四个子目录；3 个 PPS4 脚本另有正式副本在 [`../pps4-v2-changes/scripts/`](../pps4-v2-changes/scripts/README.md) |
 | 第三批 8 份 exe.c | `temp/06_pps_precpr_batch/exes/` | 8 | [`workspace-temp/06_pps_precpr_batch/exes/`](./workspace-temp/06_pps_precpr_batch/exes/) |
 | 废弃草稿 / 漏删探针 | `temp/02_abandoned_draft/`、`temp/03_stray_probes/` | 2 | `workspace-temp/` 同名子目录（纯残留，`lels_probe.mjs` 的 import 路径是错的，跑不通） |
 | 审查过程验证脚本与输出 | `审查过程临时文件.zip` | 36 | [`review-temp/`](./review-temp/README.md)；复跑需先重建 `build/`，见包内 `README.md` §2 |
+| 远端快照审计 + 3 个 C++ 基准对拍 | `ordinal-interface-temp-files-delta.zip` | 12 | [`workspace-temp/07_cpp_basis_and_remote_audit/`](./workspace-temp/07_cpp_basis_and_remote_audit/README.md)；复跑依赖 `cpp_verify/bin/` 与 `ts_verify/index.cjs`（编译产物，未收） |
 
 **11/1 旧版 PPS4 基准**：那份完整 `Parented Predecessor Sequence 4.exe.c` 已被
 11/7 新版覆盖，逐字抽出的函数切片
@@ -146,6 +167,7 @@ Simplified -2-Y
 | **PPS4 完整历史（最终判定）** | [`../pps4-history.md`](../pps4-history.md) |
 | **V0~V12 版本谱系 / 扫描原始结果** | [`../version-lineage.md`](../version-lineage.md)、[`./scan-result-3.txt`](./scan-result-3.txt) |
 | **第五轮入库清单** | [`./INTAKE-2026-11-15.md`](./INTAKE-2026-11-15.md) |
+| **第六/七轮入库清单**（3 个 C++ 基准 + 远端审计增量） | [`./INTAKE-2026-11-15-delta.md`](./INTAKE-2026-11-15-delta.md) |
 | 实现基准、改了什么 / 没改什么 | [`../IMPLEMENTATION-NOTES.md`](../IMPLEMENTATION-NOTES.md) |
 | 11 份实现审查报告与基准原文 | [`../reviews/README.md`](../reviews/README.md) |
 | PPS4 两版规则的技术对照（历史） | [`../pps4-v2.md`](../pps4-v2.md) |

@@ -116,7 +116,7 @@ if (c == -1) a[x-1] = a[a[x-1]-2];          // 回退移到循环外
 | `src/notations/pps4.ts` | `ppsEx(..., DEC_SCAN_LE, false)`，`name = 'Parented Predecessor Sequence 4'` |
 | `src/notations/core/seq.ts` | `DEC_SCAN_LE: 1` 生效；数值 4 留空号并注明 V11 已删；`DEC_SCAN_EQ_WIDE: 5` 服务 `pps4_fourth` |
 | `src/notations/index.ts` / `src/engine/plugins.ts` | **33 个**记号 / **35 个**内置；无任何 `pps4_v2` 条目 |
-| `docs/restored/cpp/notations/pps4.cpp` | `DEC_SCAN_LE`；`pps4_v2.cpp` 已删除，`cpp/notations/` 回到 **30 个** |
+| `docs/restored/cpp/notations/pps4.cpp` | `DEC_SCAN_LE`；`pps4_v2.cpp` 已删除，**第五轮当时** `cpp/notations/` 回到 30 个；第六/七轮补齐 3 个 precpr 基准后为 **33 个**（与 PPS4 无关） |
 | `docs/restored/cpp/common.h` | `DEC_SCAN_LE_WIDE` 的枚举值与 `case` 分支都已删除，留注释 |
 | `tests/verify_notations.mjs` | A7 断言「V11 错误代码已从注册表彻底清除」；B 组只固化 V12 期望值；D1 快照哈希 `1857537815`（33 记号） |
 
@@ -134,7 +134,7 @@ ls docs/process-artifacts/workspace-temp/06_pps_precpr_batch/exes/Parented\ Pred
 npm run verify:notations     # 109/109，含 A7 / B 组
 npm run check-names          # 33 个名字 0 不一致
 
-# 3) C++ 复原版命令 4 对照（make 产出 30 个可执行）
+# 3) C++ 复原版命令 4 对照（make 产出 33 个可执行）
 cd docs/restored/cpp && make && printf '2\n0\n4\n1\n0,1\n' | ./bin/pps4
 #    → 0,1   （V12；若得到 0,0 说明又混进了 V11）
 ```

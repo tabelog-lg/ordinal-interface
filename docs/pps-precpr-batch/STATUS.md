@@ -122,17 +122,36 @@
 | `tests/verify_notations.mjs` | A7 改写、B 组两版期望值、C 组 30→34、D1 哈希 `1844714721`、新增 E 组；95 → 115 条 | **109 条**；A7 断言「V11 已从注册表彻底清除」、B 组只留 V12、D1 哈希 **`1857537815`**（33 记号） |
 | `docs/restored/cpp/common.h` | 恢复 `DEC_SCAN_LE: 1` | 第五轮删掉 `DEC_SCAN_LE_WIDE` 枚举值与 `case` 分支，数值 4 留空号 |
 | `docs/restored/cpp/notations/pps4.cpp` | 改回 `DEC_SCAN_LE` | 不变 |
-| `docs/restored/cpp/notations/pps4_v2.cpp` | 从 11/7 归档副本恢复 | **第五轮删除**；`cpp/notations/` 回到 **30 个** |
+| `docs/restored/cpp/notations/pps4_v2.cpp` | 从 11/7 归档副本恢复 | **第五轮删除**；当时 `cpp/notations/` 回到 30 个，第六/七轮补齐 3 个 precpr 基准后为 **33 个** |
 | `docs/pps4-v2.md`、`docs/pps4-v2-changes/STATUS.md` | 状态改写为「两版并存」 | 第五轮改写为「V11 已删除」，并新建 [`../pps4-history.md`](../pps4-history.md) |
-| 各导引文档 | 30 → 34 / 32 → 36 / 30 → 31 | **30 → 33 / 32 → 35 / 30 → 30** |
+| 各导引文档 | 30 → 34 / 32 → 36 / 30 → 31 | **30 → 33 / 32 → 35 / 30 → 30**（C++ 基准数在第六/七轮再由 30 → **33**，见下） |
 
-### C++ 基准的覆盖限制（如实说明）
+### C++ 基准：第六/七轮已补齐（33 个）
 
-用户 11/15 的两个包**只含 TS 源码与文档**，第三批 3 个新记号的 C++ 复原版
-（`pps2_precpr.cpp` / `pps4_fourth.cpp` / `ppm2_precpr.cpp`）**不在交付范围**。
-本仓库 `docs/restored/cpp/notations/` 现有 **30 个**文件，没有为 3 个新记号
-凭空编写 C++ 基准——那样会与「exe 反编译产物」的性质混淆。若日后拿到对应
-`.cpp`，按同样套路补进 `notations/` 即可（`Makefile` 用 `wildcard`，无需登记）。
+本节原写「3 个新记号暂无 C++ 基准、**不在交付范围**，不凭空编写」——那是
+11/15 第四、五轮的事实。用户 11/15 第六/七轮补发了
+`cpp-basis-3.zip.txt`，说明它们**当时就已写好并跑过 `make`，只是没随包发出**。
+现已逐字落地：
+
+| 新增 | 对应 TS 记号 |
+|---|---|
+| `docs/restored/cpp/notations/pps2_precpr.cpp` | `pps2_precpr.ts` |
+| `docs/restored/cpp/notations/pps4_fourth.cpp` | `pps4_fourth.ts` |
+| `docs/restored/cpp/notations/ppm2_precpr.cpp` | `ppm2_precpr.ts` |
+
+`common.h` / `matrix_bms.h` / `main.cpp` / `Makefile` **一个字节未改**（三个文件
+自包含，不依赖任何新增枚举）；`Makefile` 用 `wildcard`，无需登记。
+`cpp/notations/` **30 → 33 个**，`make -j4` 退出码 0、`bin/` 33 个可执行。
+
+**本仓库独立验证**：TS ⇄ 新 C++ 3610 条逐条对拍，只有 2 条不一致，全是
+`type0("0")` 的已知框架差异（TS 判零、exe/C++ 判后继，11/07 审查修正 A3）；
+命令 4 展开 1878 条 / 命令 3 / 命令 5 全部 **0 不一致**。用户交付包的更大规模
+证据是 34978 条与 3920 条，均 0 不一致。全量比时另有两类框架差异（命令 1 的
+1-based vs 0-based、零/后继 `fs` 短路返回原串）与 432 条 C++ 卡死（原程序不
+校验输入定义域），都不是这 3 个 `.cpp` 的问题。逐项见
+[`../process-artifacts/INTAKE-2026-11-15-delta.md`](../process-artifacts/INTAKE-2026-11-15-delta.md)。
+
+`ppm2_precpr.cpp` 的 `precpr2()` 仍是**按语义直译**、未经源 exe 复核，限制见本文件 §六。
 
 ---
 
@@ -149,7 +168,7 @@
 | `npm run verify:notations` | **109 / 109** |
 | `npm run integration` | 33 个记号初始化 0 失败 |
 | 前端 `main.ts` / `selftest.ts` esbuild 打包 | 通过 |
-| `docs/restored/cpp && make` | 30 个可执行，0 错误 |
+| `docs/restored/cpp && make` | **33 个可执行，0 错误**（第六/七轮补齐 3 个 C++ 基准后） |
 | `npm run bench:notations` 全 33 记号 | **0 异常**（11/08 的连续展开护栏继续生效） |
 | 仓库内文件名全 ASCII / 导引文档相对链接 | 0 个非 ASCII / 0 个失效 |
 
@@ -186,9 +205,11 @@ npm install
 npm run verify:notations       # 109 条，含 A7 / B / E 组
 npm run check-names            # 33 个名字 0 不一致
 npm run bench:notations        # 全 33 记号测速
-cd docs/restored/cpp && make   # 30 个 C++ 复原版
+cd docs/restored/cpp && make   # 33 个 C++ 复原版
 ```
 
 > 本目录 `01`~`04`、`evidence/`、`scripts/` 全部是用户 11/15 的原始交付，
 > 其中路径、计数（31 / 33）与「两版并存」的描述是**第四轮当时状态**；
 > 当前路径与计数请以本文件与 [`../pps4-history.md`](../pps4-history.md) 为准。
+> C++ 基准数另于第六/七轮由 30 → **33**，见 §四 与
+> [`../process-artifacts/INTAKE-2026-11-15-delta.md`](../process-artifacts/INTAKE-2026-11-15-delta.md)。

@@ -5,7 +5,7 @@
 
 | 目录 | 内容 |
 |---|---|
-| `cpp/` | 30 个记号的 **C++ 复原版**（第一批 27 个 C++ exe + 第二批 3 个 VB.NET exe 的 C++ 移植） |
+| `cpp/` | 33 个记号的 **C++ 复原版**（第一批 27 个 C++ exe + 第二批 3 个 VB.NET exe 的 C++ 移植） |
 | `csharp/` | 第二批 3 个记号的 **VB.NET/C# 复原版**（还原回原始语言） |
 | `lels-original-source/LELS.cpp` | **LELS 的原始 C++ 源码**（作者提供）—— 唯一一个有原始源码的记号，用来给 `cpp/` 和 `src/notations/lels.ts` 做逐条对拍 |
 
@@ -32,7 +32,7 @@
 #       指针，跑命令 4 前需要给它补一个缓冲区（作者漏了声明）。
 g++ -O0 -o /tmp/lels_orig lels-original-source/LELS.cpp
 
-cd docs/restored/cpp && make          # 产出 bin/ 下 30 个可执行
+cd docs/restored/cpp && make          # 产出 bin/ 下 33 个可执行
 python3 test.py                       # 自洽性不变量（27 个 C++ 记号）
 python3 tools/check_vb.py             # 第二批 3 个：与 VB 直译版对拍
 ```
@@ -50,7 +50,9 @@ cd docs/restored/csharp/SimplifiedPrimitiveSequence && dotnet run
 11/7 那份宽扫描实现是 **V11 错误代码**（下界 0、回退循环外），
 11/08 曾误把它扶正为 `pps4`，11/15 已纠正并**整体删除**：
 `pps4_v2.cpp` / `pps4_v2.ts`、`DEC_SCAN_LE_WIDE` 枚举与分支都不再存在，
-`cpp/notations/` 回到 30 个文件。
+**第五轮当时** `cpp/notations/` 回到 30 个文件；第六/七轮补齐 3 个 precpr
+C++ 基准后为 **33 个**（与 PPS4 版本判定无关），见
+[`../process-artifacts/INTAKE-2026-11-15-delta.md`](../process-artifacts/INTAKE-2026-11-15-delta.md)。
 
 完整时间线见 [`../pps4-history.md`](../pps4-history.md)，两版规则的技术对照见
 [`../pps4-v2.md`](../pps4-v2.md)，11/7 历史归档见

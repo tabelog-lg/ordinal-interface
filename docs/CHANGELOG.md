@@ -5,6 +5,102 @@
 
 ---
 
+## 2026-11-15（第六、七轮）：3 个 C++ 复原基准补齐 + 远端快照审计材料入库
+
+来源：用户本轮发来两个扩展名 `.txt`、实际是 ZIP 的包 ——
+`cpp-basis-3.zip.txt`（4 文件）与 `ordinal-interface-temp-files-delta.zip.txt`（13 文件）。
+第六轮「再看一下远端情况」、第七轮「补 3 个 C++ 基准」的临时材料一并交付。
+
+### 1) 代码：3 个 C++ 复原基准落地（唯一代码改动）
+
+第五轮曾如实写明「第三批 3 个新记号暂无 C++ 基准、用户交付包只含 TS 源码，
+不凭空编写」。用户说明它们**当时就已写好并跑过 `make`，只是没随包发出**，
+现逐字落地：
+
+| 新增 | 对应 TS 记号 | `name0()` |
+|---|---|---|
+| `docs/restored/cpp/notations/pps2_precpr.cpp` | `pps2_precpr.ts` | `Parented Predecessor Sequence 2 (precpr)` |
+| `docs/restored/cpp/notations/pps4_fourth.cpp` | `pps4_fourth.ts` | `fourth weak Parented Predecessor Sequence 4` |
+| `docs/restored/cpp/notations/ppm2_precpr.cpp` | `ppm2_precpr.ts` | `Parented Predecessor Matrix 2 (precpr)` |
+
+`common.h` / `matrix_bms.h` / `main.cpp` / `Makefile` **一个字节未改**（三个文件
+自包含，不依赖任何新增枚举，含已删除的 `DEC_SCAN_LE_WIDE` 与只服务 `pps4_fourth`
+的 `DEC_SCAN_EQ_WIDE`）；`Makefile` 用 `$(wildcard notations/*.cpp)` 自动纳入。
+`cpp/notations/` **30 → 33**，`make -j4`（`g++ -O2 -std=c++17 -Wall`）退出码 0、
+`bin/` 33 个可执行；警告仅 3 条 `ppm*.cpp` 的 `static int *base` 未使用（原工程固有）。
+`cpp/test.py` 是最早 27 个记号的自洽脚本，本就不覆盖这 3 个，未动。
+
+> `pps4_fourth.cpp` 头注释里的「同 `pps4_v2` 但用 `==` 而非 `<=`」是 11/15 交付时
+> 的写法，逐字保留；仓库里已无 `pps4_v2` 记号或 C++ 基准。见
+> [`pps4-history.md`](./pps4-history.md)。
+
+### 2) 本仓库独立验证（不照抄交付包数字）
+
+| 检查 | 结果 |
+|---|---|
+| 三个 `name0()` 与 TS `NOTATION_NAMES` | 握手输出逐字一致 |
+| **TS ⇄ 新 C++ 逐条对拍** 3610 条 | **不一致 2 条**，全是 `type0("0")`：TS 判零（`1`）、C++/exe 判后继（`2`），属 11/07 审查修正确定的框架层差异（现有 30 个 C++ 复原版同样如此） |
+| 命令 4 展开 / 命令 3 `pred` / 命令 5 `compare0` | 1878 / 806 / 120 条，**均 0 不一致**（命令 5 按协议 `1/2/0` ↔ TS boolean 归一） |
+| 命令 4 中 C++ 卡死 | **78 条**，全是多列矩阵列数不齐 / 末行退化，原 exe 不校验定义域、C++ 忠实复原所以卡住；TS 侧有 11/07 护栏能返回 |
+
+语料：序列长度 1..4、值 0..3 全组合（340 个），矩阵 2~4 行 × 1~3 列（126 个）；
+仅对 TS `typeOf === '3'` 的极限表达式比命令 4。用户交付包另有更大规模证据：
+`07_/evidence/limit-filtered.txt` **34978 条 0 不一致**、
+`multicol-precise.txt` **3920 条 / 432 条 C++ 卡死 / 0 不一致**；
+`full-diff.txt` 的 5267 条差异归因后只有两类框架差异（命令 1 的 1-based vs
+0-based、零/后继 `fs` 短路返回原串）。
+
+**沿用限制**：`ppm2_precpr.cpp` 的 `precpr2()` 是对 Ghidra 输出的按语义直译
+（`local_14` 未初始化、`local_4d8[]` 可能越界），对拍只能证明与 TS 一致，
+**不能证明与原始 exe 逐字节一致**；这一支没有源 exe 复核过。
+
+### 3) 过程材料入库（逐字，未改写）
+
+| 内容 | 位置 |
+|---|---|
+| `07_cpp_basis_and_remote_audit/`（12 文件：目录 README + 5 脚本 + 6 份原始输出） | [`process-artifacts/workspace-temp/07_cpp_basis_and_remote_audit/`](./process-artifacts/workspace-temp/07_cpp_basis_and_remote_audit/README.md) |
+| `cpp-basis-3` 的 `README.md`（5,539 B） | [`process-artifacts/cpp-basis-3-README.md`](./process-artifacts/cpp-basis-3-README.md) |
+| delta 顶层 `README.md`（4,088 B） | [`process-artifacts/temp-files-delta-README.md`](./process-artifacts/temp-files-delta-README.md) |
+| 新增入库说明（含本仓库独立验证） | [`process-artifacts/INTAKE-2026-11-15-delta.md`](./process-artifacts/INTAKE-2026-11-15-delta.md) |
+
+`workspace-temp/` 405 → **417 文件**，`process-artifacts/` 共 **463 文件**，
+仓库总计 646 → **664 文件**。两份原文是「原包内视角」，其中「远端 646 文件 /
+30 个 C++ 基准」是第六/七轮当时的状态，由导航层说明当前状态。
+
+第六轮远端快照审计：commit `7d023f62dd957147b6b6373eb45a5912dddda636`、
+736 条目 / 646 文件、33 记号（无 `pps4_v2`）、30 个 C++ 基准（无 `pps4_v2.cpp`）
+—— 即第五轮交付包推上远端后的状态；本轮落地 3 个 `.cpp` 后 C++ 基准变成 33。
+
+**未纳入**：下载缓存 `remote_main.zip`（1.1 MB）、远端内容副本、工程文件副本
+（`cpp_verify/` / `ts_verify/`）、编译产物（`cpp_verify/bin/` / `ts_verify/index.cjs`）、
+已单独交付的 `cpp-basis-3.zip` 本体、内联 heredoc 中间态。复跑依赖与重建步骤见
+`07_/README.md` 的「复跑依赖」一节。
+
+### 4) 文档更新（计数 30 → 33）
+
+`README.md` / `docs/README.md`（含 C 节「只收说明」的旧表述）、
+[`restored/README.md`](./restored/README.md)、
+[`restored/cpp/README.md`](./restored/cpp/README.md)（新增「3 个 C++ 复原基准补齐」一节）、
+`restored/cpp/Makefile` 注释、
+[`pps-precpr-batch/STATUS.md`](./pps-precpr-batch/STATUS.md) §四（把「暂无 C++ 基准 /
+不凭空编写」改为「33 个已齐」+ 实编译与对拍结果）、
+[`crosscheck.md`](./crosscheck.md)（C++ 替身自测补 `--only` 用法与 1-based 判读提示）、
+[`pps4-history.md`](./pps4-history.md) 与
+[`pps4-v2-changes/STATUS.md`](./pps4-v2-changes/STATUS.md)（「回到 30 个」加第六/七轮时效注记）、
+[`process-artifacts/README.md`](./process-artifacts/README.md) 与
+[`INTAKE-2026-11-15.md`](./process-artifacts/INTAKE-2026-11-15.md)。
+所有历史归档原件仍逐字未改写。
+
+### 5) 全套验证
+
+`tsc --noEmit` 零错误、`verify` 全通过、`check-names` 33 个 0 不一致、
+`verify:notations` **109/109**、`integration` 33 个记号 0 失败、前端打包通过、
+`docs/restored/cpp && make -j4` **33 个可执行 0 错误**、
+`tools/crosscheck.py` 语法通过、文件名全 ASCII、导航层相对链接 0 失效。
+TS 侧代码与注册表**未改动**，33 个记号输出快照哈希仍为 `1857537815`。
+
+---
+
 ## 2026-11-15（第五轮）：删除 V11 错误代码、补齐版本谱系与过程材料
 
 来源：用户同日稍后发来的三个文件 —— `ordinal-interface-temp-files.txt`、

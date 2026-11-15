@@ -4,13 +4,15 @@
 > [`../README.md`](../README.md)；实现审查报告 [`../../reviews/README.md`](../../reviews/README.md)；
 > 本轮修正取舍 [`../../IMPLEMENTATION-NOTES.md`](../../IMPLEMENTATION-NOTES.md)。
 
-30 个记号程序复原成一个可以直接 `make` 的 C++ 工程（外加 3 份 C# 复原版）。
-> 2026-11-15 第五轮：11/7 的 V11 宽扫描实现是错误代码，`pps4_v2.cpp` 已删除；
-> 第三批 3 个新记号暂无 C++ 基准（用户交付包只含 TS 源码），
-> 见 [`../../pps-precpr-batch/STATUS.md`](../../pps-precpr-batch/STATUS.md)。
-这批程序其实是**同一份骨架 + 30 个不同的「序数记号系统」**：外壳、解析、输出、
+33 个记号程序复原成一个可以直接 `make` 的 C++ 工程（外加 3 份 C# 复原版）。
+> 2026-11-15 第五轮：11/7 的 V11 宽扫描实现是错误代码，`pps4_v2.cpp` 已删除。
+> 2026-11-15 第六/七轮：补发第三批 3 个 C++ 复原基准
+> （`pps2_precpr` / `pps4_fourth` / `ppm2_precpr`），`cpp/notations/` **30 → 33 个**，
+> 见本节末尾「3 个 C++ 基准补齐」与
+> [`../../process-artifacts/INTAKE-2026-11-15-delta.md`](../../process-artifacts/INTAKE-2026-11-15-delta.md)。
+这批程序其实是**同一份骨架 + 33 个不同的「序数记号系统」**：外壳、解析、输出、
 CRT/MinGW 运行时完全一致，差别只在 `Ex()`（展开规则）和少数几个辅助函数。
-复原版把这个结构显式拆开：一份共通框架 + 30 个记号实现。
+复原版把这个结构显式拆开：一份共通框架 + 33 个记号实现。
 
 分两批进来：
 
@@ -21,11 +23,11 @@ CRT/MinGW 运行时完全一致，差别只在 `Ex()`（展开规则）和少数
 
 ```
 ONP2/
-├── Makefile                 # make 一次构建 30 个可执行到 bin/
-├── main.cpp                 # 30 个 exe 共用的交互外壳
+├── Makefile                 # make 一次构建 33 个可执行到 bin/
+├── main.cpp                 # 33 个 exe 共用的交互外壳
 ├── common.h                 # 共通框架：解析/输出/通用外壳/PPS 家族骨架
 ├── matrix_bms.h             # Bashicu 系矩阵记号的公共部分（父指针、差分）
-├── notations/*.cpp          # 30 个记号，一个 exe 一个文件（含第二批 3 个的 C++ 移植）
+├── notations/*.cpp          # 33 个记号，一个 exe 一个文件（含第二批 3 个的 C++ 移植）
 ├── test.py                  # 自洽性自检（5 项不变量 × 第一批 27 个）
 ├── tools/ref_vb.py          # 第二批 3 个：按 VB 1-based Mid 语义的直译（基准）
 ├── tools/check_vb.py        # 第二批 3 个：C++ 移植 vs VB 直译 的对拍
@@ -44,7 +46,7 @@ ONP2.NET/
 构建 / 使用：
 
 ```bash
-make            # 构建 30 个可执行；make bin/zero_y 只构建一个
+make            # 构建 33 个可执行；make bin/zero_y 只构建一个
 printf '4\n2\n1,2\n' | ./bin/zero_y
 ```
 
@@ -238,3 +240,41 @@ y = max2(colsA, colsB);
 同一轮把 `common.h` 的 `txar()` 步进改成原程序 `flzero()` 揭示的
 `(v + (v==0)) * 100 + 1`（此前误用 `(v+bias) * 100 + 1`，bias=1 时
 `v=9/99/999` 会多跳一位）。C++ 与 TS 两侧同步。
+
+
+---
+
+## 附：3 个 C++ 复原基准补齐（2026-11-15 第六/七轮）
+
+`notations/` 里的 `pps2_precpr.cpp` / `pps4_fourth.cpp` / `ppm2_precpr.cpp` 是
+第三批 3 个 precpr 记号的 C++ 复原基准。它们**当时就已写好并跑过 `make`**，
+只是 11/15 前两轮没随包发出；用户第六/七轮补发后逐字落地。
+`common.h` / `matrix_bms.h` / `main.cpp` / `Makefile` 一个字节未改，
+`Makefile` 的 `$(wildcard notations/*.cpp)` 自动纳入，`cpp/notations/` **30 → 33**。
+
+| 文件 | `name0()` |
+|---|---|
+| `pps2_precpr.cpp` | `Parented Predecessor Sequence 2 (precpr)` |
+| `pps4_fourth.cpp` | `fourth weak Parented Predecessor Sequence 4` |
+| `ppm2_precpr.cpp` | `Parented Predecessor Matrix 2 (precpr)` |
+
+**本仓库验证**：`make -j4` 退出码 0、`bin/` 33 个可执行（警告仅 3 条 `ppm*.cpp`
+的 `static int *base` 未使用，原工程固有）；三个 `name0()` 与 TS `NOTATION_NAMES`
+逐字一致。TS ⇄ 新 C++ 逐条对拍 3610 条，只有 2 条不一致，全是 `type0("0")` 的
+已知框架差异；命令 4 展开 1878 条 / 命令 3 / 命令 5 全部 0 不一致。
+用户交付包另有 34978 条、3920 条（多列矩阵）两份 0 不一致证据。
+
+**全量对拍时会看到两类框架差异**，都不是这 3 个 `.cpp` 的问题，现有 30 个复原版
+同样如此：命令 1 的 1-based（exe/C++ 口径）vs 0-based（11/07 审查修正）、
+以及零/后继表达式 `fs` 短路返回原串（A4 组，保护 `firstExceeding` 谓词单调性）。
+另有 432 条多列矩阵命令 4 让 C++ 卡死（原 exe 不校验输入定义域、`precpr2()`
+沿父链上溯不收敛），TS 侧有护栏能返回；C++ 忠实复原，未加防护。
+
+`ppm2_precpr.cpp` 的 `precpr2()` 是对 Ghidra 输出的**按语义直译**（`local_14`
+未初始化、`local_4d8[]` 可能越界），对拍只能证明它与 TS 一致，**不能证明与
+原始 exe 逐字节一致**；这一支没有源 exe 复核过。
+
+原材料与逐项说明：
+[`../../process-artifacts/INTAKE-2026-11-15-delta.md`](../../process-artifacts/INTAKE-2026-11-15-delta.md)、
+[`../../process-artifacts/cpp-basis-3-README.md`](../../process-artifacts/cpp-basis-3-README.md)、
+[`../../process-artifacts/workspace-temp/07_cpp_basis_and_remote_audit/README.md`](../../process-artifacts/workspace-temp/07_cpp_basis_and_remote_audit/README.md)。

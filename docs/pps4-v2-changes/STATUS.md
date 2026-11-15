@@ -13,7 +13,7 @@
 |---|---|
 | 新增记号 `pps4_v2`，注册表 30 → 31 | **V11 整体删除**，注册表 **33**（另含第三批 3 个 precpr 记号） |
 | `src/notations/pps4_v2.ts` | **已删除**；`src/notations/pps4.ts` 是 V12（`DEC_SCAN_LE`） |
-| `docs/restored/cpp/notations/pps4_v2.cpp` | **已删除**；`cpp/notations/` 回到 **30 个** |
+| `docs/restored/cpp/notations/pps4_v2.cpp` | **已删除**；第五轮当时 `cpp/notations/` 回到 30 个，第六/七轮补齐 3 个 precpr 基准后为 **33 个** |
 | TS `name = 'Parented Predecessor Sequence 4 (v2)'` | 不存在；`pps4` 的 `name` 无后缀 |
 | `DecMode` 加 `DEC_SCAN_LE_WIDE: 4` | **枚举值与 `case` 分支都已删除**，数值 4 留空号；`DEC_SCAN_EQ_WIDE: 5` 只服务 `pps4_fourth` |
 | 命令 5 / 注册表 / 内置总数 33 | 内置总数 **35**（2 + 33） |
