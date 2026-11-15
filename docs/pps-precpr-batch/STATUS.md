@@ -2,9 +2,15 @@
 
 > 本文件是**后加的导航层说明**。本目录其余 12 个文件（4 份 md、4 份 evidence、
 > 4 个脚本）是用户 2026-11-15 交付的原始资料，**逐字归档、未改写**。
-> 配套：[`../pps4-v2.md`](../pps4-v2.md)（PPS4 两版关系）、
-> [`../CHANGELOG.md`](../CHANGELOG.md)（本轮完整改动清单）、
-> [`../performance.md`](../performance.md)（上一轮性能优化，本轮完整保留）。
+>
+> **时效**：本文件记录第三批（11/15 第四轮）的落地过程，并在第五轮
+> （同日稍后，删除 V11 错误代码、补发版本谱系）做了状态更新。带「第五轮」
+> 标注的段落是最终状态，其余为第四轮当时的动作记录。
+>
+> 配套：[`../pps4-history.md`](../pps4-history.md)（PPS4 完整历史）、
+> [`../version-lineage.md`](../version-lineage.md)（V0~V12 谱系）、
+> [`../CHANGELOG.md`](../CHANGELOG.md)（逐轮改动清单）、
+> [`../performance.md`](../performance.md)（11/08 性能优化，本轮完整保留）。
 
 ---
 
@@ -15,14 +21,19 @@
 | `docs-pps-precpr-batch.txt` | 本目录 12 个文件：逐份差异、三处新规则推导、集成注意事项、诊断脚本与原始输出 |
 | `src-notations.txt` | `src/notations/` 40 个文件（含 `core/` 5 个），其中 4 个新记号、6 个本轮改过、其余为随包附带的旧版上下文 |
 
-用户同时明确了三件事：
+第四轮时用户明确了三件事：
 
 1. **2026-11-08 把 `pps4_v2` 扶正为 `pps4` 是错误决定**——11/15 最新的
    `Parented Predecessor Sequence 4.exe.c` 回到了 11/1 原版（下界 `a[p]-1`）。
-2. **任何代码不再「做 v2」**：`pps4` 必须是 11/1 原版；11/7 那份宽扫描实现
-   按用户交付包作为**独立记号 `pps4_v2`** 并存，不再冒充主记号。
+2. **任何代码不再「做 v2」**：`pps4` 必须是 11/1 原版；按当时交付包，
+   11/7 那份宽扫描实现作为独立记号 `pps4_v2` 并存，不再冒充主记号。
 3. **保留上一轮（11/08）的代码优化**：性能 A/B 组、展开树连续展开护栏、
    全记号测速工具与文档，一条都不能丢。
+
+**第五轮追加**：用户明确「把 `pps4_v2` 删掉吧，我之前说了那是错误代码」，
+并补发程序版本谱系（V0~V12）。于是 11/7 那份 V11 宽扫描实现被**整体删除**，
+不再以任何形式保留。版本判定见 §二·2.3 与
+[`../version-lineage.md`](../version-lineage.md)。
 
 ---
 
@@ -32,7 +43,7 @@
 
 | 类别 | 数量 | 判定 |
 |---|---|---|
-| 用户包有、仓库无 | **4** | `ppm2_precpr.ts` / `pps2_precpr.ts` / `pps4_fourth.ts` / `pps4_v2.ts` — 全部按交付原样落地 |
+| 用户包有、仓库无 | **4** | `ppm2_precpr.ts` / `pps2_precpr.ts` / `pps4_fourth.ts` / `pps4_v2.ts` — 第四轮全部按交付原样落地；**第五轮删除了 `pps4_v2.ts`**（V11 错误代码），其余 3 个保留 |
 | 同名且逐字相同 | **20** | 不动 |
 | 同名但内容不同 | **16** | 其中只有 **3 个是本轮真改动**，其余 **13 个是用户包较旧造成的回退差异** |
 
@@ -42,7 +53,7 @@
 |---|---|---|
 | `core/seq.ts`（11/15，10,950 B） | `DecMode` 加 `DEC_SCAN_EQ_WIDE: 5`；恢复 `DEC_SCAN_LE: 1`；导出 `ppsPrecpr()`；`ppsEx()` 加可选 `opts`（`precprMode` / `fourthMode`） | **合并**（见 §三），不是逐字覆盖 |
 | `pps4.ts`（535 B） | 回到 11/1 原版 `DEC_SCAN_LE` | 按交付原样落地 |
-| `index.ts`（11/15，2,869 B） | 注册表 30 → 34，加 4 条 import / 4 个注册项 | 按交付原样落地 |
+| `index.ts`（11/15，2,869 B） | 注册表 30 → 34，加 4 条 import / 4 个注册项 | 按交付原样落地；第五轮删掉 1 条 → **33** |
 
 ### 2.2 13 个「看起来不同、其实不该覆盖」的文件
 
@@ -59,6 +70,27 @@
 说「其余 31 个记号文件一个字节都没动」，指的是用户自己 11/7 的基线；本仓库在
 那之后多了两轮修正与优化，所以不能照字面直接拷贝。
 
+### 2.3 第五轮追加：8 份 exe.c 的版本来源判定
+
+用户 2026-11-15 第五轮给出（逐字）：
+
+> 上一轮我发的那些更新，大部分基于V12，fPPS4基于V11，PPM2和PPS2基于V7；
+> 我无法判断最开始那一批数量最多的都来自哪一个版本，反正这次更新就是对的了。
+> 现在这里：pps4是V12版本，由11/1和11/15发送（见我发的文件内容）；
+> pps4_v2是V11版本（错误代码），由11/7（大概是这时吧）发送。
+
+| 记号 | 来源版本 | 说明 |
+|---|---|---|
+| `pps4`（本轮 `...4.exe.c`） | **V12** | 与 11/1 切片归一化后只差 `undefined4→int` 类型标注；正确口径 |
+| 11/7 宽扫描实现 | **V11** | **错误代码，第五轮整体删除**；发送日期用户标为约数 |
+| `pps4_fourth`（fPPS4） | **V11** | 总表 V12 里该 exe 被实质删除，但 11/15 第三批的 exe.c 里有它，按交付保留为独立记号 |
+| `pps2_precpr` / `ppm2_precpr` | **V7** | 总表 V9 里这两个 exe 被实质删除，但 11/15 第三批的 exe.c 基于 V7 重新导出 |
+| 4 个弱化变体 | 大部分 V12 | 与 11/1 切片逻辑逐字相同，属「无实质变化」，见 `01-diff-from-previous.md` |
+| 首批数量最多的那批产物 | **无法判断** | 文档不推断版本号 |
+
+完整总表与扫描原始结果见 [`../version-lineage.md`](../version-lineage.md)
+与 [`../process-artifacts/scan-result-3.txt`](../process-artifacts/scan-result-3.txt)。
+
 ---
 
 ## 三、`core/seq.ts` 的合并策略（关键）
@@ -70,7 +102,7 @@
 | ① | `txar()` 的 `if (s === '0') return buf;` 零表达式特判 | 11/07 审查修正 A3 |
 | ② | `seqLimit` / `seqLimitExact` / `seqLimitTwo` 的 0-based 修正 | 11/07 审查修正 A1 |
 | ③ | `seqCompare` / `seqCompare1` 去掉多余的 502 元素数组 | 11/08 性能优化 A2 |
-| ④ | 版本注释：`DEC_SCAN_LE` 是当前 `pps4`，`DEC_SCAN_LE_WIDE` 是独立记号 `pps4_v2` | 11/15 版本归位 |
+| ④ | 版本注释：`DEC_SCAN_LE` 是当前 `pps4` | 11/15 版本归位；第五轮补注「数值 4 的 V11 模式已删除」 |
 
 用户交付版的新规则（`ppsPrecpr` / `opts` / `DEC_SCAN_EQ_WIDE` / `fourthMode`）
 **全部保留**。`opts` 默认 `{}`，不传时 `ppsEx()` 的行为与旧版逐字相同——
@@ -83,41 +115,42 @@
 
 ## 四、配套改动（不在用户交付包内）
 
-| 位置 | 改动 |
-|---|---|
-| `src/engine/plugins.ts` | `NOTATION_NAMES` 加 4 条、`BUILTINS` 加 4 条（用户文档给了 3 条，第 4 条是恢复的 `pps4_v2`） |
-| `index.html` | 「其余 30 个记号」→ 34 |
-| `tests/verify_notations.mjs` | A7 改写为版本归位；B 组把两版 PPS4 期望值分别固化在 `pps4` / `pps4_v2`；C 组 30 → 34；D1 快照哈希重算为 `1844714721`；新增 E 组 12 条展开用例 + 3 条差异断言 + 4 条名字断言。**95 → 115 条** |
-| `docs/restored/cpp/common.h` | 恢复 `DEC_SCAN_LE: 1` 与 default 分支里的 `DEC_SCAN_LE` 判定；注释标明 `LE_WIDE` 归 `pps4_v2` |
-| `docs/restored/cpp/notations/pps4.cpp` | 改回 `DEC_SCAN_LE` |
-| `docs/restored/cpp/notations/pps4_v2.cpp` | 从 `pps4-v2-changes/changed-files/cpp/` 的 11/7 副本恢复（Makefile 用通配符，自动纳入） |
-| `docs/pps4-v2.md`、`docs/pps4-v2-changes/STATUS.md` | 状态改写：11/08 扶正是误判，11/15 两版并存 |
-| 各导引文档 | 计数 30 → 34（复原记号）/ 32 → 36（内置）/ 30 → 31（C++ 复原版） |
+| 位置 | 第四轮动作 | 第五轮最终状态 |
+|---|---|---|
+| `src/engine/plugins.ts` | `NOTATION_NAMES` / `BUILTINS` 各加 4 条 | **各 3 条**（删 `pps4_v2`）；33 个复原记号 / 35 个内置 |
+| `index.html` | 「其余 30 个记号」→ 34 | → **33** |
+| `tests/verify_notations.mjs` | A7 改写、B 组两版期望值、C 组 30→34、D1 哈希 `1844714721`、新增 E 组；95 → 115 条 | **109 条**；A7 断言「V11 已从注册表彻底清除」、B 组只留 V12、D1 哈希 **`1857537815`**（33 记号） |
+| `docs/restored/cpp/common.h` | 恢复 `DEC_SCAN_LE: 1` | 第五轮删掉 `DEC_SCAN_LE_WIDE` 枚举值与 `case` 分支，数值 4 留空号 |
+| `docs/restored/cpp/notations/pps4.cpp` | 改回 `DEC_SCAN_LE` | 不变 |
+| `docs/restored/cpp/notations/pps4_v2.cpp` | 从 11/7 归档副本恢复 | **第五轮删除**；`cpp/notations/` 回到 **30 个** |
+| `docs/pps4-v2.md`、`docs/pps4-v2-changes/STATUS.md` | 状态改写为「两版并存」 | 第五轮改写为「V11 已删除」，并新建 [`../pps4-history.md`](../pps4-history.md) |
+| 各导引文档 | 30 → 34 / 32 → 36 / 30 → 31 | **30 → 33 / 32 → 35 / 30 → 30** |
 
 ### C++ 基准的覆盖限制（如实说明）
 
 用户 11/15 的两个包**只含 TS 源码与文档**，第三批 3 个新记号的 C++ 复原版
 （`pps2_precpr.cpp` / `pps4_fourth.cpp` / `ppm2_precpr.cpp`）**不在交付范围**。
-本仓库 `docs/restored/cpp/notations/` 现有 **31 个**文件（原 30 + 恢复的
-`pps4_v2.cpp`），没有为 3 个新记号凭空编写 C++ 基准——那样会与「exe 反编译
-产物」的性质混淆。若日后拿到对应 `.cpp`，按同样套路补进 `notations/` 即可
-（`Makefile` 用 `wildcard`，无需登记）。
+本仓库 `docs/restored/cpp/notations/` 现有 **30 个**文件，没有为 3 个新记号
+凭空编写 C++ 基准——那样会与「exe 反编译产物」的性质混淆。若日后拿到对应
+`.cpp`，按同样套路补进 `notations/` 即可（`Makefile` 用 `wildcard`，无需登记）。
 
 ---
 
-## 五、验证结果
+## 五、验证结果（第五轮最终值）
 
 | 检查 | 结果 |
 |---|---|
-| **原有 30 个记号的输出快照**（8 语料 × `typeOf`/`pred`/`fs(0..3)` + 64 组 `less`） | **29 个逐字不变，只有 `pps4` 按预期回到 11/1 原版** |
-| 4 个新增/恢复记号的展开与 `evidence/behavior-diff-*.txt` 逐条对照 | ✅ 12/12 一致 |
-| `pps4` / `pps4_v2` 的命令 4 在 C++ 复原版与 TS 两侧 | ✅ 逐条一致（6/6） |
+| **34 → 33 的同进程 A/B 快照** | 共同 **33 个记号输出逐字不变**，只有 `pps4_v2` 被移除 |
+| 第四轮的原有 30 个记号快照 | 29 个逐字不变，只有 `pps4` 按预期回到 V12 原版 |
+| 3 个新记号的展开与 `evidence/behavior-diff-*.txt` 逐条对照 | ✅ 12/12 一致 |
+| `pps4` 的命令 4 在 C++ 复原版与 TS 两侧 | ✅ 逐条一致 |
 | `tsc --noEmit` | 零错误 |
-| `npm run verify` / `check-names` | 全通过 / **34 个名字 0 不一致** |
-| `npm run verify:notations` | **115 / 115** |
-| `npm run integration` | 34 个记号初始化 0 失败 |
+| `npm run verify` / `check-names` | 全通过 / **33 个名字 0 不一致** |
+| `npm run verify:notations` | **109 / 109** |
+| `npm run integration` | 33 个记号初始化 0 失败 |
 | 前端 `main.ts` / `selftest.ts` esbuild 打包 | 通过 |
-| `npm run bench:notations` 全 34 记号 | **0 异常**（11/08 的连续展开护栏继续生效） |
+| `docs/restored/cpp && make` | 30 个可执行，0 错误 |
+| `npm run bench:notations` 全 33 记号 | **0 异常**（11/08 的连续展开护栏继续生效） |
 | 仓库内文件名全 ASCII / 导引文档相对链接 | 0 个非 ASCII / 0 个失效 |
 
 ### 一处已知差异（不是实现错误）
@@ -141,7 +174,8 @@
 
 其余三个新记号（PPS2 precpr / PPS4 fourth）与 5 份无实质变化的 pps4 家族
 exe.c 的归一化逐函数对照，见 `01-diff-from-previous.md` 与
-`evidence/func-diff.txt`。
+`evidence/func-diff.txt`。三份 `Ex()` 原文现在都能在
+[`../process-artifacts/workspace-temp/`](../process-artifacts/INTAKE-2026-11-15.md) 里直接查到。
 
 ---
 
@@ -149,12 +183,12 @@ exe.c 的归一化逐函数对照，见 `01-diff-from-previous.md` 与
 
 ```bash
 npm install
-npm run verify:notations       # 115 条，含 A7 / B / E 组
-npm run check-names            # 34 个名字 0 不一致
-npm run bench:notations        # 全 34 记号测速
-cd docs/restored/cpp && make   # 31 个 C++ 复原版
+npm run verify:notations       # 109 条，含 A7 / B / E 组
+npm run check-names            # 33 个名字 0 不一致
+npm run bench:notations        # 全 33 记号测速
+cd docs/restored/cpp && make   # 30 个 C++ 复原版
 ```
 
 > 本目录 `01`~`04`、`evidence/`、`scripts/` 全部是用户 11/15 的原始交付，
-> 其中路径、计数（31 / 33）与「两版并存」的描述是**当时状态**；
-> 当前路径与计数请以本文件为准。
+> 其中路径、计数（31 / 33）与「两版并存」的描述是**第四轮当时状态**；
+> 当前路径与计数请以本文件与 [`../pps4-history.md`](../pps4-history.md) 为准。

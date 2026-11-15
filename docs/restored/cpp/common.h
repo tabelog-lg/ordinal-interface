@@ -274,8 +274,8 @@ enum DecMode {
                          //   ：向下扫到 a[c] <= a[p]，下界 a[p]-1、回退在循环体内
     DEC_SCAN_EQ = 2,     // weak / third：向下扫到 a[c] == a[p]
     DEC_SCAN_EQ_SKIP = 3,// second / extremely weak：同上，且遇更小值跳到边界
-    DEC_SCAN_LE_WIDE = 4 // 独立记号 pps4_v2（11/7 第二份 exe.c）：
-                         //   a[c] <= a[p] 且向左扫到下标 0，回退移到循环外
+    // 数值 4 曾是 DEC_SCAN_LE_WIDE（11/7 的 V11 宽扫描版，错误代码），
+    // 2026-11-15 连同 pps4_v2 一起删除，留空号。见 docs/pps4-history.md
 };
 
 inline void ppsEx(int *a, int n, DecMode decMode, bool liftMode) {
@@ -293,20 +293,8 @@ inline void ppsEx(int *a, int n, DecMode decMode, bool liftMode) {
         case DEC_MINUS1:
             a[x - 1] -= 1;
             break;
-        case DEC_SCAN_LE_WIDE: {
-            // ★ pps4_v2：把降级扫描的下界从 a[p]-1 放宽到 0，
-            //   且"扫完没命中就回退父值"的判断移到循环外（c < 0）。
-            //   反编译产物里对应 for(local_c = a[x-1]-3; -1 < local_c; local_c--)
-            //   与 if(local_c == -1) a[x-1] = a[iVar2];
-            //   进入本分支时 a[x-1] 仍是原值 v、p = v-2，故
-            //   a[a[x-1]-2]（本版写法）与 a[iVar2]（旧版写法）是同一个元素。
-            int c = a[x - 1] - 3;
-            for (; c >= 0; c--) {
-                if (a[c] <= a[p]) { a[x - 1] = c + 2; break; }
-            }
-            if (c < 0) a[x - 1] = a[p];
-            break;
-        }
+        // 数值 4（DEC_SCAN_LE_WIDE，11/7 的 V11 宽扫描版）是错误代码，
+        // 2026-11-15 连同 pps4_v2 一起删除；此处不再有对应 case。
         default:  // DEC_SCAN_LE（pps4）/ DEC_SCAN_EQ / DEC_SCAN_EQ_SKIP（四个弱化变体）
             for (int c = a[x - 1] - 3; a[p] - 1 <= c; c--) {
                 bool hit = (decMode == DEC_SCAN_LE) ? (a[c] <= a[p]) : (a[c] == a[p]);

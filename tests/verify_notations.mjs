@@ -111,15 +111,15 @@ ok('pps4 fs(1,"9,1") 不再把后续元素吞掉', P.pps4.fs(1, '9,1').startsWit
 ok('mfss fs(1,"9,1,2")', P.mfss.fs(1, '9,1,2').startsWith('9'), P.mfss.fs(1, '9,1,2'));
 
 // ════════════════════════════════════════════════
-section('A7. PPS4 版本归位（2026-11-15 第三批 precpr 批次）');
-// 2026-11-08 曾把 11/7 的宽扫描版扶正为 pps4，那是错的：11/15 的
-// Parented Predecessor Sequence 4.exe.c 回到了 11/1 原版（下界 a[p]-1）。
-// 宽扫描版现在作为独立记号 pps4_v2 并存，不再冒充 pps4。
-ok('注册表共 34 个记号', Object.keys(P).length === 34, String(Object.keys(P).length));
-ok('pps4_v2 作为独立记号注册', 'pps4_v2' in P);
+section('A7. PPS4 版本归位与 V11 错误代码清理（2026-11-15 第五轮）');
+// 用户 11/15 明确：pps4 是 V12（11/1 与 11/15 两份 exe.c 逐字相同），
+// 11/7 那份 V11 宽扫描实现是错误代码，不作为任何记号保留。
+// 2026-11-08 曾把它扶正为 pps4，第四轮又作为独立记号并存，两次都已纠正。
+// 完整版本谱系见 docs/pps4-history.md。
+ok('注册表共 33 个记号', Object.keys(P).length === 33, String(Object.keys(P).length));
+ok('V11 错误代码已从注册表彻底清除', !('pps4_v2' in P));
 eq('pps4 的 name 无 (v2) 后缀', P.pps4.name, 'Parented Predecessor Sequence 4');
-eq('pps4 用原版规则（下界 a[p]-1）', P.pps4.fs(1, '0,1'), '0,1');
-eq('pps4_v2 用宽扫描规则', P.pps4_v2.fs(1, '0,1'), '0,0');
+eq('pps4 用 V12 原版规则（下界 a[p]-1）', P.pps4.fs(1, '0,1'), '0,1');
 
 // ════════════════════════════════════════════════
 section('B. 契约锁定：展开规则与 fs(n) 块数偏移保持不变');
@@ -140,24 +140,19 @@ eq('BMS       fs(1,"(0)(1)")', P.bashicu_matrix.fs(1, '(0)(1)'), '(0)(0)');
 eq('KP Hydra  fs(1,"(())")', P.kp_hydra.fs(1, '(())'), '()()');
 eq('PSS Hydra fs(1,"0(1())")', P.pss_hydra.fs(1, '0(1())'), '0(0())');
 eq('pps2      fs(1,"0,1")', P.pps2.fs(1, '0,1'), '0,0');
-// 2026-11-15：pps4 归位到 11/1 原版；宽扫描版改由独立记号 pps4_v2 承载。
-// 下列两组期望值都固化在此，防止今后又把两版弄混。
-eq('pps4      fs(1,"0,1")  = 11/1 原版', P.pps4.fs(1, '0,1'), '0,1');
+// 2026-11-15：pps4 锁定为 V12 口径。11/7 的 V11 宽扫描版已整体删除，
+// 下列期望值固化的是唯一合法的 PPS4 主记号，防止今后再混入错误代码。
+eq('pps4      fs(1,"0,1")  = V12 原版', P.pps4.fs(1, '0,1'), '0,1');
 eq('pps4      fs(2,"0,1")', P.pps4.fs(2, '0,1'), '0,1,1');
 eq('pps4      fs(1,"0,1,2")', P.pps4.fs(1, '0,1,2'), '0,1,2');
 eq('pps4      fs(1,"0,1,2,3,4,5")', P.pps4.fs(1, '0,1,2,3,4,5'), '0,1,2,3,4,5');
 eq('pps4      fs(1,"2,1")', P.pps4.fs(1, '2,1'), '2,1');
-eq('pps4_v2   fs(1,"0,1")  = 11/7 宽扫描', P.pps4_v2.fs(1, '0,1'), '0,0');
-eq('pps4_v2   fs(2,"0,1")', P.pps4_v2.fs(2, '0,1'), '0,0,0');
-eq('pps4_v2   fs(1,"0,1,2")', P.pps4_v2.fs(1, '0,1,2'), '0,1,1');
-eq('pps4_v2   fs(1,"0,1,2,3,4,5")', P.pps4_v2.fs(1, '0,1,2,3,4,5'), '0,1,2,3,4,4');
-eq('pps4_v2   fs(1,"2,1")', P.pps4_v2.fs(1, '2,1'), '2,2');
 eq('coprime   fs(1,"1,3,5,7")', P.coprime.fs(1, '1,3,5,7'), '1,3,5,6');
 eq('residue_class fs(1,"1,3,5,7,9")', P.residue_class.fs(1, '1,3,5,7,9'), '1,3,5,7,8,9,11,13,15');
 eq('LELS      fs(1,"(0,0)(0,1)") 按原作者源码复原', P.lels.fs(1, '(0,0)(0,1)'), '(0)(1)');
 
 // ════════════════════════════════════════════════
-section('C. 宿主组合：序数尺 firstExceeding 在 34 个记号上不抛错');
+section('C. 宿主组合：序数尺 firstExceeding 在 33 个记号上不抛错');
 let rulerBad = [];
 for (const [id, p] of Object.entries(P)) {
   try {
@@ -166,13 +161,13 @@ for (const [id, p] of Object.entries(P)) {
     if (!fe.expr || typeof fe.expr !== 'string') rulerBad.push(id);
   } catch (e) { rulerBad.push(`${id}:${String(e.message || e).slice(0, 30)}`); }
 }
-ok('34 个记号 firstExceeding("0","Limit") 全部可用', rulerBad.length === 0, rulerBad.join(','));
+ok('33 个记号 firstExceeding("0","Limit") 全部可用', rulerBad.length === 0, rulerBad.join(','));
 
 
 // ════════════════════════════════════════════════
 section('D. 性能优化回归：输出逐字不变（2026-11-08）');
 
-// D1. 全量输出快照：30 个记号 × fsLimit(0..7) × (typeOf / pred / fs(0..3)) +
+// D1. 全量输出快照：33 个记号 × fsLimit(0..7) × (typeOf / pred / fs(0..3)) +
 //     64 组 less 交叉比较，FNV-1a 哈希。常量取自**优化前**的远端 main。
 //     若今后有意调整任何记号的输出，需要同步更新这个常量并说明理由。
 function snapshotHash() {
@@ -204,7 +199,7 @@ function snapshotHash() {
   }
   return h >>> 0;
 }
-eq('34 记号全量输出快照 FNV-1a', String(snapshotHash()), '1844714721');
+eq('33 记号全量输出快照 FNV-1a', String(snapshotHash()), '1857537815');
 
 // D2. txma 线性快路径的畸形串回退：嵌套 / 未闭合 / 非数字 / 尾部多余 / 两位数。
 //     期望值全部取自优化前远端 main 的实测输出。
@@ -288,14 +283,15 @@ ok('pps2_precpr ≠ pps2（precpr 过滤生效）',
   P.pps2_precpr.fs(1, '0,0,2,0,2') !== P.pps2.fs(1, '0,0,2,0,2'));
 ok('ppm2_precpr ≠ ppm（4 行才出现差异）',
   P.ppm2_precpr.fs(1, '(0)(2)(2)(2)') !== P.ppm.fs(1, '(0)(2)(2)(2)'));
-ok('pps4_fourth ≠ pps4_v2（== 与首段写回 v）',
-  P.pps4_fourth.fs(2, '0,0,0,0,4') !== P.pps4_v2.fs(2, '0,0,0,0,4'));
+ok('pps4_fourth ≠ pps4（== / 首段写回 v / 下界 0，独立变体）',
+  P.pps4_fourth.fs(2, '0,0,0,0,4') !== P.pps4.fs(2, '0,0,0,0,4'));
 
 // E3. 名字与注册表（check-names 会另做全表比对）
 eq('pps2_precpr name', P.pps2_precpr.name, 'Parented Predecessor Sequence 2 (precpr)');
 eq('ppm2_precpr name', P.ppm2_precpr.name, 'Parented Predecessor Matrix 2 (precpr)');
 eq('pps4_fourth name', P.pps4_fourth.name, 'fourth weak Parented Predecessor Sequence 4');
-eq('pps4_v2 name', P.pps4_v2.name, 'Parented Predecessor Sequence 4 (v2)');
+ok('V11 宽扫描实现不占任何记号 id',
+  !Object.keys(P).some(id => /v2|_v2/i.test(id)));
 
 // E4. 已知差异：evidence 里 pps4_fourth 对 "0,0,0,0,0" 给 "0,0,0,0"，
 //     本仓库的 SeqNotation.fs() 有 11/07 审查修正的「零/后继短路」，

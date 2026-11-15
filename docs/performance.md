@@ -1,10 +1,11 @@
 # 性能评估与优化落地记录
 
 > 2026-11-08 · 基于 `1f429127` 之后的一轮改动。
-> **2026-11-15 补记**：第三批把记号数从 30 扩到 34（含 `pps4` 归位、3 个新记号、
-> `pps4_v2` 恢复为独立记号），本轮的 A/B 组优化、展开树护栏、测速工具**全部保留**。
+> **2026-11-15 补记（第五轮更新）**：第三批把记号数从 30 扩到 34，第五轮又因
+> 删除 V11 错误代码降到 **33**。本轮的 A/B 组优化、展开树护栏、测速工具**全部保留**。
 > 34 记号时代的全量测速原始数据见 [`bench-baseline.json`](./bench-baseline.json)
-> 的 `full_round3_34_notations` 字段；本正文各表的「30 个」是 11/08 当时的真实数值。
+> 的 `full_round3_34_notations`，33 记号的见 `full_round5_33_notations`（均 0 异常）；
+> 本正文各表的「30 个」是 11/08 当时的真实数值。
 >
 > **本轮所有改动都不改任何记号的输出**：全量输出快照逐字一致（回归组 D 锁定），
 > 与序数尺 / 展开树 / `validate` 逼近链的组合行为经实测未变。
@@ -145,7 +146,7 @@ V8 直接 `FATAL ERROR: ... heap out of memory`，页面进程被杀。
 
 ```bash
 npm install
-npm run bench:notations                      # 全 34 个记号
+npm run bench:notations                      # 全 33 个记号
 npm run bench:notations -- --only bashicu_matrix,pps2,lels
 npm run bench:notations -- --timeout 20 --heap 256 --json bench.json
 npm run verify:notations                     # 99 条，含 D 组输出快照锁定
@@ -157,7 +158,8 @@ npm run verify:notations                     # 99 条，含 D 组输出快照锁
 
 **基线数据**：[`bench-baseline.json`](./bench-baseline.json) 收录
 ① 同进程 A/B 加速比、② 11/08 落地后全 30 记号原始数值、③ 落地前全 30 记号原始数值，
-④ 11/15 第三批后全 34 记号原始数值（`full_round3_34_notations`）。
+④ 11/15 第三批后全 34 记号原始数值（`full_round3_34_notations`），
+⑤ 11/15 第五轮删除 V11 错误代码后全 33 记号原始数值（`full_round5_33_notations`）。
 这些是沙盒单次实测的 ms/次，**只用于本仓库自身的前后对比**，跨机器或跨
 Node 版本不可直接比较；要严谨对比请用上面第四节的同进程 A/B 方法。
 

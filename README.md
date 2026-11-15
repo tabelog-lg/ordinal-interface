@@ -25,14 +25,14 @@
 | **序数尺** | 滚轮缩放，沿 0 → 1 → … → ω → ω·2 → … → ω² 一直放大 |
 | **设置** | 配色、对齐模式、密集刻度 / 连续展开、配置导入导出 |
 
-内置 **36 个**记号。前两个由原项目的 VB 示例逐行移植，后 34 个由 ONP2 exe 的
+内置 **35 个**记号。前两个由原项目的 VB 示例逐行移植，后 33 个由 ONP2 exe 的
 反编译产物复原（见 `docs/restored/`）：
 
 | 记号 | 覆盖范围 / 来源 | 表达式示例 |
 |---|---|---|
 | `Omega2 (w^2)` | ω² 以下，由 `examples/Omega2Notation/Program.vb` 逐行移植 | `0` `5` `w` `w*3` `w*3+7` `Limit`（= ω²） |
 | `OmegaOmega (w^w)` | ω^ω 以下，形如 Σ c[i]·ω^i | `w^2` `w^2*3+w*2+5` `w^3+w` `Limit`（= ω^ω） |
-| 34 个复原记号 | Bashicu 矩阵系 / Y 序列系 / PrSS 系 / PPS 系等 | `(0,0)(1,1)(2,2)` `1,2,3` `(()())` `0(1(2()))` |
+| 33 个复原记号 | Bashicu 矩阵系 / Y 序列系 / PrSS 系 / PPS 系等 | `(0,0)(1,1)(2,2)` `1,2,3` `(()())` `0(1(2()))` |
 
 表达式写法由各记号自己决定（矩阵、逗号序列、括号串、空格序列都有），
 不统一 —— 换记号时旧的表达式串一般不再适用。
@@ -74,7 +74,7 @@ npm run preview  # 预览构建产物
 ```bash
 npm run verify   # 逻辑自检
 npm run bench             # 性能基准：2 个内置记号 + 引擎组合
-npm run bench:notations   # 性能基准：全部 34 个复原记号（独立子进程）
+npm run bench:notations   # 性能基准：全部 33 个复原记号（独立子进程）
 ```
 
 约 200 项断言，覆盖五个协议命令、表达式解析/格式化、`Limit` 与 `0` 的短路、表达式校验、
@@ -112,15 +112,15 @@ src/
    ├─ misc.ts             杂项页
    ├─ settings.ts         设置页
    └─ plugins.ts          记号列表页
-└─ notations/             ★ 34 个复原记号（ONP2 插件形态）
+└─ notations/             ★ 33 个复原记号（ONP2 插件形态）
    ├─ index.ts            注册表
    ├─ core/               共通框架：seq / matrix / bms / vb
-   └─ {34 个记号}.ts
+   └─ {33 个记号}.ts
 tests/
 ├─ verify.ts              逻辑自检（不依赖 DOM）
-├─ verify_notations.mjs    ★ 记号插件回归（115 条：修正项 + PPS4 版本归位 + 第三批 + 契约锁定 + 性能快照）
-├─ bench_notations.mjs     ★ 全 34 记号测速（npm run bench:notations）
-├─ integration.mjs        把 34 个记号塞进宿主 / 序数尺 / 展开树跑一遍
+├─ verify_notations.mjs    ★ 记号插件回归（109 条：修正项 + PPS4 版本归位 + 第三批 + 契约锁定 + 性能快照）
+├─ bench_notations.mjs     ★ 全 33 记号测速（npm run bench:notations）
+├─ integration.mjs        把 33 个记号塞进宿主 / 序数尺 / 展开树跑一遍
 ├─ integration2.mjs       查每个记号命令 1（基本列）的形态
 ├─ i3.mjs                 查给定表达式后展开是否严格递增
 └─ check_names.mjs        断言：plugins.ts 的名字表与记号实现一致
@@ -132,10 +132,12 @@ docs/                         ★ 全部文档的总导航见 docs/README.md
 ├─ ONP2-protocol-and-restoration.md 协议条文、复原说明
 ├─ original-vb-project.md           原项目说明
 ├─ IMPLEMENTATION-NOTES.md         ★ 实现基准、修正清单、明确不改的偏移与理由
-├─ pps4-v2.md                      PPS4 两版对照与 11/15 版本归位
+├─ pps4-history.md                 ★ PPS4 完整历史（V10~V12、四次状态变更、复核命令）
+├─ version-lineage.md              ★ V0~V12 版本谱系（口径 / 总表 / 扫描原始结果）
+├─ pps4-v2.md                      两版 Ex() 的技术对照（历史归档）
 ├─ crosscheck.md                   ★ 对拍工具用法、26 exe 映射、报告判读
 ├─ performance.md                  ★ 性能评估与优化落地记录（含 A/B 组取舍）
-├─ bench-baseline.json             落地前后 + 第三批全 34 记号测速原始数据
+├─ bench-baseline.json             落地前后 + 第三批 34 + 第五轮 33 记号测速原始数据
 ├─ reviews/                        ★ 11 份实现审查报告 + 基准原文 + 差分数据
 │  ├─ README.md                     索引与「报告↔本轮修正」对应表
 │  ├─ audit-*.md                  11 份审查 / 源码对照报告
@@ -152,7 +154,7 @@ docs/                         ★ 全部文档的总导航见 docs/README.md
 │  └─ pps4-v2-temp.md / workspace-extras.md
 └─ restored/                        ★ 复原产物（移植依据，不进 dist）
    ├─ README.md
-   ├─ cpp/                31 个记号的 C++ 复原版（make 可构建；第三批 3 个暂无 C++ 基准）
+   ├─ cpp/                30 个记号的 C++ 复原版（make 可构建；第三批 3 个暂无 C++ 基准）
    ├─ csharp/             第二批 3 个记号的 VB.NET/C# 复原版
    ├─ lels-original-source/  LELS 原始 C++ 源码
    └─ vb/                 还原出的完整 VB.NET 工程
@@ -202,7 +204,7 @@ export default {
 UI、列表渲染、默认选中逻辑都是通用的，不用再改别处。
 
 > `name` 是后来加的字段。原先启动时为了拿名字要把每个内置记号都 `import` 一遍，
-> 2 个时无所谓，36 个时等于把懒加载设计废掉（首屏拉下全部记号代码）。
+> 2 个时无所谓，35 个时等于把懒加载设计废掉（首屏拉下全部记号代码）。
 > 改成表里写死名字后启动零 import —— 代价是名字要维护两份，
 > `tests/check_names.mjs` 有断言兜底。
 
@@ -263,7 +265,7 @@ UI、列表渲染、默认选中逻辑都是通用的，不用再改别处。
 实测下来真正的瓶颈只有一个：`FirstExceeding` 的线性扫描。
 
 > **2026-11-08 追加一轮**：`npm run bench` 只覆盖 2 个内置记号，本轮补了
-> `npm run bench:notations`（落地时 30 个、现 34 个复原记号），落地 5 项纯内部优化与
+> `npm run bench:notations`（落地时 30 个、现 33 个复原记号），落地 5 项纯内部优化与
 > 展开树连续展开的 OOM 护栏，`fs` 1.60× / `less` 1.47× / `firstExceeding` 1.37×，
 > 全量输出快照逐字不变。详见 [`docs/performance.md`](./docs/performance.md)。
 
@@ -334,7 +336,9 @@ UI、列表渲染、默认选中逻辑都是通用的，不用再改别处。
 |---|---|---|
 | 实现基准与审查 | 11 份实现审查报告、基准原文逐字汇编、差分明细、26 记号 exe↔TS 对拍汇总 | [`docs/reviews/README.md`](./docs/reviews/README.md) |
 | 本轮修正口径 | 改了什么、明确没改什么及理由、已知限制、复现命令 | [`docs/IMPLEMENTATION-NOTES.md`](./docs/IMPLEMENTATION-NOTES.md) |
-| 变更归档 | PPS4 两版对照与替换的历史归档、第三批 precpr 归档（当前实现见 [`pps4-v2.md`](./docs/pps4-v2.md)） | [`docs/pps4-v2-changes/README.md`](./docs/pps4-v2-changes/README.md)、[`docs/pps-precpr-batch/README.md`](./docs/pps-precpr-batch/README.md) |
+| PPS4 历史 | **当前状态与完整时间线**：V12 是唯一 `pps4`，11/7 的 V11 错误代码已删除 | [`docs/pps4-history.md`](./docs/pps4-history.md) |
+| 版本谱系 | V0~V12 口径、总表、扫描原始结果（含第三批 8 份 exe.c 的版本来源） | [`docs/version-lineage.md`](./docs/version-lineage.md) |
+| 变更归档 | PPS4 两版对照与替换的历史归档、第三批 precpr 归档 | [`docs/pps4-v2-changes/README.md`](./docs/pps4-v2-changes/README.md)、[`docs/pps-precpr-batch/README.md`](./docs/pps-precpr-batch/README.md) |
 | 过程性资料 | 三个临时文件包的清单、反编译切片索引、已删除且无法恢复的文件 | [`docs/process-artifacts/README.md`](./docs/process-artifacts/README.md) |
 | 移植依据 | 协议条文、原项目说明、VB 标识符对照、可编译的 C++/C#/VB 复原源码 | [`docs/ONP2-protocol-and-restoration.md`](./docs/ONP2-protocol-and-restoration.md)、[`docs/restored/README.md`](./docs/restored/README.md) |
 | 对拍工具 | 26 个 exe ⇄ TS 记号逐条对拍、映射表、EOF 后不退出的进程模型、报告判读 | [`docs/crosscheck.md`](./docs/crosscheck.md) |
@@ -366,5 +370,5 @@ UI、列表渲染、默认选中逻辑都是通用的，不用再改别处。
 - 移植依据：反编译产物 `Form1.cs` 还原出的 `OrdinalInterface.vb` / `OrdinalInterface.Designer.vb`
 - 协议：[`docs/ONP2-protocol-and-restoration.md`](./docs/ONP2-protocol-and-restoration.md) 所载官方条文
 - 内置记号：原项目的 `examples/Omega2Notation/Program.vb`（已移植为 `src/engine/omega2.ts`）
-- 34 个复原记号：用户提供的 exe 反编译产物（含 11/15 第三批）、作者提供的 `LELS.cpp` 与
+- 33 个复原记号：用户提供的 exe 反编译产物（含 11/15 第三批）、作者提供的 `LELS.cpp` 与
   `Parented BMS.cpp`；逐条对拍与审查记录见 [`docs/reviews/`](./docs/reviews/README.md)

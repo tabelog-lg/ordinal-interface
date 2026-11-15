@@ -68,7 +68,7 @@ sub-path such as `https://xxx.github.io/<repo>/` — **renaming the repo require
 ```bash
 npm run verify   # logic self-test
 npm run bench             # benchmark: 2 built-in notations + engine combos
-npm run bench:notations   # benchmark: all 34 restored notations (isolated workers)
+npm run bench:notations   # benchmark: all 33 restored notations (isolated workers)
 ```
 
 About 200 assertions covering the five protocol commands, expression parsing/formatting, the `Limit`
@@ -110,8 +110,8 @@ src/
    └─ plugins.ts          Notation tab
 tests/
 ├─ verify.ts               logic self-test (no DOM required)
-├─ verify_notations.mjs    notation regression suite (115 assertions: fixes + PPS4 version + precpr batch + contract locks + output snapshot)
-├─ bench_notations.mjs     benchmark for all 34 notations (npm run bench:notations)
+├─ verify_notations.mjs    notation regression suite (109 assertions: fixes + PPS4 version + precpr batch + contract locks + output snapshot)
+├─ bench_notations.mjs     benchmark for all 33 notations (npm run bench:notations)
 └─ integration.mjs / integration2.mjs / i3.mjs / check_names.mjs
 tools/
 └─ crosscheck.py           exe-to-TS cross-check (docs/crosscheck.md)
@@ -124,8 +124,12 @@ docs/                      full documentation index: docs/README.md
 ├─ performance.md                  performance review and landed optimizations
 ├─ bench-baseline.json             raw benchmark data before/after the optimization
 ├─ reviews/                        11 implementation audit reports + verbatim reference material
-├─ pps4-v2-changes/               historical archive of the PPS4 replacement (current: pps4-v2.md)
-├─ process-artifacts/             index of workspace temp archives and lost scratch files
+├─ pps4-history.md                complete PPS4 history (V10-V12; the 11/7 V11 build was wrong and is removed)
+├─ version-lineage.md              V0-V12 program version lineage + raw scan
+├─ pps4-v2.md                     two-Ex() technical comparison (historical)
+├─ pps-precpr-batch/               11/15 precpr batch: docs, evidence, scripts, STATUS.md
+├─ pps4-v2-changes/               historical archive of the 11/7 PPS4 round
+├─ process-artifacts/             index + verbatim bodies of two temp-file sets (441 files)
 └─ restored/                       compilable C++ / C# / VB restorations (not shipped to dist)
 public/plugins/            plug-in template
 ```
@@ -243,7 +247,7 @@ A round of targeted optimisation was done during the port. Everything was measur
 one bottleneck: the linear scan in `FirstExceeding`.
 
 > **Added 2026-11-08**: `npm run bench` only covered the 2 built-in notations. A new
-> `npm run bench:notations` covered all 30 restored notations at the time (34 now); five internal optimisations
+> `npm run bench:notations` covered all 30 restored notations at the time (33 now); five internal optimisations
 > and an expansion-tree OOM guard landed (`fs` 1.60×, `less` 1.47×, `firstExceeding` 1.37×),
 > with the full output snapshot byte-for-byte unchanged. See [`docs/performance.md`](./docs/performance.md).
 
@@ -324,10 +328,13 @@ navigation hub, grouped by purpose:
 |---|---|---|
 | Implementation baseline & audits | 11 audit reports, verbatim reference definitions, diff dumps, exe↔TS cross-check summary | [`docs/reviews/README.md`](./docs/reviews/README.md) |
 | Fix rationale | what was fixed on 2026-11-07, what was deliberately kept and why, known limits | [`docs/IMPLEMENTATION-NOTES.md`](./docs/IMPLEMENTATION-NOTES.md) |
-| Change archive | historical diff of the two PPS4 versions (current implementation: [`pps4-v2.md`](./docs/pps4-v2.md)) | [`docs/pps4-v2-changes/README.md`](./docs/pps4-v2-changes/README.md) |
-| Process artifacts | inventory of three temp archives, decompiler slices, files deleted and unrecoverable | [`docs/process-artifacts/README.md`](./docs/process-artifacts/README.md) |
+| PPS4 history | final state: V12 is the only `pps4`; the 11/7 V11 build was wrong and is removed | [`docs/pps4-history.md`](./docs/pps4-history.md) |
+| Version lineage | V0-V12 criteria, table, raw scan (provenance of the 11/15 batch) | [`docs/version-lineage.md`](./docs/version-lineage.md) |
+| Change archive | historical diff of the two PPS4 versions | [`docs/pps4-v2-changes/README.md`](./docs/pps4-v2-changes/README.md) |
+| Process artifacts | index + verbatim bodies of two temp-file sets and the version scan; lost scratch files | [`docs/process-artifacts/README.md`](./docs/process-artifacts/README.md) |
 | Port source material | protocol text, original README, VB identifier map, compilable restorations | [`docs/restored/README.md`](./docs/restored/README.md) |
 | Cross-check tool | 26 exes vs TS notations, exe map, non-exiting process model, report reading | [`docs/crosscheck.md`](./docs/crosscheck.md) |
+| PPS4 history / versions | final state: V12 is the only `pps4`; the 11/7 V11 build was wrong and is removed | [`docs/pps4-history.md`](./docs/pps4-history.md), [`docs/version-lineage.md`](./docs/version-lineage.md) |
 | Performance | all-notations benchmark, hotspots, landed A/B optimizations, expansion-tree OOM guard, baseline | [`docs/performance.md`](./docs/performance.md) |
 | Change log | files touched per round, provenance, excluded process artifacts | [`docs/CHANGELOG.md`](./docs/CHANGELOG.md) |
 
@@ -354,5 +361,5 @@ with the original directory layout intact so the `.vbproj` builds unchanged.
 
 Credits: 序数界面1 v1.5.4 by the Chinese googology community; ported from
 `OrdinalInterface.vb` / `OrdinalInterface.Designer.vb`, which were restored from the decompiled
-`Form1.cs`. The 34 restored notations come from user-supplied decompiler output (incl. the 11/15 precpr batch) plus the
+`Form1.cs`. The 33 restored notations come from user-supplied decompiler output (incl. the 11/15 precpr batch) plus the
 author's `LELS.cpp` and `Parented BMS.cpp`; see [`docs/reviews/`](./docs/reviews/README.md).

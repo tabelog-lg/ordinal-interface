@@ -4,12 +4,13 @@
 > [`../README.md`](../README.md)；实现审查报告 [`../../reviews/README.md`](../../reviews/README.md)；
 > 本轮修正取舍 [`../../IMPLEMENTATION-NOTES.md`](../../IMPLEMENTATION-NOTES.md)。
 
-31 个记号程序复原成一个可以直接 `make` 的 C++ 工程（外加 3 份 C# 复原版）。
-> 2026-11-15：11/7 的 `pps4_v2.cpp` 已恢复；第三批 3 个新记号暂无 C++ 基准
-> （用户交付包只含 TS 源码），见 [`../../pps-precpr-batch/STATUS.md`](../../pps-precpr-batch/STATUS.md)。
-这批程序其实是**同一份骨架 + 31 个不同的「序数记号系统」**：外壳、解析、输出、
+30 个记号程序复原成一个可以直接 `make` 的 C++ 工程（外加 3 份 C# 复原版）。
+> 2026-11-15 第五轮：11/7 的 V11 宽扫描实现是错误代码，`pps4_v2.cpp` 已删除；
+> 第三批 3 个新记号暂无 C++ 基准（用户交付包只含 TS 源码），
+> 见 [`../../pps-precpr-batch/STATUS.md`](../../pps-precpr-batch/STATUS.md)。
+这批程序其实是**同一份骨架 + 30 个不同的「序数记号系统」**：外壳、解析、输出、
 CRT/MinGW 运行时完全一致，差别只在 `Ex()`（展开规则）和少数几个辅助函数。
-复原版把这个结构显式拆开：一份共通框架 + 31 个记号实现。
+复原版把这个结构显式拆开：一份共通框架 + 30 个记号实现。
 
 分两批进来：
 
@@ -20,11 +21,11 @@ CRT/MinGW 运行时完全一致，差别只在 `Ex()`（展开规则）和少数
 
 ```
 ONP2/
-├── Makefile                 # make 一次构建 31 个可执行到 bin/
-├── main.cpp                 # 31 个 exe 共用的交互外壳
+├── Makefile                 # make 一次构建 30 个可执行到 bin/
+├── main.cpp                 # 30 个 exe 共用的交互外壳
 ├── common.h                 # 共通框架：解析/输出/通用外壳/PPS 家族骨架
 ├── matrix_bms.h             # Bashicu 系矩阵记号的公共部分（父指针、差分）
-├── notations/*.cpp          # 31 个记号，一个 exe 一个文件（含第二批 3 个的 C++ 移植）
+├── notations/*.cpp          # 30 个记号，一个 exe 一个文件（含第二批 3 个的 C++ 移植）
 ├── test.py                  # 自洽性自检（5 项不变量 × 第一批 27 个）
 ├── tools/ref_vb.py          # 第二批 3 个：按 VB 1-based Mid 语义的直译（基准）
 ├── tools/check_vb.py        # 第二批 3 个：C++ 移植 vs VB 直译 的对拍
@@ -43,7 +44,7 @@ ONP2.NET/
 构建 / 使用：
 
 ```bash
-make            # 构建 31 个可执行；make bin/zero_y 只构建一个
+make            # 构建 30 个可执行；make bin/zero_y 只构建一个
 printf '4\n2\n1,2\n' | ./bin/zero_y
 ```
 
@@ -220,17 +221,19 @@ y = max2(colsA, colsB);
 
 ---
 
-## 附：PPS4 替换 与 txar 步进修正
+## 附：PPS4 版本判定 与 txar 步进修正
 
-2026-11-07 曾新增 `notations/pps4_v2.cpp`（另一版 exe.c），在 `common.h` 的
-`DecMode` 里加了 `DEC_SCAN_LE_WIDE`：降级扫描下界从 `a[p]-1` 放宽到 0、
-回退判断移到循环外；与旧版 `pps4` 相比命令 1/2/3/5 逐字相同、
-546 条命令里 53 条差异全在命令 4。
+2026-11-07 曾新增 `notations/pps4_v2.cpp`（V11 宽扫描版），在 `common.h` 的
+`DecMode` 里加 `DEC_SCAN_LE_WIDE`：下界从 `a[p]-1` 放宽到 0、回退移到循环外；
+与 V12 相比命令 1/2/3/5 逐字相同、546 条命令里 53 条差异全在命令 4。
 
-**2026-11-08 已替换**：与用户 exe 不符的旧 `pps4` 删除，`pps4_v2.cpp`
-改名为 `pps4.cpp` 并成为唯一版本；旧的 `DEC_SCAN_LE` 枚举与分支从
-`common.h` 移除（数值 1 留空号）。当前实现说明见 [`../../pps4-v2.md`](../../pps4-v2.md)，
-历史归档见 [`../../pps4-v2-changes/README.md`](../../pps4-v2-changes/README.md)。
+11/08 曾误把这一版扶正为唯一 `pps4` 并删掉 `DEC_SCAN_LE`；
+**2026-11-15 最终判定**：11/7 那份是 V11 错误代码，`pps4_v2.cpp` 与
+`DEC_SCAN_LE_WIDE` 枚举 / 分支**全部删除**，数值 4 留空号；
+`pps4.cpp` 恢复为 V12（`DEC_SCAN_LE`）。
+完整历史见 [`../../pps4-history.md`](../../pps4-history.md)，
+两版规则对照见 [`../../pps4-v2.md`](../../pps4-v2.md)，
+11/7 归档见 [`../../pps4-v2-changes/README.md`](../../pps4-v2-changes/README.md)。
 
 同一轮把 `common.h` 的 `txar()` 步进改成原程序 `flzero()` 揭示的
 `(v + (v==0)) * 100 + 1`（此前误用 `(v+bias) * 100 + 1`，bias=1 时

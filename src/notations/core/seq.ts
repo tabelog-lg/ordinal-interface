@@ -8,6 +8,9 @@
  *   ② 11/08 性能优化（seqCompare / seqCompare1 去掉多余的 502 元素数组）。
  * 因此本文件不是用户交付版的逐字拷贝，见 docs/pps-precpr-batch/STATUS.md。
  *
+ * 2026-11-15（第五轮）：V11 宽扫描版被确认是错误代码，删除 DEC_SCAN_LE_WIDE
+ * 与对应的记号；wide 分支现在只服务 pps4_fourth。见 docs/pps4-history.md。
+ *
  * 内部表示：int a[500]，以 0 作结束哨兵。部分记号为把 0 让给哨兵，
  * 存储时整体 +1（BIAS=1），输出时再 -1。
  * 原程序用全局量 x / y / l / pm[] 在函数间传递尺寸，这里改成类的字段，
@@ -202,10 +205,11 @@ export const DecMode = {
   DEC_SCAN_EQ: 2,
   /** second / extremely weak：同上，且遇更小值直接跳到边界 */
   DEC_SCAN_EQ_SKIP: 3,
-  /** 独立记号 pps4_v2（11/7 第二份 exe.c）：条件同 DEC_SCAN_LE，
-   *  但降级扫描向左一直到下标 0、回退移到循环外 */
-  DEC_SCAN_LE_WIDE: 4,
-  /** PPS4 fourth：条件 a[c]==a[p]、下界 0、回退在循环外 */
+  // 数值 4 曾是 DEC_SCAN_LE_WIDE（11/7 的 V11 宽扫描版，错误代码）。
+  // 2026-11-15 已确认那份不是当前 pps4，本轮连同对应记号一起删除；
+  // 保留空号以便与 docs/pps4-history.md 的版本对照表对齐。
+  /** PPS4 fourth：条件 a[c]==a[p]、下界 0、回退在循环外。
+   *  「下界 0 / 回退循环外」的骨架现在只服务这一个记号 */
   DEC_SCAN_EQ_WIDE: 5,
 } as const;
 export type DecMode = (typeof DecMode)[keyof typeof DecMode];
@@ -253,18 +257,17 @@ export function ppsEx(
   if (g(x - 1) !== g(p)) {
     if (decMode === DecMode.DEC_MINUS1) {
       a[x - 1] = g(x - 1) - 1;
-    } else if (decMode === DecMode.DEC_SCAN_LE_WIDE || decMode === DecMode.DEC_SCAN_EQ_WIDE) {
-      // ★ pps4_v2 / pps4_fourth：下界从 g(p)-1 放宽到 0，且"扫完没命中就回退父值"
-      //   移到循环外（c < 0）。反编译产物里对应
+    } else if (decMode === DecMode.DEC_SCAN_EQ_WIDE) {
+      // ★ pps4_fourth：下界 0、"扫完没命中就回退父值"移到循环外（c < 0），
+      //   命中条件用严格相等 ==。反编译产物里对应
       //     for(local_c = a[x-1]-3; -1 < local_c; local_c--)
-      //   与 if(local_c == -1) a[x-1] = a[iVar2];
-      //   进入本分支时 a[x-1] 仍是原值 v、p = v-2，故新版的 a[a[x-1]-2]
-      //   与旧版的 a[iVar2] 是同一个元素。
-      // fourth 用严格相等（==），v2 用 <=；其余结构相同
-      const eq = decMode === DecMode.DEC_SCAN_EQ_WIDE;
+      //   与 if(local_c == -1) a[x-1] = a[a[x-1]-2];
+      //   进入本分支时 a[x-1] 仍是原值 v、p = v-2，故 a[a[x-1]-2] == a[p]。
+      // 注意：这个「下界 0 / 回退循环外」的骨架原本还被 11/7 的 V11 宽扫描版
+      // （DEC_SCAN_LE_WIDE，条件 <=）共用；那份是错误代码，本轮已删除。
       let c = g(x - 1) - 3;
       for (; c >= 0; c--) {
-        if (eq ? g(c) === g(p) : g(c) <= g(p)) {
+        if (g(c) === g(p)) {
           a[x - 1] = c + 2;
           break;
         }

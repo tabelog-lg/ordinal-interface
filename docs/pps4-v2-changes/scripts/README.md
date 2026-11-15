@@ -23,3 +23,19 @@
 - `../02-behavior-diff.txt` — 546 条命令的完整差异输出
 - 临时文件包 `05_pps4_v2/` 里另有 `ex_slice_diff.txt`、`txar_step_audit.txt`
   与新版 exe.c 的函数区摘录 `pps4_v2_functions_excerpt.c`
+
+
+---
+
+## 2026-11-15 补注（后加的导航层）
+
+`ex_slice_diff.py` 依赖的两份原文已随用户第五轮发来的临时文件集**入库**：
+
+| 依赖 | 现在的路径 |
+|---|---|
+| 旧版（11/1，V12）函数切片 `core/Parented Predecessor Sequence 4.core.c` | [`../../process-artifacts/workspace-temp/01_decompiled_slices/core/`](../../process-artifacts/workspace-temp/01_decompiled_slices/core/) |
+| 11/7 新版（V11，错误代码）exe.c 的函数区摘录 | [`../../process-artifacts/workspace-temp/05_pps4_v2/pps4_v2_functions_excerpt.c`](../../process-artifacts/workspace-temp/05_pps4_v2/pps4_v2_functions_excerpt.c) |
+| 11/15 第三批（V12）完整 exe.c | [`../../process-artifacts/workspace-temp/06_pps_precpr_batch/exes/Parented Predecessor Sequence 4.exe.c`](../../process-artifacts/workspace-temp/06_pps_precpr_batch/exes/) |
+
+不再需要「把临时包放回工作区」。版本判定与当前状态见
+[`../STATUS.md`](../STATUS.md) 与 [`../../pps4-history.md`](../../pps4-history.md)。

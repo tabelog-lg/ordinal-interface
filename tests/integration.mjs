@@ -1,5 +1,5 @@
 /**
- * 集成实验：把 34 个记号塞进 ordinal-interface，看宿主（EngineHost）
+ * 集成实验：把 33 个记号塞进 ordinal-interface，看宿主（EngineHost）
  * 和序数尺 / 展开树在他们身上跑得动跑不动。
  *
  * 跑法：node tests/integration.mjs

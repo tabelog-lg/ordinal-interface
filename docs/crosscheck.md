@@ -7,7 +7,7 @@
 
 ## 它做什么
 
-`tools/crosscheck.py` 把 `src/notations/*.ts` 的 34 个记号打包成一个**和 exe 完全同构的
+`tools/crosscheck.py` 把 `src/notations/*.ts` 的 33 个记号打包成一个**和 exe 完全同构的
 ONP2 控制台程序**，然后把同一批命令流分别喂给 exe 和 TS，逐行比对输出。
 
 两边都走协议原文那五条命令，所以差异一定是实现差异，不会是适配层造成的：
@@ -101,23 +101,23 @@ Linux/macOS 装了 wine 会自动启用。若 `esbuild` 不在常规位置，用
 | `Simplified -2-Y.exe` | `simplified_minus2y` |
 | `STOS.exe` | `stos` |
 
-> 仓库有 34 个 TS 记号，你手上是 26 个 exe，默认跳过 8 个：4 个 PPS4 弱化变体
+> 仓库有 33 个 TS 记号，你手上是 26 个 exe，默认跳过 7 个：4 个 PPS4 弱化变体
 > （`pps4_weak` / `pps4_second` / `pps4_third` / `pps4_extremely_weak`）以及
-> 11/15 第三批新增的 `pps2_precpr` / `ppm2_precpr` / `pps4_fourth` / `pps4_v2`。
+> 11/15 第三批新增的 `pps2_precpr` / `ppm2_precpr` / `pps4_fourth`。
 > 若你也有它们的 exe，用 `--exe-map` 补上即可，例如：
 > `python tools/crosscheck.py --exe-map '{"pps4_weak":"Parented Predecessor Sequence 4 weak"}' --only pps4_weak`
 
-**PPS4 版本归位（2026-11-15）**：11/08 把宽扫描版扶正为唯一 `pps4` 是误判，
-11/15 第三批的 `pps4.exe.c` 回到了 11/1 原版。现在上表
-`"pps4": "Parented Predecessor Sequence 4"` 指向 **11/1 原版**（下界 `a[p]-1`），
-11/7 宽扫描实现作为独立记号 `pps4_v2` 并存（无对应 exe，默认跳过）。
+**PPS4 版本判定（2026-11-15 第五轮）**：11/08 把宽扫描版扶正为唯一 `pps4` 是误判；
+11/15 第三批的 `pps4.exe.c` 回到 11/1 原版（**V12**，下界 `a[p]-1`），
+11/7 那份宽扫描实现是 **V11 错误代码，已整体删除**，仓库里不再有对应记号。
+现在上表 `"pps4": "Parented Predecessor Sequence 4"` 指向 V12。
 
 > ⚠️ 若你手上那份 `Parented Predecessor Sequence 4.exe` 仍是 11/7 提供的
 > 宽扫描口径（11/08 对拍时 36/36 与宽扫描版一致的就是它），它对 `pps4` 的
-> 命令 4 会报差异。想复核那一版，用
-> `--exe-map '{"pps4_v2":"Parented Predecessor Sequence 4"}' --only pps4_v2`。
-> 两版对照见 [`pps4-v2.md`](./pps4-v2.md)，第三批逐份差异见
-> [`pps-precpr-batch/`](./pps-precpr-batch/README.md)。
+> 命令 4 **会报差异，这是预期的**——两版规则本来不同，而 V11 已被判定为错误代码。
+> 本仓库不再提供 `--exe-map` 复验入口（没有可复验的记号）。
+> 完整历史见 [`pps4-history.md`](./pps4-history.md)，两版规则对照见
+> [`pps4-v2.md`](./pps4-v2.md)，版本谱系见 [`version-lineage.md`](./version-lineage.md)。
 
 ---
 
@@ -240,7 +240,7 @@ EOF 正常退出与 EOF 不退出两类进程都能正确收尾；造一个「�
 26 个 exe 跑出来的报告为准。
 
 **测速是另一个工具**：`npm run bench:notations`（[`../tests/bench_notations.mjs`](../tests/bench_notations.mjs)）
-覆盖全部 34 个记号的五个原语与 UI 组合，报告见 [`performance.md`](./performance.md)。
+覆盖全部 33 个记号的五个原语与 UI 组合，报告见 [`performance.md`](./performance.md)。
 本工具只做「TS ⇄ exe 逐条对拍」，不做性能测量。
 
 工具目录说明见 [`../tools/README.md`](../tools/README.md)，文档总导航见

@@ -1,30 +1,26 @@
-# Parented Predecessor Sequence 4 —— 两版对照与版本归位
+# Parented Predecessor Sequence 4 —— 两版 `Ex()` 的技术对照（历史归档）
 
-> **2026-11-15 状态更新（第三批 precpr 批次）**：2026-11-08 把本文所述
-> 11/7 宽扫描版「扶正为唯一 `pps4`」是**错误决定**。用户 11/15 提供的最新
-> 反编译产物里，`Parented Predecessor Sequence 4.exe.c` 回到了 **11/1 原版**
-> （降级扫描下界 `a[p]-1`、回退写在循环体内）。现已归位：
+> **本文是技术对照，不是当前状态说明。当前状态以
+> [`pps4-history.md`](./pps4-history.md) 为准。**
 >
-> - `src/notations/pps4.ts` / `docs/restored/cpp/notations/pps4.cpp`
->   → `DEC_SCAN_LE`（11/1 原版），`name` 无后缀；
-> - 11/7 宽扫描实现 → **独立记号 `pps4_v2`**（`DEC_SCAN_LE_WIDE`，
->   `name` 带 `(v2)` 后缀），TS 与 C++ 两侧都恢复为单独文件；
-> - 注册表 30 → **34**（另加第三批 3 个新记号）；两版 PPS4 并存。
+> **2026-11-15 第五轮最终结论**：11/1 与 11/15 两份 exe.c 是 **V12**（正确口径，
+> 当前唯一的 `pps4`）；11/7 那份是 **V11 宽扫描实现，属于错误代码，已整体删除**
+> —— 没有 `pps4_v2.ts`、没有 `DEC_SCAN_LE_WIDE`、没有 C++ 基准、注册表无对应项。
 >
-> 本文保留两版逐函数对照作为**判定依据**；文中「新版 / v2」现在指的是
-> 独立记号 `pps4_v2`，**不再是当前 `pps4`**。11/7 历史快照在
-> [`pps4-v2-changes/`](./pps4-v2-changes/README.md)，第三批资料在
-> [`pps-precpr-batch/`](./pps-precpr-batch/README.md)。
+> 文中「新版 / v2」「旧版」是 11/7 那轮**当时**的叫法：那轮把 11/7 的宽扫描版
+> 叫「新版」，把 11/1 的叫「旧版」。**按最终判定恰好相反**：11/1 才是正确版本。
+> 读表时请以本节的版本标注为准。
+>
+> 版本谱系 V0~V12 见 [`version-lineage.md`](./version-lineage.md)；
+> 四次状态变更的完整时间线见 [`pps4-history.md`](./pps4-history.md) §二；
+> 11/7 那轮的完整归档见 [`pps4-v2-changes/`](./pps4-v2-changes/README.md)。
 
-2026-11-07 又给了一份 `Parented Predecessor Sequence 4.exe.c`（94,425 B，
-覆盖掉 11/1 那份）。解析后确认：它是**同一个记号的另一个实现**，不是新记号，
-也不是已有的 weak / second / third / extremely weak 四个变体中的任何一个。
+2026-11-07 曾给过一份同名的 `Parented Predecessor Sequence 4.exe.c`（94,425 B），
+当时的解析结论是「同一个记号的另一个实现，不是新记号，也不是四个弱化变体中的任何一个」——
+这个**规则层面**的判断仍然成立；错的是后来把这一版当成了正确版本。
 
-**当前复原产物**：`src/notations/pps4.ts`（`DEC_SCAN_LE`）与
-`src/notations/pps4_v2.ts`（`DEC_SCAN_LE_WIDE`）并存；C++ 侧对应
-`docs/restored/cpp/notations/pps4.cpp` 与 `pps4_v2.cpp`。
-共通框架 `DecMode` 里 `DEC_SCAN_LE: 1` 已恢复，`DEC_SCAN_LE_WIDE: 4` 保留，
-另加第三批的 `DEC_SCAN_EQ_WIDE: 5`。
+两版的规则差异、546 条命令对拍、`txar()` 步进推导都是**有效的技术记录**，
+与「哪一版叫 `pps4`」无关，所以逐字保留在下面。
 
 ---
 
@@ -83,7 +79,7 @@ if (local_c == -1) a[x-1] = a[p];              // 回退移到循环外
 
 典型例子（命令 4，格式 `n 输入`）：
 
-| 输入 | 旧版（已删除） | 新版 = 当前 `pps4` |
+| 输入 | **V12**（11/1、11/15；当前 `pps4`） | **V11**（11/7；错误代码，已删） |
 |---|---|---|
 | `1 · 0,1,2` | `0,1,2` | `0,1,1` |
 | `2 · 0,1,2` | `0,1,2,2` | `0,1,1,1` |
@@ -95,26 +91,32 @@ if (local_c == -1) a[x-1] = a[p];              // 回退移到循环外
 为什么 `0,1,2` 会分叉：内部存储是 `1,2,3`（bias=1，0 让给结束哨兵），
 `x=3`、`v=3`、`p=1`、`a[p]=2`，降级扫描起点 `c = v-3 = 0`。
 
-- 旧版下界 `a[p]-1 = 1`，`1 <= 0` 不成立 → 循环不跑、也不回退 → 末元素保持 3。
-- 新版下界 0 → 检查 `a[0]=1 <= a[p]=2` 命中 → 末元素改成 `0+2 = 2`（真实值 1）。
+- **V12** 下界 `a[p]-1 = 1`，`1 <= 0` 不成立 → 循环不跑、也不回退 → 末元素保持 3。
+- **V11** 下界 0 → 检查 `a[0]=1 <= a[p]=2` 命中 → 末元素改成 `0+2 = 2`（真实值 1）。
 
-所以新版把末元素降级得更狠，展开结果整体偏"弱/短"。
+所以 V11 把末元素降级得更狠，展开结果整体偏"弱/短"——这也是它一度被
+误认为「修正版」的原因；按用户最终判定，它是错误代码。
 
-> 这组期望值已固化在 `tests/verify_notations.mjs` 的 B 组：
-> `pps4.fs(1,"0,1") = "0,0"`、`fs(1,"0,1,2") = "0,1,1"`、
-> `fs(1,"0,1,2,3,4,5") = "0,1,2,3,4,4"`、`fs(1,"2,1") = "2,2"`。
+> **当前 `pps4`（V12）** 的期望值固化在 `tests/verify_notations.mjs` 的 A7 / B 组：
+> `fs(1,"0,1") = "0,1"`、`fs(1,"0,1,2") = "0,1,2"`、
+> `fs(1,"0,1,2,3,4,5") = "0,1,2,3,4,5"`、`fs(1,"2,1") = "2,1"`。
+> 右列 V11 数值只作历史对照，仓库里已无对应实现。
 
 ---
 
-## 三、命名
+## 三、命名（历史）
 
-exe 里 `name0()` 打印的始终是 `Parented Predecessor Sequence 4`。
-**2026-11-08 起** TS 侧的 `name` 也统一为 `Parented Predecessor Sequence 4`、
-id 为 `pps4`、文件为 `pps4.ts`；C++ 复原版的 `name0()` 保持 exe 原样（无后缀）。
+exe 里 `name0()` 打印的始终是 `Parented Predecessor Sequence 4`，两版同名。
 
-此前（11/7 那轮）为在记号列表里区分两版，TS 曾写成
-`Parented Predecessor Sequence 4 (v2)`、id `pps4_v2`；该条目随旧版一并删除，
-只有 [历史归档 `pps4-v2-changes/`](./pps4-v2-changes/README.md) 里还保留这些名字。
+| 阶段 | id / 文件 | TS `name` |
+|---|---|---|
+| 11/01 起（V12，**当前**） | `pps4` / `pps4.ts` | `Parented Predecessor Sequence 4` |
+| 11/07 那轮（V11，曾短暂存在） | `pps4_v2` / `pps4_v2.ts` | `Parented Predecessor Sequence 4 (v2)` |
+| 11/08 ~ 11/15 第四轮 | 宽扫描版一度顶着 `pps4` 的 id，或作为 `pps4_v2` 并存 | 无后缀 / 带后缀，反复过 |
+| **11/15 第五轮起** | **V11 条目彻底删除** | — |
+
+C++ 复原版的 `name0()` 始终保持 exe 原样（无后缀）。历史名字只留在
+[`pps4-v2-changes/`](./pps4-v2-changes/README.md) 的 11/7 快照里。
 
 ---
 
@@ -146,7 +148,7 @@ a[n] = a[n] + 1;                            // 这里才加 bias
 后果：`"9,1"` 被解析成只剩 `"9"`（后面的 `,1` 被跳过）。
 只在元素值恰为 `10^k - 1` 且后面还有元素时触发，影响
 `mfss`、`pps2`、`pps3`、`pps4` 全族、`prss_parented` 共 9 个 bias=1 记号
-（11/7 那轮曾有 10 个，多出的 `pps4_v2` 现已并入 `pps4`）。
+（11/7 那轮因多出宽扫描版曾有 10 个；该版已删除，回到 9 个）。
 
 C++ `docs/restored/cpp/common.h` 与 TS `src/notations/core/seq.ts` 的 `txar()`
 已同步改为 `const t = v + (v === 0 ? 1 : 0); i += trunc(log10(t*100+1));`。
@@ -159,21 +161,21 @@ C++ `docs/restored/cpp/common.h` 与 TS `src/notations/core/seq.ts` 的 `txar()`
 
 ---
 
-## 五、版本沿革（2026-11-01 → 11-15）
+## 五、版本沿革（简表）
 
 | 日期 | 状态 |
 |---|---|
-| 11/01 | 第一批 30 个记号：`pps4` = `DEC_SCAN_LE`（下界 `a[p]-1`） |
-| 11/07 | 第二份 exe.c 给出宽扫描实现，作为新记号 `pps4_v2` 加入，注册表 30 → 31 |
-| 11/08 | **误判**：把 `pps4_v2` 扶正为唯一 `pps4`，删掉原版与 `DEC_SCAN_LE`，注册表 31 → 30 |
-| **11/15** | **归位**：第三批 `pps4.exe.c` 回到 11/1 原版 → `pps4` 恢复 `DEC_SCAN_LE`；宽扫描版恢复为独立记号 `pps4_v2`；另加 `pps2_precpr` / `ppm2_precpr` / `pps4_fourth`，注册表 30 → **34** |
+| 11/01 | 首批 30 个记号：`pps4` = `DEC_SCAN_LE`（V12，正确） |
+| 11/07 | 第二份 exe.c（V11 宽扫描）作为新记号 `pps4_v2` 加入，注册表 30 → 31 |
+| 11/08 | **误判**：把 V11 扶正为唯一 `pps4`，删掉 V12 与 `DEC_SCAN_LE`，注册表 31 → 30 |
+| 11/15 第四轮 | 第三批 `pps4.exe.c` 回到 V12 → `pps4` 恢复 `DEC_SCAN_LE`；V11 一度恢复为独立记号 `pps4_v2`；另加 3 个 precpr 记号，注册表 30 → 34 |
+| **11/15 第五轮** | **V11 整体删除**（记号 / 枚举 / C++ 基准 / 注册表 / 测试）；注册表 34 → **33**，内置 36 → **35** |
 
-11/15 这一轮的逐份差异、三处新规则、集成注意事项与验证原始输出见
-[`pps-precpr-batch/`](./pps-precpr-batch/README.md)；落地清单见
-[`pps-precpr-batch/STATUS.md`](./pps-precpr-batch/STATUS.md) 与
-[`CHANGELOG.md`](./CHANGELOG.md)。
+完整时间线、三份 `Ex()` 的实证比对与复核命令见
+[`pps4-history.md`](./pps4-history.md)；版本谱系见
+[`version-lineage.md`](./version-lineage.md)；第三批资料见
+[`pps-precpr-batch/`](./pps-precpr-batch/README.md)。
 
-> 本文与 `pps4-v2-changes/` 记录的**两版 `Ex()` 逐函数对照、546 条命令对拍的
-> 53 条差异、`txar()` 步进公式推导**依然有效——它们记录的是两版规则本身，
-> 与「哪一版叫 `pps4`」无关。回归用例 `tests/verify_notations.mjs` 的
-> A7 / B 组把两版期望值分别固化在 `pps4` 与 `pps4_v2` 上，防止再次弄混。
+> 本文与 [`pps4-v2-changes/`](./pps4-v2-changes/README.md) 记录的
+> **两版 `Ex()` 逐函数对照、546 条命令对拍的 53 条差异、`txar()` 步进公式推导**
+> 依然有效——它们记录的是两版规则本身，与「哪一版叫 `pps4`」无关。

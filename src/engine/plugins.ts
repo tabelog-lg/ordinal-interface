@@ -37,7 +37,7 @@ interface BuiltinDef {
   id: string;
   /**
    * 记号名称。★ 新增字段：原先这里只有 load()，启动时为了拿名字要把每个内置记号
-   * 都 import 一遍 —— 2 个时无所谓，36 个时等于把懒加载设计废掉了
+   * 都 import 一遍 —— 2 个时无所谓，35 个时等于把懒加载设计废掉了
    * （首屏就把全部记号代码拉下来）。改成在表里写死名字，启动时零 import。
    */
   name: string;
@@ -57,7 +57,7 @@ interface BuiltinDef {
  * UI、列表渲染、默认选中逻辑都是通用的，不需要再改别处。
  */
 /**
- * 34 个复原记号的名字（按 id）。
+ * 33 个复原记号的名字（按 id）。
  * 与 src/notations/*.ts 里的 `name` 字段保持一致；这里重复一份是为了
  * **启动时不必 import 任何记号模块**就能把列表画出来。
  * 新增记号时记得同步改这里 —— tests/verify.ts 有断言会兜住不一致。
@@ -88,7 +88,6 @@ const NOTATION_NAMES: Record<string, string> = {
   pps4_third: 'third weak Parented Predecessor Sequence 4',
   pps4_weak: 'weak Parented Predecessor Sequence 4',
   pps4_fourth: 'fourth weak Parented Predecessor Sequence 4',
-  pps4_v2: 'Parented Predecessor Sequence 4 (v2)',
   prss_parented: 'Parented Primitive Sequence System',
   pss_hydra: 'Simplified Pair Sequence',
   remainder_retention: 'Remainder Retention Sequence System',
@@ -110,7 +109,7 @@ const BUILTINS: BuiltinDef[] = [
     name: 'Omega^Omega (w^w)',
     load: async () => (await import('./omegaOmega')).omegaOmegaNotation,
   },
-  // —— 以下 34 个由 ONP2 exe 反编译产物复原（见 src/notations/）——
+  // —— 以下 33 个由 ONP2 exe 反编译产物复原（见 src/notations/）——
   { id: 'builtin:bashicu_matrix', name: NOTATION_NAMES['bashicu_matrix'], load: async () => (await import('../notations/bashicu_matrix')).bashicuMatrix },
   { id: 'builtin:bm41', name: NOTATION_NAMES['bm41'], load: async () => (await import('../notations/bm41')).bm41 },
   { id: 'builtin:bms_row_extend', name: NOTATION_NAMES['bms_row_extend'], load: async () => (await import('../notations/bms_row_extend')).bmsRowExtend },
@@ -136,7 +135,6 @@ const BUILTINS: BuiltinDef[] = [
   { id: 'builtin:pps4_third', name: NOTATION_NAMES['pps4_third'], load: async () => (await import('../notations/pps4_third')).pps4Third },
   { id: 'builtin:pps4_weak', name: NOTATION_NAMES['pps4_weak'], load: async () => (await import('../notations/pps4_weak')).pps4Weak },
   { id: 'builtin:pps4_fourth', name: NOTATION_NAMES['pps4_fourth'], load: async () => (await import('../notations/pps4_fourth')).pps4Fourth },
-  { id: 'builtin:pps4_v2', name: NOTATION_NAMES['pps4_v2'], load: async () => (await import('../notations/pps4_v2')).pps4V2 },
   { id: 'builtin:prss_parented', name: NOTATION_NAMES['prss_parented'], load: async () => (await import('../notations/prss_parented')).prssParented },
   { id: 'builtin:pss_hydra', name: NOTATION_NAMES['pss_hydra'], load: async () => (await import('../notations/pss_hydra')).pssHydra },
   { id: 'builtin:remainder_retention', name: NOTATION_NAMES['remainder_retention'], load: async () => (await import('../notations/remainder_retention')).remainderRetention },
@@ -235,7 +233,7 @@ export function listPlugins(): PluginEntry[] {
  * （不读源码，源码按需加载）。
  */
 export async function restorePlugins(): Promise<void> {
-  // 名字直接从表取，不再 import 记号模块 —— 36 个记号时这一步能省下首屏的全部记号代码
+  // 名字直接从表取，不再 import 记号模块 —— 35 个记号时这一步能省下首屏的全部记号代码
   for (const b of BUILTINS) builtinNames.set(b.id, b.name);
 
   try {
