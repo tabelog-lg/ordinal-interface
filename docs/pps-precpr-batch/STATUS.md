@@ -194,7 +194,7 @@
 其余三个新记号（PPS2 precpr / PPS4 fourth）与 5 份无实质变化的 pps4 家族
 exe.c 的归一化逐函数对照，见 `01-diff-from-previous.md` 与
 `evidence/func-diff.txt`。三份 `Ex()` 原文现在都能在
-[`../process-artifacts/workspace-temp/`](../process-artifacts/INTAKE-2026-11-15.md) 里直接查到。
+[`../process-artifacts/临时文件全量整理/`](../process-artifacts/INTAKE-2026-11-15.md) 里直接查到。
 
 ---
 

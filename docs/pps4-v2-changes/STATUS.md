@@ -36,8 +36,8 @@
 
 | 依赖 | 本轮之前 | 现在 |
 |---|---|---|
-| 11/1 旧版函数切片 `01_decompiled_slices/core/Parented Predecessor Sequence 4.core.c` | 不在本仓库 | [`../process-artifacts/workspace-temp/01_decompiled_slices/core/`](../process-artifacts/workspace-temp/01_decompiled_slices/core/) |
-| 11/7 新版 exe.c 的函数区摘录 | 不在本仓库 | [`../process-artifacts/workspace-temp/05_pps4_v2/pps4_v2_functions_excerpt.c`](../process-artifacts/workspace-temp/05_pps4_v2/pps4_v2_functions_excerpt.c) |
+| 11/1 旧版函数切片 `01_decompiled_slices/core/Parented Predecessor Sequence 4.core.c` | 不在本仓库 | `../process-artifacts/临时文件全量整理/01_decompiled_slices/core/`（见随附《临时文件全量整理》包） |
+| 11/7 新版 exe.c 的函数区摘录 | 不在本仓库 | `../process-artifacts/临时文件全量整理/05_pps4_v2/pps4_v2_functions_excerpt.c`（见随附《临时文件全量整理》包） |
 
 用户 2026-11-15 第五轮把两个工作区临时文件集发过来了，本体已逐字归档
 （见 [`../process-artifacts/INTAKE-2026-11-15.md`](../process-artifacts/INTAKE-2026-11-15.md)），

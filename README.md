@@ -149,9 +149,9 @@ docs/                         ★ 全部文档的总导航见 docs/README.md
 │  ├─ README.md / STATUS.md（当前状态）/ 01-reversed-diff.md / 02-behavior-diff.txt
 │  ├─ 03-txar-fix.md / 04-file-manifest.md / diagnostics-*.txt
 │  └─ scripts/、changed-files/
-├─ process-artifacts/              ★ 过程性资料总索引 + 临时文件集本体（463 文件）
-│  ├─ README.md / temp-files.md / diagnostics-rebuilt.md
-│  └─ pps4-v2-temp.md / workspace-extras.md
+├─ process-artifacts/              ★ 过程性资料总索引（10 份说明；本体见随附包）
+│  ├─ README.md / INTAKE-*.md / scan-result-3.txt
+│  └─ temp-files.md / diagnostics-rebuilt.md / pps4-v2-temp.md / workspace-extras.md
 └─ restored/                        ★ 复原产物（移植依据，不进 dist）
    ├─ README.md
    ├─ cpp/                33 个记号的 C++ 复原版（make 可构建；第六/七轮补齐 3 个 precpr 基准）
@@ -339,7 +339,7 @@ UI、列表渲染、默认选中逻辑都是通用的，不用再改别处。
 | PPS4 历史 | **当前状态与完整时间线**：V12 是唯一 `pps4`，11/7 的 V11 错误代码已删除 | [`docs/pps4-history.md`](./docs/pps4-history.md) |
 | 版本谱系 | V0~V12 口径、总表、扫描原始结果（含第三批 8 份 exe.c 的版本来源） | [`docs/version-lineage.md`](./docs/version-lineage.md) |
 | 变更归档 | PPS4 两版对照与替换的历史归档、第三批 precpr 归档 | [`docs/pps4-v2-changes/README.md`](./docs/pps4-v2-changes/README.md)、[`docs/pps-precpr-batch/README.md`](./docs/pps-precpr-batch/README.md) |
-| 过程性资料 | 临时文件包清单与本体、反编译切片、远端快照审计、已删除且无法恢复的文件 | [`docs/process-artifacts/README.md`](./docs/process-artifacts/README.md) |
+| 过程性资料 | 必要说明与索引；全量临时文件本体见随附《临时文件全量整理》包 | [`docs/process-artifacts/README.md`](./docs/process-artifacts/README.md) |
 | 移植依据 | 协议条文、原项目说明、VB 标识符对照、可编译的 C++/C#/VB 复原源码 | [`docs/ONP2-protocol-and-restoration.md`](./docs/ONP2-protocol-and-restoration.md)、[`docs/restored/README.md`](./docs/restored/README.md) |
 | 对拍工具 | 26 个 exe ⇄ TS 记号逐条对拍、映射表、EOF 后不退出的进程模型、报告判读 | [`docs/crosscheck.md`](./docs/crosscheck.md) |
 | 性能 | 全 33 记号测速、热点定位、A/B 组优化落地、展开树 OOM 护栏、基线数据 | [`docs/performance.md`](./docs/performance.md) |

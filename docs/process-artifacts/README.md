@@ -1,63 +1,29 @@
 # 过程性资料总索引
 
-> 本目录收录项目进行期间产生的**说明性文档**、工作区临时文件清单，
-> 以及 **2026-11-15 第五轮起两个临时文件集与版本扫描结果的本体**
-> （第六/七轮又补了 `07_cpp_basis_and_remote_audit/` 增量）。
-> 它们回答的是「复原时依据了哪些中间材料、哪些东西已经不在了」，
-> 与 [`../README.md`](../README.md) 里的正式文档互补。
+> 本目录只保留**导航所必需的说明性文档**：总索引、两份入库清单、4 份原包说明、
+> 版本谱系扫描原始结果，共 **10 份文件**（约 76 KB）。
+> 两个临时文件集与增量的本体（453 文件 / 1.8 MB）已**移出仓库**，统一整理进随附的
+> 《临时文件全量整理》包（用户发来的 4 个来源包 722 个文件 + 助手工作区临时文件）。
+> 本目录与 [`../README.md`](../README.md) 里的正式文档互补。
 >
 > **本目录不参与构建，也不被任何测试引用。** 想只保留工程，可整体忽略。
 
 ---
 
-## 〇、第五轮入库（2026-11-15，先看这个）
+## 〇、当前状态（2026-11-21 整理后，先看这个）
 
-### 第六/七轮增量（同日稍后）
+用户 2026-11-21 发来 `temp-files-all.zip.txt`（实为 ZIP，内含 4 个来源包共 722 个文件），
+要求：临时文件全量单独交付、仓库 docs 里只留必要的。据此：
 
-用户又发来两个包：`cpp-basis-3.zip.txt`（4 个文件）与
-`ordinal-interface-temp-files-delta.zip.txt`（13 个文件）。前者是**代码**，
-后者是**过程材料**：
-
-| 内容 | 落地 / 归档位置 |
+| 动作 | 结果 |
 |---|---|
-| 3 个 C++ 复原基准 `pps2_precpr.cpp` / `pps4_fourth.cpp` / `ppm2_precpr.cpp` | 已落地到 [`../restored/cpp/notations/`](../restored/cpp/README.md)，`cpp/notations/` **30 → 33**，`make -j4` 产出 33 个可执行 |
-| 两份原始说明（`cpp-basis-3` 的 `README.md`、delta 顶层 `README.md`） | [`cpp-basis-3-README.md`](./cpp-basis-3-README.md)、[`temp-files-delta-README.md`](./temp-files-delta-README.md)（逐字） |
-| `07_cpp_basis_and_remote_audit/`（12 文件：目录 README + 5 脚本 + 6 份原始输出） | [`workspace-temp/07_cpp_basis_and_remote_audit/`](./workspace-temp/07_cpp_basis_and_remote_audit/README.md) |
-| 本轮入库说明与独立验证结果 | [`INTAKE-2026-11-15-delta.md`](./INTAKE-2026-11-15-delta.md) |
+| 移出 `workspace-temp`（417）与 `review-temp`（36）两个本体目录 | 仓库减少 **453 个文件 / 1.8 MB**；664 → **211 文件** |
+| 4 个来源包合并整理为《临时文件全量整理》包 | 只改文件夹名称与层级、新增 2 份引导 md；722 个原文件**逐字未动**（SHA-256 逐文件核对） |
+| 本目录保留 | `README.md`、两份 `INTAKE`、4 份原包说明、`scan-result-3.txt`，共 10 份 |
+| 引导 md 的链接 | 全部指向随附包内对应路径，无失效链接 |
 
-`workspace-temp/` 从 405 → **417 个文件**；本目录合计 **463 个文件**。
-第六轮的远端快照审计（commit `7d023f6`，646 文件）与第七轮的 C++⇄TS 对拍
-（34978 条 / 3920 条均 0 不一致）证据都在 `07_/evidence/`。
-
-
-
-此前本文件写着「**这里只有说明，没有过程产物本体**」——**这句话已经过时**。
-用户第五轮把两个临时文件集与一份扫描结果发过来了，本体逐字归档：
-
-| 包 / 文件 | 条目数 | 归档位置 |
-|---|---|---|
-| `ordinal-interface-temp-files.txt`（实际是 ZIP） | **405** | [`workspace-temp/`](./workspace-temp/README.md) |
-| `审查过程临时文件.txt`（实际是 ZIP） | **36** | [`review-temp/`](./review-temp/README.md) |
-| `扫码结果3.txt`（纯文本 19,351 B） | 1 | [`scan-result-3.txt`](./scan-result-3.txt) |
-
-逐项说明见 [`INTAKE-2026-11-15.md`](./INTAKE-2026-11-15.md)。
-两个包内自带的说明文档是**原包内视角**写的（路径指向原 ZIP、含当时正确但现已
-过时的「不在本仓库」表述），一律原样保留，由本文件与 `INTAKE` 给出当前状态。
-
-`workspace-temp/` 是此前 383 条目版本的**扩展版**：多了
-`06_pps_precpr_batch/` 22 个文件（11/15 第三批的 8 份 exe.c、9 个诊断脚本、
-4 份原始输出与目录 README）。
-
-**最关键的三份 PPS4 原文**（[`../pps4-history.md`](../pps4-history.md) 的实证依据）：
-
-```
-workspace-temp/01_decompiled_slices/fns/Parented Predecessor Sequence 4/10_Ex.c   ← 11/1，V12
-workspace-temp/05_pps4_v2/pps4_v2_functions_excerpt.c                            ← 11/7，V11（错误代码）
-workspace-temp/06_pps_precpr_batch/exes/Parented Predecessor Sequence 4.exe.c     ← 11/15，V12
-```
-
-`scan-result-3.txt` 是用户 V0~V12 版本谱系的原始依据，总表逐字收录在
-[`../version-lineage.md`](../version-lineage.md)。
+随附包的结构与路径映射见该包内 `全部临时文件说明.md`。下文各节保留历史记录，
+其中「本体逐字归档在本仓库」的表述是**第五至七轮当时的状态**，现已按上表调整。
 
 ---
 
@@ -86,27 +52,27 @@ workspace-temp/06_pps_precpr_batch/exes/Parented Predecessor Sequence 4.exe.c   
 
 ## 二、过程产物：现在在哪 / 仍找不回什么
 
-### 已入库（第五轮）
+### 曾入库（第五轮，2026-11-21 起移出仓库）
 
 | 类别 | 原包内路径 | 数量 | 现在的位置 |
 |---|---|---|---|
-| Ghidra 反编译核心切片 | `temp/01_decompiled_slices/core/` | 27 个 `*.core.c` | [`workspace-temp/01_decompiled_slices/core/`](./workspace-temp/01_decompiled_slices/core/) |
-| 按函数切开的反编译产物 | `temp/01_decompiled_slices/fns/` | 338 个 `.c`，27 个子目录 | [`workspace-temp/01_decompiled_slices/fns/`](./workspace-temp/01_decompiled_slices/fns/) |
-| 11/7 新版 PPS4 函数区摘录 | `temp/05_pps4_v2/pps4_v2_functions_excerpt.c` | 1 | [`workspace-temp/05_pps4_v2/`](./workspace-temp/05_pps4_v2/) |
+| Ghidra 反编译核心切片 | `temp/01_decompiled_slices/core/` | 27 个 `*.core.c` | `临时文件全量整理/01_decompiled_slices/core/`（见随附《临时文件全量整理》包） |
+| 按函数切开的反编译产物 | `temp/01_decompiled_slices/fns/` | 338 个 `.c`，27 个子目录 | `临时文件全量整理/01_decompiled_slices/fns/`（见随附《临时文件全量整理》包） |
+| 11/7 新版 PPS4 函数区摘录 | `temp/05_pps4_v2/pps4_v2_functions_excerpt.c` | 1 | `临时文件全量整理/05_pps4_v2/`（见随附《临时文件全量整理》包） |
 | 诊断脚本与原始输出 | `temp/04_diagnostics_rebuilt/`、`temp/05_pps4_v2/`、`temp/06_pps_precpr_batch/`、`temp/07_cpp_basis_and_remote_audit/` | 6 + 3 + 9 + 5 个脚本、若干 `.txt` | 同上四个子目录；3 个 PPS4 脚本另有正式副本在 [`../pps4-v2-changes/scripts/`](../pps4-v2-changes/scripts/README.md) |
-| 第三批 8 份 exe.c | `temp/06_pps_precpr_batch/exes/` | 8 | [`workspace-temp/06_pps_precpr_batch/exes/`](./workspace-temp/06_pps_precpr_batch/exes/) |
-| 废弃草稿 / 漏删探针 | `temp/02_abandoned_draft/`、`temp/03_stray_probes/` | 2 | `workspace-temp/` 同名子目录（纯残留，`lels_probe.mjs` 的 import 路径是错的，跑不通） |
-| 审查过程验证脚本与输出 | `审查过程临时文件.zip` | 36 | [`review-temp/`](./review-temp/README.md)；复跑需先重建 `build/`，见包内 `README.md` §2 |
-| 远端快照审计 + 3 个 C++ 基准对拍 | `ordinal-interface-temp-files-delta.zip` | 12 | [`workspace-temp/07_cpp_basis_and_remote_audit/`](./workspace-temp/07_cpp_basis_and_remote_audit/README.md)；复跑依赖 `cpp_verify/bin/` 与 `ts_verify/index.cjs`（编译产物，未收） |
+| 第三批 8 份 exe.c | `temp/06_pps_precpr_batch/exes/` | 8 | `临时文件全量整理/06_pps_precpr_batch/exes/`（见随附《临时文件全量整理》包） |
+| 废弃草稿 / 漏删探针 | `temp/02_abandoned_draft/`、`temp/03_stray_probes/` | 2 | `临时文件全量整理/` 同名子目录（纯残留，`lels_probe.mjs` 的 import 路径是错的，跑不通） |
+| 审查过程验证脚本与输出 | `审查过程临时文件.zip` | 36 | `临时文件全量整理/08_审查过程验证/`（见随附《临时文件全量整理》包）；复跑需先重建 `build/`，见包内 `README.md` §2 |
+| 远端快照审计 + 3 个 C++ 基准对拍 | `ordinal-interface-temp-files-delta.zip` | 12 | `临时文件全量整理/07_cpp_basis_and_remote_audit/`（见随附《临时文件全量整理》包）；复跑依赖 `cpp_verify/bin/` 与 `ts_verify/index.cjs`（编译产物，未收） |
 
 **11/1 旧版 PPS4 基准**：那份完整 `Parented Predecessor Sequence 4.exe.c` 已被
 11/7 新版覆盖，逐字抽出的函数切片
-`workspace-temp/01_decompiled_slices/core/Parented Predecessor Sequence 4.core.c`
+`临时文件全量整理/01_decompiled_slices/core/Parented Predecessor Sequence 4.core.c`
 仍是唯一留存的旧版原文。
 [`../pps4-v2-changes/scripts/ex_slice_diff.py`](../pps4-v2-changes/scripts/ex_slice_diff.py)
 依赖它——现在东西就在本仓库里，跑之前别删即可，不必再「放回工作区」。
 
-### 仍未入库 / 已找不回
+### 未进仓库 / 已找不回
 
 | 类别 | 说明 |
 |---|---|

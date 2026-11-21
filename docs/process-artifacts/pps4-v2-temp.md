@@ -38,13 +38,13 @@
 ## 2026-11-15 补注（后加的导航层，正文以上为 11/7 原样）
 
 用户第五轮把工作区临时文件集的**本体**发过来了，上面这份清单里的文件
-现在都已逐字归档在 [`workspace-temp/`](./workspace-temp/README.md)：
+现在都已逐字归档在 `临时文件全量整理/`（见随附《临时文件全量整理》包）：
 
 - `01_decompiled_slices/core/Parented Predecessor Sequence 4.core.c`
-  → `workspace-temp/01_decompiled_slices/core/`
-- `pps4_v2_functions_excerpt.c` → `workspace-temp/05_pps4_v2/`
+  → `临时文件全量整理/01_decompiled_slices/core/`
+- `pps4_v2_functions_excerpt.c` → `临时文件全量整理/05_pps4_v2/`
 - `ex_slice_diff.txt` / `txar_step_audit.txt` / `behavior_diff.txt`
-  → 同样在 `workspace-temp/05_pps4_v2/`
+  → 同样在 `临时文件全量整理/05_pps4_v2/`
 
 所以「跑之前别删」依然成立，但**不再需要把临时包放回工作区**——东西就在本仓库里。
 另请注意版本判定已变：11/7 那份宽扫描实现是 **V11 错误代码，已整体删除**，

@@ -1,5 +1,8 @@
 # 2026-11-15（第六、七轮）：增量材料入库说明
 
+> **2026-11-21 状态更新**：`07_` 增量与其它临时文件本体已移出仓库，统一整理进
+> 随附的《临时文件全量整理》包。下文归档路径是当时状态。
+
 > 用户本轮发来两个文件，都是**扩展名 `.txt`、实际是 ZIP**：
 > `cpp-basis-3.zip.txt`（4 个文件）与
 > `ordinal-interface-temp-files-delta.zip.txt`（13 个文件）。
@@ -75,10 +78,10 @@
 ## 三、`ordinal-interface-temp-files-delta`：第七节增量归档
 
 按交付包 README 的建议，把 `07_cpp_basis_and_remote_audit/` 整目录并入第五轮
-已归档的 `workspace-temp/`（原 405 个 → **417 个文件**）：
+已归档的 `临时文件全量整理/`（原 405 个 → **417 个文件**）：
 
 ```
-docs/process-artifacts/workspace-temp/07_cpp_basis_and_remote_audit/
+docs/process-artifacts/临时文件全量整理/07_cpp_basis_and_remote_audit/
 ├── README.md                    逐项说明、复跑依赖、排除项（原包内视角，逐字）
 ├── scripts/          5 个      remote_snapshot_audit.py + 4 个 cpp_basis_*.cjs
 └── evidence/         6 份      remote-snapshot.txt / full-diff.txt /
@@ -105,7 +108,7 @@ docs/process-artifacts/workspace-temp/07_cpp_basis_and_remote_audit/
 
 `07/scripts/*.cjs` 硬编码 `cpp_verify/bin/{...}` 与 `ts_verify/index.cjs`，
 都是编译产物，按既定口径不打包。重建步骤写在
-[`workspace-temp/07_cpp_basis_and_remote_audit/README.md`](./workspace-temp/07_cpp_basis_and_remote_audit/README.md)
+`临时文件全量整理/07_cpp_basis_and_remote_audit/README.md`（见随附《临时文件全量整理》包）
 的「复跑依赖」一节。`remote_snapshot_audit.py` 只依赖下载的 `remote_main.zip`（缓存，未收）。
 
 ### 明确未收录

@@ -65,13 +65,11 @@ docs/
 │  ├─ diagnostics-*.txt              从临时文件包补入的 2 份诊断原始输出
 │  ├─ scripts/                       3 个诊断脚本 + 用法说明
 │  └─ changed-files/                 改动文件副本（repo / onp2-ts / cpp 三套）
-├─ process-artifacts/               ★ 过程性资料总索引 + 临时文件集本体（463 文件，含 07 增量）
-│  ├─ README.md / INTAKE-2026-11-15.md  总索引与本轮入库清单
-│  ├─ workspace-temp/               417 文件：反编译切片 + 05_pps4_v2 + 06_precpr + 07_remote_audit
-│  ├─ review-temp/                  36 文件：审查验证脚本与原始输出
+├─ process-artifacts/               ★ 过程性资料总索引（10 份说明；本体见随附包）
+│  ├─ README.md / INTAKE-*.md       总索引与两份入库清单
 │  ├─ scan-result-3.txt             版本扫描原始结果（V0~V12 的依据）
-│  ├─ temp-files.md / diagnostics-rebuilt.md / pps4-v2-temp.md / workspace-extras.md
-│  │                                原有 4 份原件（原包内视角，逐字保留）
+│  └─ temp-files.md / diagnostics-rebuilt.md / pps4-v2-temp.md / workspace-extras.md
+│                                    原有 4 份原件（原包内视角，逐字保留）
 └─ restored/                        ★ 可编译的复原产物（移植依据）
    ├─ README.md                     总说明与对拍流程
    ├─ cpp/                          33 个记号的 C++ 复原版（make 可构建）
@@ -113,10 +111,10 @@ docs/
 
 ### C. 过程性资料
 
-[`process-artifacts/`](./process-artifacts/README.md) 收**说明性文档**，并在
-2026-11-15 第五轮起**逐字收录两个临时文件集与版本扫描结果的本体**（第六/七轮又补了
-`07_cpp_basis_and_remote_audit/` 增量）。未纳入的只有下载缓存、远端内容副本、
-工程文件副本与编译产物；清单、来源、以及「哪些已删除且无法恢复」都在那里登记。
+[`process-artifacts/`](./process-artifacts/README.md) 只收**说明性文档**：总索引、
+两份入库清单、4 份原包说明与版本谱系扫描原始结果，共 10 份。此前逐字归档的两个
+临时文件集本体（453 文件 / 1.8 MB）已移出仓库，统一整理进随附的
+《临时文件全量整理》包；本目录只保留导航所必需的部分，避免无关文件撑大仓库。
 
 ### D. 移植依据
 

@@ -5,6 +5,44 @@
 
 ---
 
+## 2026-11-21（第八轮）：临时文件全量移出 docs，单独整理交付
+
+用户发来 `temp-files-all.zip.txt`（实为 ZIP，内含 4 个来源包共 722 个文件），
+提出两点：① 仓库 docs 不该塞全量临时文件，只留必要的；② 把全部临时文件整理好后
+单独发回，并连助手工作区里编写时的临时文件一并发来、附一份说明 md。
+
+### 1) docs 精简
+
+`docs/process-artifacts/` 移出 `workspace-temp`（417）与 `review-temp`（36），
+共 **453 文件 / 1.8 MB**；只保留 10 份必要说明：`README.md`、两份 `INTAKE`、
+4 份原包说明（`temp-files.md` / `diagnostics-rebuilt.md` / `pps4-v2-temp.md` /
+`workspace-extras.md`）、`scan-result-3.txt`，以及两份原包说明副本
+（`cpp-basis-3-README.md` / `temp-files-delta-README.md`）。
+仓库文件总数 **664 → 211**。
+
+所有指向已移出本体的引导 md 链接改为随附包内路径，
+`README.md` / `docs/README.md` / `docs/CHANGELOG.md` / 两份 `INTAKE` /
+`docs/pps4-history.md` / `docs/pps-precpr-batch/STATUS.md` / `docs/pps4-v2-changes/` /
+`docs/restored/cpp/README.md` / `docs/version-lineage.md` 等同步更新，导航层 0 失效链接。
+正式文档的技术结论、代码与测试数据**未改动**。
+
+### 2) 随附《临时文件全量整理》包
+
+4 个来源包合并成一棵树：主包 01~06、增量 07 提到根层、审查 36 个平铺文件归入
+`08_审查过程验证/`、`workspace-extras` 改名 `09_工作区附加/`、助手工作区临时文件
+归入 `10_本次工作区临时文件/`。**只改文件夹名称与层级**，722 个原文件逐字未动
+（SHA-256 逐文件核对一致）；新增 2 份引导 md（包总索引、工作区临时文件说明），
+不改动任何原包说明的内容。
+
+### 3) 验证
+
+`tsc --noEmit` 零错误、`verify` 全通过、`check-names` 33 个 0 不一致、
+`verify:notations` 109/109、`integration` 33 个 0 失败、前端打包通过、
+`docs/restored/cpp && make -j4` 33 个可执行 0 错误、导航层 0 失效链接、
+仓库内 0 个非 ASCII 文件名、交付包解压后重跑同样全绿。
+
+---
+
 ## 2026-11-15（第六、七轮）：3 个 C++ 复原基准补齐 + 远端快照审计材料入库
 
 来源：用户本轮发来两个扩展名 `.txt`、实际是 ZIP 的包 ——
@@ -58,12 +96,12 @@
 
 | 内容 | 位置 |
 |---|---|
-| `07_cpp_basis_and_remote_audit/`（12 文件：目录 README + 5 脚本 + 6 份原始输出） | [`process-artifacts/workspace-temp/07_cpp_basis_and_remote_audit/`](./process-artifacts/workspace-temp/07_cpp_basis_and_remote_audit/README.md) |
+| `07_cpp_basis_and_remote_audit/`（12 文件：目录 README + 5 脚本 + 6 份原始输出） | `process-artifacts/临时文件全量整理/07_cpp_basis_and_remote_audit/`（见随附《临时文件全量整理》包） |
 | `cpp-basis-3` 的 `README.md`（5,539 B） | [`process-artifacts/cpp-basis-3-README.md`](./process-artifacts/cpp-basis-3-README.md) |
 | delta 顶层 `README.md`（4,088 B） | [`process-artifacts/temp-files-delta-README.md`](./process-artifacts/temp-files-delta-README.md) |
 | 新增入库说明（含本仓库独立验证） | [`process-artifacts/INTAKE-2026-11-15-delta.md`](./process-artifacts/INTAKE-2026-11-15-delta.md) |
 
-`workspace-temp/` 405 → **417 文件**，`process-artifacts/` 共 **463 文件**，
+`临时文件全量整理/` 405 → **417 文件**，`process-artifacts/` 共 **463 文件**，
 仓库总计 646 → **664 文件**。两份原文是「原包内视角」，其中「远端 646 文件 /
 30 个 C++ 基准」是第六/七轮当时的状态，由导航层说明当前状态。
 
@@ -127,7 +165,7 @@ TS 侧代码与注册表**未改动**，33 个记号输出快照哈希仍为 `18
 
 两个临时包里正好有三份可直接对照的原文，归一化空白后比对：
 
-| 来源 | 路径（`process-artifacts/workspace-temp/` 下） | 判定 |
+| 来源 | 路径（`process-artifacts/临时文件全量整理/` 下） | 判定 |
 |---|---|---|
 | 11/1 | `01_decompiled_slices/fns/Parented Predecessor Sequence 4/10_Ex.c` | V12，下界 `a[p]-1`、回退循环体内 |
 | 11/7 | `05_pps4_v2/pps4_v2_functions_excerpt.c` | V11，下界 0、回退循环外 → **错误代码** |
@@ -162,11 +200,11 @@ TS 侧代码与注册表**未改动**，33 个记号输出快照哈希仍为 `18
 
 | 包 | 条目 | 归档位置 |
 |---|---|---|
-| `ordinal-interface-temp-files.txt` | **405**（此前 383 条目版本的扩展版，多 `06_pps_precpr_batch/` 22 个） | [`process-artifacts/workspace-temp/`](./process-artifacts/workspace-temp/README.md) |
-| `审查过程临时文件.txt` | **36** | [`process-artifacts/review-temp/`](./process-artifacts/review-temp/README.md) |
+| `ordinal-interface-temp-files.txt` | **405**（此前 383 条目版本的扩展版，多 `06_pps_precpr_batch/` 22 个） | `process-artifacts/临时文件全量整理/`（见随附《临时文件全量整理》包） |
+| `审查过程临时文件.txt` | **36** | `process-artifacts/临时文件全量整理/08_审查过程验证/`（见随附《临时文件全量整理》包） |
 | `扫码结果3.txt` | 19,351 B | [`process-artifacts/scan-result-3.txt`](./process-artifacts/scan-result-3.txt) |
 
-中文文件名 `临时文件说明.md` 按仓库 ASCII 约定改名为 `review-temp/README.md`，
+中文文件名 `临时文件说明.md` 按仓库 ASCII 约定改名为 `临时文件全量整理/08_审查过程验证/临时文件说明.md`，
 **内容一字未改**；入库清单见
 [`process-artifacts/INTAKE-2026-11-15.md`](./process-artifacts/INTAKE-2026-11-15.md)。
 两包内自带的说明文档是「原包内视角」，其中过时的「不在本仓库」表述原样保留，
@@ -179,7 +217,7 @@ TS 侧代码与注册表**未改动**，33 个记号输出快照哈希仍为 `18
 | [`version-lineage.md`](./version-lineage.md)（新） | 口径定义、V0~V12 总表、V5 改名清单、资料来源判定（逐字）+ PPS4 专章（实证、exe hash 对应、third/fourth/PPM2/PPS2 的版本来源） |
 | [`pps4-history.md`](./pps4-history.md)（新） | **PPS4 完整历史**：版本锚点、四次状态变更时间线、两版规则差异、为什么 fourth 不是 v2、当前代码落点、复核命令 |
 | [`pps4-v2.md`](./pps4-v2.md) | 改为「两版 `Ex()` 的技术对照（历史归档）」，状态层指向 `pps4-history.md`；技术内容（546 条对拍、txar 推导）逐字保留 |
-| [`pps4-v2-changes/STATUS.md`](./pps4-v2-changes/STATUS.md) | 状态改为「V11 整体删除」；复现脚本的依赖改为指向已入库的 `workspace-temp/` |
+| [`pps4-v2-changes/STATUS.md`](./pps4-v2-changes/STATUS.md) | 状态改为「V11 整体删除」；复现脚本的依赖改为指向已入库的 `临时文件全量整理/` |
 | [`pps-precpr-batch/STATUS.md`](./pps-precpr-batch/STATUS.md) | 33 记号最终状态、第五轮版本来源判定、计数与哈希更新 |
 | [`process-artifacts/`](./process-artifacts/README.md) | 总索引、`temp-files.md`、`pps4-v2-temp.md`、`pps4-v2-changes/scripts/README.md` 里「不在本仓库」的说法同步改写 |
 | 各导引文档 | 计数 34 → **33**（复原记号）/ 36 → **35**（内置）/ 31 → **30**（C++ 复原版） |

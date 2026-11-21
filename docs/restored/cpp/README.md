@@ -277,4 +277,4 @@ y = max2(colsA, colsB);
 原材料与逐项说明：
 [`../../process-artifacts/INTAKE-2026-11-15-delta.md`](../../process-artifacts/INTAKE-2026-11-15-delta.md)、
 [`../../process-artifacts/cpp-basis-3-README.md`](../../process-artifacts/cpp-basis-3-README.md)、
-[`../../process-artifacts/workspace-temp/07_cpp_basis_and_remote_audit/README.md`](../../process-artifacts/workspace-temp/07_cpp_basis_and_remote_audit/README.md)。
+`../../process-artifacts/临时文件全量整理/07_cpp_basis_and_remote_audit/README.md`（见随附《临时文件全量整理》包）。

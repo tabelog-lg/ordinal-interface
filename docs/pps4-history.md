@@ -53,7 +53,7 @@
 ## 三、两版规则的实质差异（为什么不能混）
 
 三份原文都在
-[`process-artifacts/workspace-temp/`](./process-artifacts/INTAKE-2026-11-15.md) 里，
+[`process-artifacts/临时文件全量整理/`](./process-artifacts/INTAKE-2026-11-15.md) 里，
 可直接复核。只列 `Ex()` 步骤 2「末元素降级」：
 
 ```c
@@ -126,9 +126,9 @@ if (c == -1) a[x-1] = a[a[x-1]-2];          // 回退移到循环外
 
 ```bash
 # 1) 三份 Ex() 原文的位置（都在本仓库里，不需要再去工作区找）
-ls docs/process-artifacts/workspace-temp/01_decompiled_slices/fns/Parented\ Predecessor\ Sequence\ 4/10_Ex.c
-ls docs/process-artifacts/workspace-temp/05_pps4_v2/pps4_v2_functions_excerpt.c
-ls docs/process-artifacts/workspace-temp/06_pps_precpr_batch/exes/Parented\ Predecessor\ Sequence\ 4.exe.c
+ls docs/process-artifacts/临时文件全量整理/01_decompiled_slices/fns/Parented\ Predecessor\ Sequence\ 4/10_Ex.c
+ls docs/process-artifacts/临时文件全量整理/05_pps4_v2/pps4_v2_functions_excerpt.c
+ls docs/process-artifacts/临时文件全量整理/06_pps_precpr_batch/exes/Parented\ Predecessor\ Sequence\ 4.exe.c
 
 # 2) 回归：确认 pps4 是 V12、注册表里没有 v2
 npm run verify:notations     # 109/109，含 A7 / B 组

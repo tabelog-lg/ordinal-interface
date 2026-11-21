@@ -68,14 +68,14 @@
 
 ## 5.1 三份反编译产物的实证比对
 
-本轮归档的 [`process-artifacts/workspace-temp/`](./process-artifacts/workspace-temp/README.md)
+本轮归档的 `process-artifacts/临时文件全量整理/`（见随附《临时文件全量整理》包）
 里正好有三份可直接对照的 `Ex()` 原文。把三份 `Ex()` 按函数切出、归一化空白后比对：
 
 | 来源 | 归档路径 | 降级扫描 | 判定 |
 |---|---|---|---|
-| **11/1** | `workspace-temp/01_decompiled_slices/fns/Parented Predecessor Sequence 4/10_Ex.c` | `for (c = a[x-1]-3; a[p]-1 <= c; c--)`，命中条件 `<=`，扫完没命中的回退**写在循环体内** | **V12 原版** |
-| **11/7** | `workspace-temp/05_pps4_v2/pps4_v2_functions_excerpt.c` | `for (c = a[x-1]-3; -1 < c; c--)`，下界放宽到 0，回退移到循环外 `if (c == -1)` | **V11 宽扫描，错误代码** |
-| **11/15** | `workspace-temp/06_pps_precpr_batch/exes/Parented Predecessor Sequence 4.exe.c` | `for (c = a[x-1]-3; a[p]-1 <= c; c--)`，回退在循环体内 | **V12，与 11/1 相同** |
+| **11/1** | `临时文件全量整理/01_decompiled_slices/fns/Parented Predecessor Sequence 4/10_Ex.c` | `for (c = a[x-1]-3; a[p]-1 <= c; c--)`，命中条件 `<=`，扫完没命中的回退**写在循环体内** | **V12 原版** |
+| **11/7** | `临时文件全量整理/05_pps4_v2/pps4_v2_functions_excerpt.c` | `for (c = a[x-1]-3; -1 < c; c--)`，下界放宽到 0，回退移到循环外 `if (c == -1)` | **V11 宽扫描，错误代码** |
+| **11/15** | `临时文件全量整理/06_pps_precpr_batch/exes/Parented Predecessor Sequence 4.exe.c` | `for (c = a[x-1]-3; a[p]-1 <= c; c--)`，回退在循环体内 | **V12，与 11/1 相同** |
 
 实测结果：
 
