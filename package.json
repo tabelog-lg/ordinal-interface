@@ -1,8 +1,8 @@
 {
   "name": "ordinal-interface",
   "private": true,
-  "version": "1.5.4",
-  "description": "序数界面1 v1.5.4 的网页前端版 —— 大可数序数记号可视化浏览器（ONP2 协议）",
+  "version": "1.0.0",
+  "description": "原应用「序数界面」的网页重制版 —— 大可数序数记号可视化浏览器（ONP2 协议）",
   "type": "module",
   "scripts": {
     "dev": "vite",

@@ -3,12 +3,12 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>序数界面1 v1.5.4 —— 网页版</title>
+    <title>序数界面 · 网页重制版</title>
   </head>
   <body>
     <div id="app">
       <header>
-        <span class="title">序数界面1 <span class="ver">v1.5.4</span></span>
+        <span class="title">序数界面 <span class="sub">网页重制版</span></span>
         <span class="engine-state">
           当前记号：<b id="engine-name">（未装载）</b>
         </span>
@@ -32,10 +32,11 @@
         <ul id="plugin-list" class="listbox"></ul>
         <p class="hint">
           网页版把「序数记号插件」从控制台 exe 换成了 JS 模块：一个自包含的 ES module，
-          默认导出实现 ONP2 五个方法的对象。内置 <code>Omega2 (w^2)</code> 由
-          <code>examples/Omega2Notation/Program.vb</code> 移植而来；其余 33 个记号
-          由 ONP2 exe 的反编译产物复原，复原用的 C++ / C# 源码见
-          <code>docs/restored/</code>。表达式写法由各记号自己决定，换记号后旧的串一般不再适用。
+          默认导出实现 ONP2 五个方法的对象。只有 <code>Omega2 (w^2)</code> 与
+          <code>Omega^Omega (w^w)</code> 两个示例记号带「内置」标，它们由
+          <code>examples/Omega2Notation/Program.vb</code> 逐行移植而来；其余 <b>33 个记号不打标</b>，
+          由 ONP2 exe 的反编译产物复原（复原用的 C++ / C# 源码见 <code>docs/restored/</code>）。
+          自己上传的记号标「自定义」。表达式写法由各记号自己决定，换记号后旧的串一般不再适用。
         </p>
       </section>
 
@@ -112,11 +113,11 @@
 
         <div class="opt-row">
           <span class="opt-label">0和后继序数的文本颜色:</span>
-          <input id="btn1" type="color" value="#ff0000" />
+          <input id="btn1" type="color" value="#b00020" />
         </div>
         <div class="opt-row">
           <span class="opt-label">极限序数的文本颜色:</span>
-          <input id="btn5" type="color" value="#00ff00" />
+          <input id="btn5" type="color" value="#1b5e20" />
         </div>
         <div class="opt-row">
           <span class="opt-label">展开树和序数尺的背景颜色:</span>

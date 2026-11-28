@@ -1,6 +1,6 @@
 # 文档导航
 
-> 本目录收录网页版移植的**全部文档**：移植依据、复原源码、实现基准与审查报告、
+> 本目录收录网页重制版的**全部文档**：移植依据、复原源码、实现基准与审查报告、
 > 变更归档、过程性资料。`docs/` 不在 `tsconfig.json` 的 `include`（`["src"]`）里，
 > 也不会被 vite 处理，**不参与构建**，可以任意增删而不影响页面。
 >
@@ -26,7 +26,7 @@
 | 查 PPS4 的完整历史与最终判定 | [`./pps4-history.md`](./pps4-history.md) |
 | 查 V0~V12 版本谱系与扫描原始结果 | [`./version-lineage.md`](./version-lineage.md) → [`./process-artifacts/scan-result-3.txt`](./process-artifacts/scan-result-3.txt) |
 | 查第三批 precpr 的规则推导、逐份差异与落地状态 | [`./pps-precpr-batch/README.md`](./pps-precpr-batch/README.md) → [`./pps-precpr-batch/STATUS.md`](./pps-precpr-batch/STATUS.md) |
-| 用 26 个 exe 对拍 TS 记号、读报告 | [`./crosscheck.md`](./crosscheck.md) → [`../tools/crosscheck.py`](../tools/crosscheck.py) |
+| 用发行包的 exe 对拍 TS 记号、读报告 | [`./crosscheck.md`](./crosscheck.md) → [`../tools/crosscheck.py`](../tools/crosscheck.py) |
 | 跑回归测试 | [`../tests/verify_notations.mjs`](../tests/verify_notations.mjs)（`npm run verify:notations`，109 条） |
 | 跑全记号测速 | `npm run bench:notations` → [`../tests/bench_notations.mjs`](../tests/bench_notations.mjs) |
 | 查每轮动了哪些文件、资料从哪来 | [`./CHANGELOG.md`](./CHANGELOG.md) |
@@ -42,7 +42,7 @@ docs/
 ├─ ONP2-protocol-and-restoration.md 协议条文、逆向核对表、混淆名→还原名、配置文件格式
 ├─ original-vb-project.md           原桌面程序 README（目录结构、编译、用法、已知问题）
 ├─ IMPLEMENTATION-NOTES.md          ★ 实现基准、2026-11-07/08 修正清单、明确不改的偏移与理由
-├─ crosscheck.md                    ★ 对拍工具：TS 记号 ⇄ 26 个 exe，用法/映射/判读口径
+├─ crosscheck.md                    ★ 对拍工具：TS 记号 ⇄ exe（33 条映射），用法/映射/判读口径
 ├─ pps4-history.md                  ★ PPS4 完整历史（V10~V12、四次状态变更、复核命令）
 ├─ version-lineage.md               ★ V0~V12 版本谱系与扫描原始结果
 ├─ pps-precpr-batch/                ★ 第三批 precpr（11/15）：4 份 md + evidence/ + scripts/ + STATUS.md
@@ -133,7 +133,8 @@ docs/
 
 [`crosscheck.md`](./crosscheck.md) 是 [`../tools/crosscheck.py`](../tools/crosscheck.py) 的使用说明：
 同一批命令流分别喂给 exe 与 TS 打包出的 ONP2 控制台程序，逐行比输出。
-内含 26 个 exe 的映射表、EOF 后不退出的进程模型、报告判读口径与参数速查。
+内含 33 条 exe 映射（含 2026-11-22 从发行包补入的 7 条与版本选取表）、
+EOF 后不退出的进程模型、报告判读口径与参数速查。
 历史轮次用真实 exe 跑出的两份结果按 ASCII 名归档在 `reviews/`。
 
 ### G. 文件名约定
@@ -146,7 +147,7 @@ docs/
 [`../tools/README.md`](../tools/README.md) 与 [`CHANGELOG.md`](./CHANGELOG.md)。
 
 **例外是外部数据，不是仓库内文件名**：`crosscheck.py` 的 `EXE_MAP` 值
-（用户提供的 26 个原始 exe 名，含中文与希腊字母）、`reviews/` 归档数据里
+（33 条原始 exe 名：26 个常用 + 7 个只在发行包里，含中文与希腊字母）、`reviews/` 归档数据里
 记录的原 exe 名，以及移植依据原文中提到的历史资料名。这些按原名保留，
 因为脚本要按原名查找文件、报告要如实复现当时的输入。
 

@@ -1,9 +1,14 @@
-# 对拍工具：仓库 TS 记号 ⇄ 26 个 ONP2 exe
+# 对拍工具：仓库 TS 记号 ⇄ ONP2 exe
 
 > 脚本：[`../tools/crosscheck.py`](../tools/crosscheck.py)（原名 `对拍.py`，入库后改为 ASCII 名）。
 > 仓库内**所有文件名一律 ASCII**；本文提到的中文字符串都是**用户提供的原始 exe 文件名**，
 > 属于外部数据、由脚本按原名查找，不是仓库内文件名，也不要改名。
 > 历史轮次的产物已归档在 [`reviews/`](./reviews/README.md)。
+>
+> 脚本内置的 `EXE_MAP` 覆盖**仓库全部 33 个记号**（2026-11-22 起）；手上只有 26 个常用 exe
+> 也能跑，缺的会打印「跳过」并记进报告。exe 的版本按发行包挑（V0 `240403` ~ V12 `260510`，
+> 见 [`version-lineage.md`](./version-lineage.md)）：做法、版本表和 2026-11-22 的复跑结果见本文
+> [「用发行包里的原始 exe 复跑」](#用发行包里的原始-exe-复跑33-个记号2026-11-22)。
 
 ## 它做什么
 
@@ -28,19 +33,24 @@ ONP2 控制台程序**，然后把同一批命令流分别喂给 exe 和 TS，�
 
 ## 三步跑起来
 
-1. 把 26 个 exe 放到仓库根目录（或放别处，用 `--exe-dir` 指过去）。
+1. 把 exe 放到仓库根目录（或放别处，用 `--exe-dir` 指过去）。有几个放几个，缺的会自动跳过。
 2. 在仓库根目录跑一次 `npm install`（要的是 `esbuild`；仓库自带 `package.json`）。
 3. 从仓库根目录运行：
 
 ```bash
-python tools/crosscheck.py                       # 全量 26 个
+python tools/crosscheck.py                       # 全量（33 个记号里，有 exe 的都跑）
 python tools/crosscheck.py --only zero_y,stos    # 只挑两个，快速试水
 python tools/crosscheck.py --limit-n 12 --fs-ns 0,1,2,3,5,10 --deep   # 加深
+python tools/crosscheck.py --no-mutate           # 不喂非法串，少触发原 exe 崩溃
 ```
 
 全量默认约 4000+ 条命令，实测 3~4 分钟。需要 Node.js；Windows 上直接跑 exe，
 Linux/macOS 装了 wine 会自动启用。若 `esbuild` 不在常规位置，用
 `--esbuild /path/to/esbuild` 指定。
+
+> ⚠️ 原 exe 对「0 / 后继表达式」调命令 4 时会崩并弹 Windows 的错误框。
+> 批量跑建议加 `--no-mutate`；要彻底不弹窗，在调用方（或包装脚本）里设一次
+> `SetErrorMode(SEM_NOGPFAULTERRORBOX)` —— Windows 上子进程会继承，不改系统设置。
 
 > 实测提醒：这批 exe 在 stdin EOF 后**不会退出**（继续等下一条命令），所以
 > `subprocess.run(['0-Y.exe'], input=b'2\n0\n', timeout=5)` 会一直卡到超时——
@@ -70,7 +80,10 @@ Linux/macOS 装了 wine 会自动启用。若 `esbuild` 不在常规位置，用
 
 ---
 
-## 26 个 exe → TS 记号映射（脚本内置，无需配置）
+## 33 个 exe → TS 记号映射（脚本内置，无需配置）
+
+仓库 33 个记号**全部**在表里，一条不缺；只是后 7 个的 exe 只存在于发行包里。
+手上只有 26 个 exe 也能照常跑：缺的那个只打一行「跳过：找不到 …」，不中断整轮。
 
 | 你的 exe | 仓库 id / 文件 |
 |---|---|
@@ -100,11 +113,19 @@ Linux/macOS 装了 wine 会自动启用。若 `esbuild` 不在常规位置，用
 | `Residue Class Sequence.exe` | `residue_class` |
 | `Simplified -2-Y.exe` | `simplified_minus2y` |
 | `STOS.exe` | `stos` |
+| `Parented Predecessor Sequence 4 weak.exe` | `pps4_weak` |
+| `Parented Predecessor Sequence 4 second.exe` | `pps4_second` |
+| `Parented Predecessor Sequence 4 third.exe` | `pps4_third` |
+| `Parented Predecessor Sequence 4 extremely weak.exe` | `pps4_extremely_weak` |
+| `Parented Predecessor Sequence 4 fourth.exe` | `pps4_fourth` |
+| `Parented Predecessor Sequence 2.exe` | `pps2_precpr` |
+| `Parented Predecessor Matrix 2.exe` | `ppm2_precpr` |
 
-> 仓库有 33 个 TS 记号，你手上是 26 个 exe，默认跳过 7 个：4 个 PPS4 弱化变体
-> （`pps4_weak` / `pps4_second` / `pps4_third` / `pps4_extremely_weak`）以及
-> 11/15 第三批新增的 `pps2_precpr` / `ppm2_precpr` / `pps4_fourth`。
-> 若你也有它们的 exe，用 `--exe-map` 补上即可，例如：
+> 后 7 条是 2026-11-22 从发行包补进内置表的（此前需要 `--exe-map` 手动追加）。
+> 它们在 V11/V12 与 V7 之间有过更新或被删除，**取哪一版见下文
+> [「用发行包里的原始 exe 复跑」](#用发行包里的原始-exe-复跑33-个记号2026-11-22)**，
+> 版本谱系见 [`version-lineage.md`](./version-lineage.md)。
+> 若你手上的脚本还是没有这 7 条，用 `--exe-map` 追加即可：
 > `python tools/crosscheck.py --exe-map '{"pps4_weak":"Parented Predecessor Sequence 4 weak"}' --only pps4_weak`
 
 **PPS4 版本判定（2026-11-15 第五轮）**：11/08 把宽扫描版扶正为唯一 `pps4` 是误判；
@@ -118,6 +139,80 @@ Linux/macOS 装了 wine 会自动启用。若 `esbuild` 不在常规位置，用
 > 本仓库不再提供 `--exe-map` 复验入口（没有可复验的记号）。
 > 完整历史见 [`pps4-history.md`](./pps4-history.md)，两版规则对照见
 > [`pps4-v2.md`](./pps4-v2.md)，版本谱系见 [`version-lineage.md`](./version-lineage.md)。
+
+---
+
+## 用发行包里的原始 exe 复跑（33 个记号，2026-11-22）
+
+上一轮归档的 [`reviews/audit-crosscheck-summary.json`](./reviews/audit-crosscheck-summary.json)
+只覆盖 26 个 exe，而且其中的 `pps4` 是 **V10** 的 `81490ac`（见 [`pps4-history.md`](./pps4-history.md)）。
+用户手上另有一整条发行线：13 个发行包 `240403`（V0）~ `260510 ePPS4,sPPS4`（V12），
+每包一套完整记号。本轮改用**发行包里的原始 exe**，按版本谱系逐个挑版本，覆盖到**全部 33 个记号**。
+
+### 该挑哪一版（有分叉的记号）
+
+哈希是文件 `sha256` 的前 7 位，与外部扫描结果（`process-artifacts/scan-result-3.txt`）同一口径。
+
+| 记号 | 取的 exe / 哈希 | 不要取 |
+|---|---|---|
+| `parented_bms` | `Parented BMS` `1c27c51`（V6 起） | V5「约束行提升BMS更新」包里的 `4154807` 是旧版 |
+| `ppm3` | `Parented Predecessor Matrix 3` `d3a575c`（V10 起） | V9 的 `a9b651a` |
+| `pps3` | `Parented Predecessor Sequence 3` `bd457a5`（V10 起） | V9 的 `5dd8fc2` |
+| `ppm` | `Parented Predecessor Matrix` `9f0797d`（V7 起） | V6 的 `f4d09ba` |
+| `pps2` | `Parented Predecessor Sequence` `e41e891`（V7 起） | V6 的 `d9179ed` |
+| `pps4` | `Parented Predecessor Sequence 4` `d277a40`（**V12**） | V10/V11 的 `81490ac`（旧 `duipai` 那套就是它） |
+| `pps4_weak` / `pps4_third` | `68026c4` / `0c81a80`（V12 更新过） | V11 的 `a83196a` / `ecb517d` |
+| `pps4_second` / `pps4_extremely_weak` | `7bd2d86` / `85d41f0`（只有 V12） | — |
+| `pps4_fourth` | `f7a90ab`（**只有 V11**；V12 已实质删除） | — |
+| `pps2_precpr` / `ppm2_precpr` | `Parented Predecessor Sequence 2.exe` `45b2a04` / `Parented Predecessor Matrix 2.exe` `811075c`（只有 V7、V8；V9 实质删除） | — |
+
+表里共 **13 个记号**需要挑版本；其余 **20 个**记号在整个发行期同哈希，任取一个发行包即可。
+
+这 7 个 id 已并入内置 `EXE_MAP`（2026-11-22 起），**不用再传 `--exe-map`**，把 exe 放进
+`--exe-dir` 指到目录就行：
+
+```bash
+python tools/crosscheck.py --exe-dir <exe 目录> --no-mutate          # 33 个全跑
+python tools/crosscheck.py --exe-dir <exe 目录> --only pps4_weak,pps2_precpr
+```
+
+（旧版脚本仍是 26 条映射，那时才需要）
+`--exe-map '{"pps4_weak":"Parented Predecessor Sequence 4 weak"}'` 手动追加 —— 会与内置表合并。
+
+### 结果
+
+参数 `--no-mutate --limit-n 8 --fs-ns 0,1,2,3,5 --pairs 40`：
+33 个记号 / **4664 条命令** —— 一致 4107，不一致 426，**TS 单侧异常 0**，exe 单侧异常 131。
+
+426 条不一致**全部**落在下面四类已文档化的框架层差异上，没有一条需要改记号：
+
+| 类别 | 条数 | 口径 |
+|---|---|---|
+| 命令 1 索引 | 222（另有 32 条落在语料上界外、无法验证） | exe 是 1-based、TS 是 0-based，即 `exe(n+1) == ts(n)`；`mfss` / `ppm00t` 差两格（`exe(n+2) == ts(n)`） |
+| 零 / 后继 `fs` 短路 | 148 | TS 返回原串、exe 照展开（[`IMPLEMENTATION-NOTES.md`](./IMPLEMENTATION-NOTES.md) §1 第 4 项） |
+| `typeOf("0")` | 11 | exe 判后继（`2`）、TS 判零（`1`）（同上 §1 第 2 项） |
+| 命令 5 的 `less` | 11 | 全部来自 LELS：按原作者 C++ 修过 compare，列数不同时必然不同（见下文「已知需要留意的点」） |
+
+剩下 2 条「残留」都是上面「差两格」记号的语料边界假象（`exe(n+2)` 超出 `--limit-n`），不是差异。
+
+### exe 侧 131 次崩溃的原因
+
+全部是**原 exe 对「0 / 后继表达式」调 `fs`（命令 4）时崩掉**，分布：
+`ppm2_precpr` 58、`lprss` 16、`remainder_retention` 15、`kp_hydra` 11、`pss_hydra` 11、
+`zero_y_super_non_lifting` 8、`hiun` 4、`ppm00t` 4、`residue_class` 4。
+这正是 TS 侧要加短路的那一类输入，**不是 TS 的缺陷**；上一轮归档里同样记着这类崩溃
+（`ppm` 48、`ppm3` 45、`RRSS` 43…），只是当时没人盯着屏幕。
+
+这些崩溃会弹 Windows 的「应用程序错误 / 未知的软件异常」对话框。批量跑之前建议三件事：
+`--no-mutate`（不喂非法串）、逐记号 `--only`、在驱动脚本里调一次
+`SetErrorMode(SEM_NOGPFAULTERRORBOX)`（子进程继承，不改注册表、不改系统设置，退出即恢复）。
+
+### 为什么与归档报告不可比
+
+`reviews/audit-crosscheck-summary.json`（26 记号 / 5626 条 / 命令 1 全绿）是用 **11/07 的 TS 快照**跑的：
+那份 `core/seq.ts` 里 `seqLimit` / `seqLimitTwo` 还是 1-based（`a[1] = n + 1`、`if (n < i) break`），
+与 exe 一致。仓库从 11/07 审查修正起统一成 0-based，所以**用今天的 TS 重跑，命令 1 必然全线差一格**。
+这不是回归，按上表口径判读即可；本仓库的 `npm run verify:notations` 锁的是 TS 自身行为，两条线索不冲突。
 
 ---
 
@@ -240,7 +335,7 @@ EOF 正常退出与 EOF 不退出两类进程都能正确收尾；造一个「�
 
 **注意 C++ 复原版不是你手里的原始 exe**——复原版和 TS 同源，且自身有若干
 「保留原味」的边界行为，替身跑出的差异只用来证明脚本可用，真实结论请以
-26 个 exe 跑出来的报告为准。另外 C++ 侧命令 1 是 1-based、TS 是 0-based，
+真实 exe 跑出来的报告为准。另外 C++ 侧命令 1 是 1-based、TS 是 0-based，
 零/后继表达式的 `fs` 也有短路差异，判读时按
 [`IMPLEMENTATION-NOTES.md`](./IMPLEMENTATION-NOTES.md) §1 的口径处理；
 3 个新 C++ 基准的独立对拍结论见

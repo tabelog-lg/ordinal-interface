@@ -1,16 +1,16 @@
-# 原 VB.NET 项目说明（序数界面1 v1.5.4 还原版）
+# 原 VB.NET 项目说明（「序数界面」还原版）
 
 > **关于本文档**
-> 这是**原 Windows 桌面版项目**的 README，讲的是 VB.NET 工程的目录结构与编译方式。
-> 本仓库是它的网页前端移植版，主说明见根目录的 [README.md](../README.md) / [README_EN.md](../README_EN.md)。
-> 原文件名为 `README.md`，收入本仓库时重命名，以免与网页版的 README 冲突。
+> 这是**原 Windows 桌面程序**的 README，讲的是 VB.NET 工程的目录结构与编译方式。
+> 本仓库是它的网页重制版，主说明见根目录的 [README.md](../README.md) / [README_EN.md](../README_EN.md)。
+> 原文件名为 `README.md`，收入本仓库时重命名，以免与网页重制版的 README 冲突。
 >
-> 文中提到的 `.vb` 源码未收入本仓库（网页版已用 TypeScript 重写），
+> 文中提到的 `.vb` 源码未收入本仓库（网页重制版已用 TypeScript 重写），
 > 需要对照源码时请回到原还原项目。
 
 ---
 
-# Ordinal Interface 1 —— 序数界面1 v1.5.4（还原版）
+# Ordinal Interface —— 序数界面（还原版）
 
 由反编译产物 `Form1.cs` 还原出来的完整 VB.NET WinForms 项目。
 程序本体不做序数运算，真正的记号系统由外部「序数记号」控制台插件提供，

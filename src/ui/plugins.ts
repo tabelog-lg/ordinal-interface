@@ -7,6 +7,7 @@
  */
 
 import {
+  TAGGED_BUILTIN_IDS,
   addPluginFromFile,
   listPlugins,
   removePlugin,
@@ -50,9 +51,15 @@ export function initPlugins(onSelect: (entry: PluginEntry) => void): void {
       if (entry.id === settings.lastPluginId) li.classList.add('selected');
 
       const tag = document.createElement('span');
-      tag.className = entry.builtin ? 'builtin' : 'tag';
-      tag.textContent = entry.builtin ? '内置' : '用户上传';
-      li.appendChild(tag);
+      // 只有 Omega2 / Omega^Omega 两个示例记号打「内置」，复原记号不打标，
+      // 用户上传的打「自定义」—— 见 engine/plugins.ts 的 TAGGED_BUILTIN_IDS
+      const isTaggedBuiltin = entry.builtin && TAGGED_BUILTIN_IDS.includes(entry.id);
+      const tagText = isTaggedBuiltin ? '内置' : entry.builtin ? null : '自定义';
+      if (tagText !== null) {
+        tag.className = isTaggedBuiltin ? 'builtin' : 'tag';
+        tag.textContent = tagText;
+        li.appendChild(tag);
+      }
 
       li.addEventListener('click', () => {
         settings.lastPluginId = entry.id;

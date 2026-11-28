@@ -41,8 +41,9 @@
 | [`audit-crosscheck-summary.json`](./audit-crosscheck-summary.json) | 26 个记号的 exe ↔ TS 逐条对拍汇总（`total` / `ok` / `mismatch` / `by_tag` / `by_source`），含 `name_mismatch` 清单 |
 
 > 后两行是 [`../../tools/crosscheck.py`](../../tools/crosscheck.py) 的运行产物，按 ASCII 名归档在此
-> （原产物名 `crosscheck-report.json` / `diff-details.txt`）。工具用法、26 个 exe 的映射表、
-> 报告判读口径见 [`../crosscheck.md`](../crosscheck.md)。
+> （原产物名 `crosscheck-report.json` / `diff-details.txt`）。那份汇总跑的是**当时**的 26 个 exe，
+> 其中 `pps4` 还是 V10；2026-11-22 起工具内置 33 条映射（用发行包 exe），复跑与版本选取见
+> [`../crosscheck.md`](../crosscheck.md)。
 > **本目录文件名全 ASCII**：2026-11-08 把 11 份报告与 3 份配套数据
 > 统一改为 `audit-*.md` / `audit-*.txt` / `audit-*.json`；数据文件里记录的原始 exe 名
 > （含中文/希腊字母）是外部输入，按原样保留。

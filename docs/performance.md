@@ -154,7 +154,7 @@ npm run verify:notations                     # 99 条，含 D 组输出快照锁
 
 `bench_notations.mjs` 的选项：`--timeout SEC`（默认 20）、`--heap MB`（默认 256）、
 `--only IDS`、`--json PATH`。它和 `tools/crosscheck.py` 是两个不同用途的工具：
-前者测速（打 TS 插件），后者对拍（TS ⇄ 26 个 exe），见 [`crosscheck.md`](./crosscheck.md)。
+前者测速（打 TS 插件），后者对拍（TS ⇄ exe，内置 33 条映射），见 [`crosscheck.md`](./crosscheck.md)。
 
 **基线数据**：[`bench-baseline.json`](./bench-baseline.json) 收录
 ① 同进程 A/B 加速比、② 11/08 落地后全 30 记号原始数值、③ 落地前全 30 记号原始数值，

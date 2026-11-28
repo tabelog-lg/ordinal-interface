@@ -5,6 +5,156 @@
 
 ---
 
+## 2026-11-23（第十一轮）：记号标识口径、画布配色、项目口径（去掉原应用版本号）
+
+用户提出三件事：① 记号列表的标识只给 Omega2 / Omega^Omega 打「内置」，其余不打，用户上传的改标「自定义」；
+② 序数尺与展开树的画布底色是 `#F0F0F0`，从原应用继承来的纯红 / 纯绿文字在浅底上不搭配（原应用是纯黑底）；
+③ 项目口径改成「原应用序数界面的网页重制版」，不再挂 `序数界面1 v1.5.4` 这类版本号。
+
+### 1) 记号标识：`src/ui/plugins.ts`、`src/engine/plugins.ts`、`index.html`
+
+- `src/engine/plugins.ts` 新增导出 `TAGGED_BUILTIN_IDS = ['builtin:omega2', 'builtin:omegaOmega']`，
+  口径写进注释：只有这两个逐行移植的示例记号打「内置」；33 个复原记号**不打标**（同样是自带实现，
+  再标一次只是噪声）；用户上传的打「自定义」。
+- `src/ui/plugins.ts` 的列表渲染按上表取标签，无标签时不再插入空 `<span>`；
+  用户上传的分支由「用户上传」改成「自定义」（`.tag` 灰色小字样式不变，「内置」仍是 `.builtin` 绿色）。
+- `index.html` 「选择序数记号」页的说明同步改写：只有两个示例记号带「内置」标，其余 33 个不打标，
+  自己上传的标「自定义」。
+- 代码结构没动：`BUILTINS` 注册表仍是 35 条、`PluginEntry.builtin` 语义不变（决定能否删除），
+  标签只是显示层口径 —— 所以 `npm run check-names`（33 个名字一致）与 `verify:notations` 109/109 不受影响。
+
+### 2) 画布配色：`src/core/state.ts`、`index.html`
+
+- 默认配色改为**同色系的深色版本**，语义（红 = 0 / 后继，绿 = 极限）不变：
+  `normalColor` `#ff0000` → **`#b00020`**（深红，在 `#F0F0F0` 上对比度约 6.5:1）、
+  `limitColor` `#00ff00` → **`#1b5e20`**（深绿，约 6.9:1），底色 `#F0F0F0` 不动。
+  原程序用纯红 / 纯绿是因为它的 PictureBox 底色是纯黑，浅灰底上纯红纯绿只有 ~3:1、看着像故障色。
+- 加了 `migrateLegacyColors()`：`loadSettings()` 里若读到的配色**仍是两个旧默认值**
+  （`#ff0000` + `#00ff00`），换成新默认值并存回；用户自己调过的配色（哪怕只改了一个）一概不动。
+  旧版配置文件的导入路径（`importLegacyConfig`）保持原样 —— 那是用户从原应用带过来的显式选择。
+- `index.html` 设置页三个 `<input type="color">` 的 `value` 属性同步成新默认值（首屏未装载 settings 前的初值）。
+- 画布绘制逻辑没改：`rulerView.ts` / `treeView.ts` 照旧读 `settings.normalColor` / `limitColor` / `bgColor`。
+  设置页本身仍是黑底（`#222` 按钮 + 纯红 / 纯绿文字），那是在深底上，反差没问题，本轮未动。
+
+### 3) 项目口径：去掉「序数界面1 v1.5.4」
+
+- `index.html`：`<title>` → `序数界面 · 网页重制版`；页头 `序数界面 <span class="ver">v1.5.4</span>`
+  → `序数界面 <span class="sub">网页重制版</span>`；`src/style.css` 里 `.ver` 规则改名 `.sub`。
+- `package.json` / `package-lock.json`：`version` `1.5.4` → `1.0.0`，
+  `description` → `原应用「序数界面」的网页重制版 —— 大可数序数记号可视化浏览器（ONP2 协议）`。
+- `README.md` 标题 → `# 序数界面 · 网页重制版`，开头改写成「原应用 …… 的网页重制版」；
+  记号计数一段改成新口径（35 个记号：2 个带「内置」、33 个不打标、自己上传的标「自定义」）；
+  致谢里「原程序：序数界面1 v1.5.4」→「原应用：序数界面」。
+- `README_EN.md` 标题 → `# Ordinal Interface — Web Remake`，内文与 Credits 同步。
+- `src/main.ts` 文件头注释 → `序数界面 —— 网页重制版入口。`，正文「原程序」→「原应用」。
+- 移植依据两份文档的标题也去掉了版本号：`docs/ONP2-protocol-and-restoration.md`
+  （`# 序数界面 —— 还原说明 & ONP2 协议`）、`docs/original-vb-project.md`
+  （`# Ordinal Interface —— 序数界面（还原版）`）；`docs/README.md` 首段「网页版移植」→「网页重制版」。
+
+### 4) 明确没改的
+
+- `docs/restored/vb/**` 里 `Me.Text = "序数界面1 v1.5.4"`、`AssemblyInfo.vb` 的 `AssemblyTitle` 等
+  是**原程序还原产物的原文**，改了就不再是"还原"，保持原样。
+- `docs/version-lineage.md`、`docs/crosscheck.md`、`docs/pps4-history.md` 等引用的是
+  **原应用各发行包**的版本号（V0~V12、exe 名），属于资料来源，照旧。
+- `historical-materials/` 是归档区，不动。
+- `dist/` 已重新构建（`npm run build`），产物随之更新，但它是 gitignore 的构建输出，不入库。
+
+### 5) 验证
+
+`tsc --noEmit` 零错误；`npm run verify` 全部通过；`npm run check-names` 33 个记号 / 名字不一致 0 个；
+`npm run verify:notations` 109/109；`npm run build` 成功。
+
+---
+
+## 2026-11-22（第十轮）：仓库目录拍平 + 两块仓库外工作区（`historical-materials/`、`engineering-workspace/`）
+
+用户把仓库内容上移到了工作区根目录（`.git/`、`src/`、`docs/` … 现在直接位于
+`<workspace>/` 下，不再多套一层 `ordinal-interface/`），并在同级放了两块**不进版本库**的工作区：
+`historical-materials/`（历史资料）与 `engineering-workspace/`（过程产物）。
+
+### 1) 代码与数据：零改动
+
+`src/`、`tools/`、`tests/`、`index.html`、`package.json` 等**一个字节未动**；
+本轮只改 `.gitignore` 与文档。仓库内跟踪文件仍是 211 个。
+
+### 2) `.gitignore`
+
+新增（两块工作区现在就在仓库根下，不加会变成未跟踪目录）：
+
+```
+/historical-materials/
+/engineering-workspace/
+/.duipai/          # 对拍工具生成的 TS 适配器打包目录
+__pycache__/       # tools/crosscheck.py 的字节码缓存
+*.pyc
+```
+
+### 3) `historical-materials/` 去重整理
+
+两份「同内容、一份是压缩包一份是解压目录」的，按「历史版本只留压缩包」+「条目名会不会解压乱码」
+二选一，**逐文件 SHA-256 核对通过后才删**：4611 文件 / 131.7 MB → 222 文件 / 35.1 MB
+（删除 4389 文件 / 96.6 MB）。目录说明、删除明细与恢复办法写在
+`historical-materials/README.md`；机器可读清单在
+`engineering-workspace/2026-11-22-history-cleanup/`（`deleted-files.sha256`、`deleted-plan.json`）。
+
+### 4) `engineering-workspace/`
+
+新增 `README.md`，是**给后续 agent 的约定**：不主动读历史资料、临时文件放本目录且一次改动一个
+子目录、命名用英文 kebab-case、改动工程本体必须记进本 CHANGELOG 等。
+现有内容重组为 `2026-11-22-crosscheck-original-app/`（上一轮的复跑现场）与
+`2026-11-22-history-cleanup/`（本轮整理记录）。
+
+---
+
+## 2026-11-22（第九轮）：`EXE_MAP` 26 → 33（改用发行包 exe 复跑），结果入 `crosscheck.md`
+
+用户指出：`duipai` 那 26 个 exe 不是权威来源（其中 `pps4` 停在 V10 的 `81490ac`），
+应该用 `原应用/` 下 13 个发行包（V0 `240403` ~ V12 `260510 ePPS4,sPPS4`）里的原始 exe，
+并提醒版本谱系在仓库文档里已有大量记载。
+
+### 1) 代码：只动 `tools/crosscheck.py` 的映射表
+
+- `EXE_MAP` **26 → 33 条**，补齐 4 个 PPS4 弱化变体 + `pps4_fourth` + `pps2_precpr` /
+  `ppm2_precpr`，每条都注明取自发行包的哪一版（`pps4` 取 V12 `d277a40` 而非 V10/V11 的 `81490ac`）；
+- 缺 exe 的行为不变：只打一行「跳过：找不到 …」并记进报告，**只有 26 个 exe 也能照常跑**；
+- 文件头与选项说明同步改写（覆盖范围、`--no-mutate`、exe 崩溃弹窗与 `SetErrorMode` 提示）。
+- `src/`、`tests/` **未动**；复跑与归因脚本放在仓库外的工作区
+  `engineering-workspace/2026-11-22-crosscheck-original-app/`（不进版本库；同日目录重组前叫
+  `_crosscheck_by_original_app/`）。
+
+### 2) 复跑口径
+
+- exe 来源：13 个发行包，按 [`version-lineage.md`](./version-lineage.md) 逐记号挑版本，
+  覆盖 **33 / 33** 个记号（本轮起内置表已含这 33 条，无需再传 `--exe-map`）；
+- 参数：`--no-mutate --limit-n 8 --fs-ns 0,1,2,3,5 --pairs 40`，逐记号串行；
+- 结果：4664 条命令，一致 4107，不一致 426，**TS 单侧异常 0**，exe 侧崩溃 131；
+- 426 条不一致全部归到四类已文档化的框架差异（命令 1 索引 222、零/后继 `fs` 短路 148、
+  `typeOf("0")` 11、LELS 的 `less` 11），**没有一条需要改记号**。
+
+### 3) 顺带核出的事实
+
+| 事实 | 依据 |
+|---|---|
+| `duipai` 的 26 个 exe 里 25 个与发行包同哈希，只有 `pps4` 是 V10 的 `81490ac` | 逐文件 `sha256` |
+| 有版本分叉、必须挑版本的只有 13 个记号（6 个中途更新过 + 5 个 PPS4 变体 + 2 个 precpr），其余 20 个全程同哈希 | 发行包扫描结果 |
+| `reviews/audit-crosscheck-summary.json` 是 11/07 的 TS 快照跑的（当时 `fsLimit` 还是 1-based），与今天的仓库不可比 | 该快照 `core/seq.ts` 为 `a[1] = n + 1`、`if (n < i) break` |
+| exe 崩溃全部发生在「0 / 后继表达式调 `fs`」上，与 TS 加短路的原因同一类 | `commands.jsonl` 逐条命令 |
+
+### 4) 文档
+
+- [`crosscheck.md`](./crosscheck.md)：新增「用发行包里的原始 exe 复跑（33 个记号，2026-11-22）」
+  一节（版本选取表、四类归因、崩溃清单、与归档报告不可比的原因）；映射表标题与行数
+  **26 → 33**，并在「三步跑起来」补上 `--no-mutate` 与弹窗提示。
+- [`tools/README.md`](../tools/README.md)、[`../README.md`](../README.md)（两处）、
+  [`docs/README.md`](./README.md)（四处）、[`performance.md`](./performance.md)、
+  [`process-artifacts/README.md`](./process-artifacts/README.md)、[`../INTEGRATION.md`](../INTEGRATION.md)：
+  把「26 个 exe」的说法统一改成本轮口径（33 条映射 / 发行包版本选取），导航层 0 失效链接。
+- 历史记录（`reviews/README.md`、`INTAKE-*.md`、本文件旧条目）里描述归档产物的「26 个记号」
+  保留原样，那是当时那轮的事实。
+
+---
+
 ## 2026-11-21（第八轮）：临时文件全量移出 docs，单独整理交付
 
 用户发来 `temp-files-all.zip.txt`（实为 ZIP，内含 4 个来源包共 722 个文件），

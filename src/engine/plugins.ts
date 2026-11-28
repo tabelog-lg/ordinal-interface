@@ -33,6 +33,16 @@ const DB_VERSION = 1;
 //  内置记号注册表
 // ————————————————————————————————————————————————
 
+/**
+ * 列表里带「内置」标签的记号。
+ *
+ * 口径：只有这两个**逐行移植的示例记号**打「内置」标 —— 它们是原项目
+ * `examples/Omega2Notation/Program.vb` 自带的示范，名字本身就是记号名；
+ * 其余 33 个由 ONP2 exe 反编译产物复原的记号**不打标**（它们和示例记号一样是本工程
+ * 自带实现，再标一次反而噪声），用户自己上传的记号打「自定义」。
+ */
+export const TAGGED_BUILTIN_IDS: readonly string[] = ['builtin:omega2', 'builtin:omegaOmega'];
+
 interface BuiltinDef {
   id: string;
   /**

@@ -13,3 +13,14 @@ coverage/
 .vscode/*
 !.vscode/extensions.json
 *.tsbuildinfo
+
+# —— 仓库之外的两块工作区（历史资料与过程产物），不进版本库 ——
+# historical-materials/：原程序发行包、反编译原文、旧交付包、对拍记录、审查文稿（各自有 README）
+# engineering-workspace/：过程性产物，每次独立改动一个 <日期>-<主题>/ 子目录（见其 README）
+/historical-materials/
+/engineering-workspace/
+# 对拍工具运行时生成的 TS 适配器打包目录
+/.duipai/
+# Python 工具（tools/crosscheck.py）生成的字节码缓存
+__pycache__/
+*.pyc

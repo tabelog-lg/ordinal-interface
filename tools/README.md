@@ -5,7 +5,7 @@
 
 | 文件 | 用途 | 文档 |
 |---|---|---|
-| `crosscheck.py` | 对拍：`src/notations/*.ts` ⇄ 26 个 ONP2 控制台 exe，逐条比五条命令的输出 | [`../docs/crosscheck.md`](../docs/crosscheck.md) |
+| `crosscheck.py` | 对拍：`src/notations/*.ts` ⇄ ONP2 控制台 exe（内置 33 条映射，缺 exe 自动跳过），逐条比五条命令的输出 | [`../docs/crosscheck.md`](../docs/crosscheck.md) |
 
 ## 关于文件名
 

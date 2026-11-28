@@ -37,13 +37,25 @@ const STORAGE_KEY = 'ordinal-interface:settings:v1';
 /** 原程序 PictureBox 的默认底色（SystemColors.Control 附近） */
 const DEFAULT_BG = '#f0f0f0';
 
+/**
+ * 画布文字颜色的默认值。
+ *
+ * 原程序的画布底色是**纯黑**，所以它给「0 和后继序数」用纯红（Red）、「极限序数」用纯绿（Lime），
+ * 在黑底上足够醒目。网页重制版保留下来的默认底色是浅灰 #F0F0F0：
+ * 纯红 / 纯绿在浅底上对比度只有 ~3:1、而且刺眼，看起来像故障色。
+ * 这里改成**同色系的深色版本**（红 → 深红、绿 → 深绿），语义不变、在 #F0F0F0 上
+ * 对比度分别约 6.5:1 / 6.9:1（AA 正文要求 4.5:1）。用户仍可在设置页改回任意颜色。
+ */
+const DEFAULT_NORMAL_COLOR = '#b00020'; // 深红（原 Button1.BackColor = Red）
+const DEFAULT_LIMIT_COLOR = '#1b5e20'; // 深绿（原 Button5.BackColor = Lime）
+
 export function defaultSettings(): Settings {
   return {
     alignMode: 'hypcos', // RadioButton6 "Hyp Cos" 是设计器里的默认选中项
     continuous: true, // CheckBox4 默认 Checked
     denseTicks: false,
-    normalColor: '#ff0000', // Button1.BackColor = Red
-    limitColor: '#00ff00', // Button5.BackColor = Lime
+    normalColor: DEFAULT_NORMAL_COLOR,
+    limitColor: DEFAULT_LIMIT_COLOR,
     bgColor: DEFAULT_BG,
     lastPluginId: null,
   };
@@ -73,8 +85,24 @@ export function loadSettings(): void {
     const parsed = JSON.parse(raw) as Partial<Settings>;
     settings = { ...defaultSettings(), ...parsed };
     if (!ALIGN_ORDER.includes(settings.alignMode)) settings.alignMode = 'hypcos';
+    migrateLegacyColors();
   } catch {
     settings = defaultSettings();
+  }
+}
+
+/**
+ * 旧默认值的迁移。
+ *
+ * 早先的网页版把原程序的纯红 / 纯绿原样当默认值，可画布底色是浅灰 #F0F0F0，
+ * 文案几乎看不清。这里只在**两个颜色都还是旧默认值**时换成新的深色默认值；
+ * 用户自己调过的配色（哪怕只改了一个）一概不动。
+ */
+function migrateLegacyColors(): void {
+  if (settings.normalColor === '#ff0000' && settings.limitColor === '#00ff00') {
+    settings.normalColor = DEFAULT_NORMAL_COLOR;
+    settings.limitColor = DEFAULT_LIMIT_COLOR;
+    saveSettings();
   }
 }
 

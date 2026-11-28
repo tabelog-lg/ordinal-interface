@@ -68,7 +68,7 @@ export class RulerView {
     ctx.fillRect(0, 0, width, height);
 
     if (!engine.ready) {
-      ctx.fillStyle = '#888';
+      ctx.fillStyle = '#666'; // 浅灰底上 #888 太淡，占位提示也走深灰
       ctx.font = `${Math.round(this.fontSize)}px ${this.fontFamily}`;
       ctx.textBaseline = 'middle';
       ctx.fillText('请先在「选择序数记号」里选中一个记号系统', 16, height / 2);

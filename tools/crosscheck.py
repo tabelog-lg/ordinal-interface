@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-对拍：ordinal-interface 的 src/notations/*.ts  vs  你手里的 26 个 ONP2 控制台 exe
+对拍：ordinal-interface 的 src/notations/*.ts  vs  ONP2 控制台 exe
 （仓库内文件名一律 ASCII；EXE_MAP 里的值是用户提供的原始 exe 名，属外部数据）
 ================================================================================
 
@@ -28,15 +28,23 @@
 `terminate()`。因此 `--timeout` 是「等够输出行的上限」，不是等进程退出。
 
 语料不靠猜：先用 exe 的命令 1 产出一批合法表达式，再拿这批串去跑命令 2/3/4/5，
-因此 26 种互不相同的表达式形态（逗号序列 / 矩阵 / 括号串 / 空格序列 / 含 w）都能自动覆盖。
+因此各种互不相同的表达式形态（逗号序列 / 矩阵 / 括号串 / 空格序列 / 含 w）都能自动覆盖。
+
+★ 覆盖范围：EXE_MAP 有 33 条 = 仓库全部 33 个记号。手上只有几个 exe 就跑几个，
+  缺的那个只打一行「跳过：找不到 …」并记进报告，不会中断整轮。
+
+★ 崩溃弹窗：原 exe 对「0 / 后继表达式」调命令 4 时会崩（这正是 TS 要加短路的原因）。
+  批量跑建议加 --no-mutate（不喂非法串），必要时逐记号 --only，并在调用方设一次
+  `SetErrorMode(SEM_NOGPFAULTERRORBOX)`（Windows 子进程继承，不改系统设置）。
 
 快速开始（本文件位于仓库 tools/ 下，从仓库根目录运行）
 ----------------------------------------------------------
     npm install                          # 仓库自带 esbuild；只需一次
-    python tools/crosscheck.py            # 全量跑
+    python tools/crosscheck.py            # 全量跑（有 exe 的记号全跑）
     python tools/crosscheck.py --only zero_y,stos --limit-n 12 --fs-ns 0,1,2,3,5,10
+    python tools/crosscheck.py --no-mutate  # 不喂变异出的非法串，少触发 exe 崩溃
 
-26 个 exe 放在仓库根目录，或用 --exe-dir 指过去。
+exe 放在仓库根目录，或用 --exe-dir 指过去（子目录也行，文件名对得上即可）。
 产物默认写到 <仓库>/crosscheck-results/（文件名全 ASCII）：
     crosscheck-report.json   结构化汇总
     diff-details.txt         每条不一致的完整命令与双端输出（可直接复制去手动复核）
@@ -50,10 +58,10 @@ docs/reviews/audit-diff-details.txt（同一格式的 ASCII 名副本）。
 选项
 ----
     --repo PATH       仓库根目录（默认：本脚本所在目录的上一级，即仓库根）
-    --exe-dir PATH    26 个 exe 所在目录（默认：同 --repo）
+    --exe-dir PATH    exe 所在目录（默认：同 --repo）
     --exe-ext EXT     exe 扩展名，默认 ".exe"；用 C++ 复原版当替身时传 ""
     --exe-by-id       直接用记号 id 当 exe 文件名（配合 --exe-ext "" 做自测）
-    --exe-map JSON    自定义「id -> 文件名主名」映射，覆盖内置表
+    --exe-map JSON    自定义「id -> 文件名主名」映射，覆盖 / 追加内置表
     --esbuild CMD     esbuild 命令，默认自动探测 npx/node_modules/PATH
     --only IDS        只跑指定记号，逗号分隔，可多次
     --limit-n N       命令 1 取 fsLimit(0..N-1)，默认 8
@@ -90,14 +98,17 @@ from collections import defaultdict
 from pathlib import Path
 
 # ---------------------------------------------------------------------------
-# 你给出的 26 个 exe 文件名 -> 仓库 src/notations/ 里的记号 id
-#   （值不含 .exe 扩展名；仓库共 33 个 TS 记号，默认跳过 7 个：
-#    4 个 PPS4 弱化变体 + 11/15 第三批的 pps2_precpr / ppm2_precpr /
-#    pps4_fourth，都没有对应 exe）
+# 记号 id -> 用户给出的 exe 文件名主名（值不含 .exe 扩展名）
+#   仓库共 33 个 TS 记号，这里 33 条一一对应；缺哪个 exe 就跳过哪个，不会中断整轮
+#   （只有 26 个常用 exe 也能照常跑）。
 #   注意 2026-11-15：pps4 是 V12（11/1 与 11/15 两份 exe.c 逐字相同）；
 #   11/7 那份 V11 宽扫描实现是错误代码、已整体删除，仓库里不再有可复验的记号。
 #   若你手里的 "Parented Predecessor Sequence 4.exe" 仍是 11/7 宽扫描口径，
 #   它对 pps4 的命令 4 报差异是预期的。见 docs/pps4-history.md。
+#
+#   2026-11-22：后 7 条来自发行包（V0 240403 ~ V12 260510），不再只靠 26 个 exe。
+#   取哪一版见 docs/crosscheck.md「用发行包里的原始 exe 复跑」与 docs/version-lineage.md
+#   —— 例如 pps4 取 V12 的 d277a40，而不是 V10/V11 的 81490ac（duipai 那套是旧的）。
 # ---------------------------------------------------------------------------
 EXE_MAP: dict[str, str] = {
     "zero_y": "0-Y",
@@ -126,6 +137,17 @@ EXE_MAP: dict[str, str] = {
     "residue_class": "Residue Class Sequence",
     "simplified_minus2y": "Simplified -2-Y",
     "stos": "STOS",
+    # —— 以下 7 条只有发行包里才有（2026-11-22 补入，见上方注释）——
+    # PPS4 的 5 个弱化变体：weak / third 取 V12（68026c4 / 0c81a80，V11 那份是旧版），
+    # second / extremely weak 只有 V12，fourth 只有 V11（V12 已实质删除）。
+    "pps4_weak": "Parented Predecessor Sequence 4 weak",
+    "pps4_second": "Parented Predecessor Sequence 4 second",
+    "pps4_third": "Parented Predecessor Sequence 4 third",
+    "pps4_extremely_weak": "Parented Predecessor Sequence 4 extremely weak",
+    "pps4_fourth": "Parented Predecessor Sequence 4 fourth",
+    # 两个 precpr 记号：源 exe 是 V7 的 PPS2 / PPM2（V9 已实质删除，只在 V7/V8 包里）。
+    "pps2_precpr": "Parented Predecessor Sequence 2",
+    "ppm2_precpr": "Parented Predecessor Matrix 2",
 }
 
 # 各记号的补充种子表达式（主体语料来自 exe 自己的命令 1，这里只是兜底加边界）

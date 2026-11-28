@@ -140,6 +140,6 @@ Simplified -2-Y
 | 11/7 那轮的完整归档与状态 | [`../pps4-v2-changes/README.md`](../pps4-v2-changes/README.md) → [`STATUS.md`](../pps4-v2-changes/STATUS.md) |
 | 第三批 precpr 资料与落地清单 | [`../pps-precpr-batch/README.md`](../pps-precpr-batch/README.md) → [`STATUS.md`](../pps-precpr-batch/STATUS.md) |
 | 可编译的 C++ / C# / VB 复原源码 | [`../restored/README.md`](../restored/README.md) |
-| 26 个 exe 的对拍工具与报告判读 | [`../crosscheck.md`](../crosscheck.md)、[`../../tools/README.md`](../../tools/README.md) |
+| exe 的对拍工具（33 条映射）与报告判读 | [`../crosscheck.md`](../crosscheck.md)、[`../../tools/README.md`](../../tools/README.md) |
 | 每轮改了哪些文件 | [`../CHANGELOG.md`](../CHANGELOG.md) |
 | 全部文档的总导航 | [`../README.md`](../README.md) |

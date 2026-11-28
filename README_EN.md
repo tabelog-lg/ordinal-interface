@@ -1,12 +1,13 @@
-# Ordinal Interface 1 v1.5.4 — Web Edition
+# Ordinal Interface — Web Remake
 
-> A visual browser for large countable ordinal notations, ported from a
-> .NET Framework 4.8 WinForms application to the browser.
+> A web remake of the original desktop application 序数界面 (a .NET Framework 4.8 WinForms
+> program from the Chinese googology community) — a visual browser for large countable
+> ordinal notations.
 
 The original program comes from the Chinese googology community. Its central design decision is that
 **the program itself performs no ordinal arithmetic** — the actual notation system is supplied by an
 external "ordinal notation" plug-in, and the two talk over
-**ONP2 (Ordinal Notation Protocol 2)**. This web edition keeps that design intact; only the plug-in
+**ONP2 (Ordinal Notation Protocol 2)**. This remake keeps that design intact; only the plug-in
 form changes, from *console exe + stdin/stdout* to *JS module + synchronous function calls*.
 
 🔗 **Live demo**: `https://tabelog-lg.github.io/ordinal-interface/`
@@ -28,7 +29,10 @@ Five tabs, one-to-one with the original:
 | **Ruler** | Wheel to zoom, all the way along 0 → 1 → … → ω → ω·2 → … → ω² |
 | **Settings** | Colours, alignment mode, dense ticks / continuous expansion, config import & export |
 
-Two notations are built in, and expressions are always plain ASCII:
+The list holds 35 notations. Only two carry the *built-in* tag: the sample notations ported line by
+line from the original project's VB example. The other 33 are untagged — they were restored from the
+ONP2 exes' decompiler output. Anything you upload yourself is tagged *custom*. Expressions are
+always plain ASCII:
 
 | Notation | Covers | Example expressions |
 |---|---|---|
@@ -359,7 +363,7 @@ with the original directory layout intact so the `.vbproj` builds unchanged.
 > definitions, not bugs to be fixed. For the current behaviour, read
 > `IMPLEMENTATION-NOTES.md` first, then the matching report via `reviews/README.md`.
 
-Credits: 序数界面1 v1.5.4 by the Chinese googology community; ported from
+Credits: 序数界面 by the Chinese googology community; ported from
 `OrdinalInterface.vb` / `OrdinalInterface.Designer.vb`, which were restored from the decompiled
 `Form1.cs`. The 33 restored notations come from user-supplied decompiler output (incl. the 11/15 precpr batch) plus the
 author's `LELS.cpp` and `Parented BMS.cpp`; see [`docs/reviews/`](./docs/reviews/README.md).

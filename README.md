@@ -1,12 +1,13 @@
-# 序数界面1 v1.5.4 —— 网页前端版
+# 序数界面 · 网页重制版
 
-> 大可数序数记号的可视化浏览器，从 .NET Framework 4.8 WinForms 移植到浏览器。
+> 原应用「序数界面」（.NET Framework 4.8 WinForms 桌面程序，中文 googology 社区）的网页重制版
+> —— 大可数序数记号的可视化浏览器。
 
 **简体中文** | [English](./README_EN.md)
 
-原程序是中文 googology（大数）社区的一个桌面工具：**主程序自己不做任何序数运算**，
+原应用是中文 googology（大数）社区的一个桌面工具：**主程序自己不做任何序数运算**，
 真正的记号系统由外部「序数记号」插件提供，两者通过 **ONP2（Ordinal Notation Protocol 2）** 通信。
-这个网页版完整保留了该设计，只是把插件形态从「控制台 exe + stdin/stdout」换成了「JS 模块 + 同步函数调用」。
+这个重制版完整保留了该设计，只是把插件形态从「控制台 exe + stdin/stdout」换成了「JS 模块 + 同步函数调用」。
 
 🔗 **在线体验**：`https://tabelog-lg.github.io/ordinal-interface/`
 　 自检页：`https://tabelog-lg.github.io/ordinal-interface/selftest.html`
@@ -25,8 +26,8 @@
 | **序数尺** | 滚轮缩放，沿 0 → 1 → … → ω → ω·2 → … → ω² 一直放大 |
 | **设置** | 配色、对齐模式、密集刻度 / 连续展开、配置导入导出 |
 
-内置 **35 个**记号。前两个由原项目的 VB 示例逐行移植，后 33 个由 ONP2 exe 的
-反编译产物复原（见 `docs/restored/`）：
+列表里共 **35 个**记号。只有两个带「内置」标：它们由原项目的 VB 示例逐行移植；
+另 33 个不打标，由 ONP2 exe 的反编译产物复原（见 `docs/restored/`）；自己上传的记号标「自定义」。
 
 | 记号 | 覆盖范围 / 来源 | 表达式示例 |
 |---|---|---|
@@ -125,7 +126,7 @@ tests/
 ├─ i3.mjs                 查给定表达式后展开是否严格递增
 └─ check_names.mjs        断言：plugins.ts 的名字表与记号实现一致
 tools/
-└─ crosscheck.py           ★ 对拍：TS 记号 ⇄ 26 个 ONP2 exe（说明见 docs/crosscheck.md）
+└─ crosscheck.py           ★ 对拍：TS 记号 ⇄ ONP2 exe（内置 33 条映射，说明见 docs/crosscheck.md）
 docs/                         ★ 全部文档的总导航见 docs/README.md
 ├─ README.md                       文档总导航 + VB 标识符对照 + 已修 bug
 ├─ CHANGELOG.md                    ★ 变更记录：每轮改了哪些文件、资料来源
@@ -341,14 +342,14 @@ UI、列表渲染、默认选中逻辑都是通用的，不用再改别处。
 | 变更归档 | PPS4 两版对照与替换的历史归档、第三批 precpr 归档 | [`docs/pps4-v2-changes/README.md`](./docs/pps4-v2-changes/README.md)、[`docs/pps-precpr-batch/README.md`](./docs/pps-precpr-batch/README.md) |
 | 过程性资料 | 必要说明与索引；全量临时文件本体见随附《临时文件全量整理》包 | [`docs/process-artifacts/README.md`](./docs/process-artifacts/README.md) |
 | 移植依据 | 协议条文、原项目说明、VB 标识符对照、可编译的 C++/C#/VB 复原源码 | [`docs/ONP2-protocol-and-restoration.md`](./docs/ONP2-protocol-and-restoration.md)、[`docs/restored/README.md`](./docs/restored/README.md) |
-| 对拍工具 | 26 个 exe ⇄ TS 记号逐条对拍、映射表、EOF 后不退出的进程模型、报告判读 | [`docs/crosscheck.md`](./docs/crosscheck.md) |
+| 对拍工具 | TS 记号 ⇄ exe 逐条对拍（内置 33 条映射，含发行包版本选取）、EOF 后不退出的进程模型、报告判读 | [`docs/crosscheck.md`](./docs/crosscheck.md) |
 | 性能 | 全 33 记号测速、热点定位、A/B 组优化落地、展开树 OOM 护栏、基线数据 | [`docs/performance.md`](./docs/performance.md) |
 | 变更记录 | 每轮改了哪些文件、资料来源、哪些过程产物未纳入 | [`docs/CHANGELOG.md`](./docs/CHANGELOG.md) |
 
 > **文件名约定**：仓库内所有文件名一律 ASCII（含交付 zip 条目）。
-> 例外只有外部数据：`tools/crosscheck.py` 里 `EXE_MAP` 的值是你提供的 26 个原始
-> exe 名（含中文/希腊字母），脚本按原名查找；审查报告与基准原文里记录的历史资料名同理。
-> 原名 → 现名对照见 [`tools/README.md`](./tools/README.md)。
+> 例外只有外部数据：`tools/crosscheck.py` 里 `EXE_MAP` 的值是原始 exe 名（33 条：26 个常用
+> + 7 个只存在于发行包，含中文/希腊字母），脚本按原名查找；审查报告与基准原文里
+> 记录的历史资料名同理。原名 → 现名对照见 [`tools/README.md`](./tools/README.md)。
 
 移植依据的两份主文档（**ASCII 文件名**，便于引用）：
 
@@ -366,7 +367,7 @@ UI、列表渲染、默认选中逻辑都是通用的，不用再改别处。
 
 ## 十一、致谢与来源
 
-- 原程序：序数界面1 v1.5.4（中文 googology 社区）
+- 原应用：序数界面（中文 googology 社区出的 WinForms 桌面程序）
 - 移植依据：反编译产物 `Form1.cs` 还原出的 `OrdinalInterface.vb` / `OrdinalInterface.Designer.vb`
 - 协议：[`docs/ONP2-protocol-and-restoration.md`](./docs/ONP2-protocol-and-restoration.md) 所载官方条文
 - 内置记号：原项目的 `examples/Omega2Notation/Program.vb`（已移植为 `src/engine/omega2.ts`）

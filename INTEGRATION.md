@@ -210,7 +210,7 @@ integration/                       ← 已改好的项目副本
 | 反编译切片、远端快照、已删临时文件的清单 | [`docs/process-artifacts/README.md`](docs/process-artifacts/README.md) |
 | 可编译的 C++ / C# / VB 复原源码与对拍流程 | [`docs/restored/README.md`](docs/restored/README.md) |
 | 实现基准与本次修正取舍 | [`docs/IMPLEMENTATION-NOTES.md`](docs/IMPLEMENTATION-NOTES.md) |
-| 26 个 exe ⇄ TS 记号的对拍工具与报告判读 | [`docs/crosscheck.md`](docs/crosscheck.md) |
+| exe ⇄ TS 记号的对拍工具（33 条映射）与报告判读 | [`docs/crosscheck.md`](docs/crosscheck.md) |
 | 全记号测速、性能优化落地与展开树护栏 | [`docs/performance.md`](docs/performance.md) |
 | 第三批 precpr 的逐份差异与落地清单 | [`docs/pps-precpr-batch/STATUS.md`](docs/pps-precpr-batch/STATUS.md) |
 | 每轮改了哪些文件、资料来源 | [`docs/CHANGELOG.md`](docs/CHANGELOG.md) |
